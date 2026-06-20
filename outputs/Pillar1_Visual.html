@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pillar 1 — Fuel & Fasting Module</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&family=Fira+Mono&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --core-bg: #EBF5FB; --core-border: #1A5276; --core-head: #1A5276;
+  --bridge-bg: #E9F7EF; --bridge-border: #1E8449; --bridge-head: #1E8449;
+  --pyq-bg: #FDEDEC; --pyq-border: #922B21; --pyq-head: #922B21;
+  --food-bg: #FEF9E7; --food-border: #D4AC0D; --food-head: #9A7D0A;
+  --pearl-bg: #EBF5FB; --pearl-border: #117A65; --pearl-head: #117A65;
+  --mnemonic-bg: #F5EEF8; --mnemonic-border: #6C3483; --mnemonic-head: #6C3483;
+  --scenario-bg: #1B2631; --scenario-head: #F0B27A;
+  --pillar-color: #C0392B;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: #F8F9FA; color: #1a1a2e; display: flex; min-height: 100vh; }
+
+/* SIDEBAR */
+#sidebar {
+  width: 260px; min-width: 260px; background: #1a1a2e; color: #fff;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 0;
+  display: flex; flex-direction: column;
+}
+#sidebar .pillar-title {
+  background: var(--pillar-color); padding: 20px 16px 14px;
+  font-family: 'Playfair Display', serif; font-size: 14px; line-height: 1.4;
+  border-bottom: 3px solid #922B21;
+}
+#sidebar .pillar-title span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; display: block; margin-bottom: 4px; }
+#sidebar nav { padding: 10px 0; flex: 1; }
+#sidebar nav a {
+  display: block; padding: 10px 16px; color: #BDC3C7; text-decoration: none;
+  font-size: 12px; font-weight: 500; border-left: 3px solid transparent;
+  transition: all 0.2s;
+}
+#sidebar nav a:hover, #sidebar nav a.active {
+  color: #fff; border-left-color: var(--pillar-color); background: rgba(255,255,255,0.07);
+}
+#sidebar nav a .sm-num { font-family: 'Fira Mono'; font-size: 10px; color: var(--pillar-color); display: block; }
+
+/* MAIN */
+#main { flex: 1; overflow-y: auto; }
+.hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #922B21 60%, #C0392B 100%);
+  color: white; padding: 60px 48px 48px; position: relative; overflow: hidden;
+}
+.hero::after {
+  content: '⚡'; position: absolute; right: 48px; top: 50%; transform: translateY(-50%);
+  font-size: 120px; opacity: 0.08;
+}
+.hero .badge {
+  font-family: 'Fira Mono'; font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 20px;
+  display: inline-block; margin-bottom: 16px;
+}
+.hero h1 { font-family: 'Playfair Display', serif; font-size: 42px; line-height: 1.2; margin-bottom: 16px; }
+.hero p { font-size: 16px; opacity: 0.85; max-width: 600px; line-height: 1.7; }
+
+/* SM SECTION */
+.sm-section { padding: 0 48px 60px; border-bottom: 2px solid #ECF0F1; }
+.sm-section:last-child { border-bottom: none; }
+.sm-header {
+  position: sticky; top: 0; background: #F8F9FA; padding: 20px 0 16px;
+  z-index: 10; border-bottom: 2px solid var(--pillar-color); margin-bottom: 28px;
+  display: flex; align-items: baseline; gap: 16px;
+}
+.sm-num-big { font-family: 'Fira Mono'; font-size: 13px; color: var(--pillar-color); font-weight: 700; letter-spacing: 1px; }
+.sm-title { font-family: 'Playfair Display', serif; font-size: 26px; color: #1a1a2e; }
+.sm-essence { font-size: 13px; color: #7F8C8D; font-style: italic; margin-top: 4px; padding-left: 2px; margin-bottom: 24px; }
+
+/* INTRO */
+.sm-intro { font-size: 16px; line-height: 1.8; color: #2C3E50; margin-bottom: 28px; padding: 20px 24px; background: white; border-radius: 12px; border-left: 5px solid var(--pillar-color); }
+
+/* BOXES */
+.box { border-radius: 12px; margin-bottom: 20px; overflow: hidden; }
+.box-header { padding: 12px 20px; color: white; font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
+.box-body { padding: 20px 24px; font-size: 14px; line-height: 1.8; }
+.box.core { background: var(--core-bg); border: 2px solid var(--core-border); }
+.box.core .box-header { background: var(--core-head); }
+.box.bridge { background: var(--bridge-bg); border: 2px solid var(--bridge-border); }
+.box.bridge .box-header { background: var(--bridge-head); }
+.box.pyq { background: var(--pyq-bg); border: 2px solid var(--pyq-border); }
+.box.pyq .box-header { background: var(--pyq-head); }
+.box.food { background: var(--food-bg); border: 2px solid var(--food-border); }
+.box.food .box-header { background: var(--food-head); }
+.box.pearl { background: var(--pearl-bg); border: 2px solid var(--pearl-border); }
+.box.pearl .box-header { background: var(--pearl-head); }
+.box.mnemonic { background: var(--mnemonic-bg); border: 2px solid var(--mnemonic-border); }
+.box.mnemonic .box-header { background: var(--mnemonic-head); }
+
+/* FLOW DIAGRAM */
+.flow { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 14px 0; }
+.flow-step {
+  background: var(--core-head); color: white; padding: 8px 14px; border-radius: 8px;
+  font-size: 12px; font-weight: 600; font-family: 'Fira Mono'; text-align: center;
+}
+.flow-arrow { font-size: 18px; color: var(--core-head); font-weight: 700; }
+.flow-step.green { background: var(--bridge-head); }
+.flow-step.red { background: var(--pyq-head); }
+.flow-step.purple { background: var(--mnemonic-head); }
+.flow-step.gold { background: var(--food-head); }
+.flow-step.grey { background: #7F8C8D; }
+
+/* TABLE */
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+th { background: rgba(0,0,0,0.08); padding: 8px 12px; text-align: left; font-weight: 700; }
+td { padding: 8px 12px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+tr:hover td { background: rgba(0,0,0,0.02); }
+
+/* CLINICAL SCENARIO */
+.scenario {
+  background: var(--scenario-bg); color: #ECF0F1; border-radius: 16px; padding: 28px 32px;
+  margin-top: 24px; position: relative; overflow: hidden;
+}
+.scenario::before { content: '🏥'; position: absolute; right: 24px; top: 20px; font-size: 48px; opacity: 0.15; }
+.scenario-badge {
+  font-family: 'Fira Mono'; font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--scenario-head); margin-bottom: 10px;
+}
+.scenario h3 { font-family: 'Nunito', sans-serif; font-size: 18px; color: var(--scenario-head); margin-bottom: 12px; }
+.scenario p { font-size: 14px; line-height: 1.8; opacity: 0.9; margin-bottom: 8px; }
+.scenario .answer { margin-top: 14px; padding: 14px; background: rgba(255,255,255,0.07); border-radius: 8px; font-size: 13px; line-height: 1.7; }
+.scenario .answer strong { color: var(--scenario-head); }
+
+/* KV PAIRS */
+.kv { display: grid; grid-template-columns: 200px 1fr; gap: 6px 12px; font-size: 13px; }
+.kv .k { font-weight: 700; color: var(--core-head); }
+
+/* HIGHLIGHT */
+mark { background: #FAD7A0; padding: 1px 4px; border-radius: 3px; }
+code { font-family: 'Fira Mono'; background: rgba(0,0,0,0.08); padding: 1px 6px; border-radius: 4px; font-size: 12px; }
+
+ul, ol { padding-left: 20px; }
+li { margin-bottom: 4px; }
+strong { color: #1a1a2e; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+/* SM DIVIDER */
+.sm-section { padding-top: 40px; }
+
+hr.sm-divider { border: none; border-top: 1px dashed #BDC3C7; margin: 32px 0; }
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="pillar-title">
+    <span>Pillar 1</span>
+    Fuel &amp; Fasting Module
+  </div>
+  <nav>
+    <a href="#sm1"><span class="sm-num">SM-1</span>Master Switch</a>
+    <a href="#sm2"><span class="sm-num">SM-2</span>Glycolysis</a>
+    <a href="#sm3"><span class="sm-num">SM-3</span>Pyruvate Crossroads</a>
+    <a href="#sm4"><span class="sm-num">SM-4</span>TCA Cycle</a>
+    <a href="#sm5"><span class="sm-num">SM-5</span>ETC &amp; OXPHOS</a>
+    <a href="#sm6"><span class="sm-num">SM-6</span>HMP Shunt</a>
+    <a href="#sm7"><span class="sm-num">SM-7</span>Glycogen &amp; GSDs</a>
+    <a href="#sm8"><span class="sm-num">SM-8</span>Gluconeogenesis</a>
+    <a href="#sm9"><span class="sm-num">SM-9</span>Lipogenesis</a>
+    <a href="#sm10"><span class="sm-num">SM-10</span>Cholesterol &amp; Lipoproteins</a>
+    <a href="#sm11"><span class="sm-num">SM-11</span>Beta-Oxidation</a>
+    <a href="#sm12"><span class="sm-num">SM-12</span>Ketogenesis &amp; DKA</a>
+    <a href="#sm13"><span class="sm-num">SM-13</span>Starvation</a>
+    <a href="#sm14"><span class="sm-num">SM-14</span>Diabetes Mellitus</a>
+    <a href="#sm15"><span class="sm-num">SM-15</span>Eicosanoids &amp; Alcohol</a>
+  </nav>
+</aside>
+
+<main id="main">
+
+<div class="hero">
+  <div class="badge">Pillar 1 of 4</div>
+  <h1>Fuel &amp; Fasting Module</h1>
+  <p>Every cell in the body is a negotiation between fuel availability and energy demand. This module traces glucose from the mouth to the mitochondria, lipids from fat cells to ketone bodies, and integrates everything through the lens of diabetes, starvation, and the drugs that exploit each step.</p>
+</div>
+
+<!-- ============================================================ SM-1 ============================================================ -->
+<section class="sm-section" id="sm1">
+  <div class="sm-header">
+    <div>
+      <div class="sm-num-big">SM-01</div>
+      <div class="sm-title">The Master Switch</div>
+    </div>
+  </div>
+  <div class="sm-essence">Insulin-Glucagon Axis: the two hormones that decide whether the body stores or burns.</div>
+
+  <div class="sm-intro">
+    Imagine a city's power grid. Insulin is the switch that says <em>"store power, open the gates."</em> Glucagon is the emergency signal that says <em>"release reserves, burn everything."</em> These two hormones never rise together — they are locked in opposition, and every metabolic pathway in this module is downstream of which one is winning right now.
+  </div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>The Insulin Signal Chain:</strong>
+      <div class="flow" style="margin:12px 0;">
+        <div class="flow-step">Glucose ↑</div><div class="flow-arrow">→</div>
+        <div class="flow-step">β-cell depolarises</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Insulin released</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Insulin Receptor (RTK)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">PI3K → Akt/PKB</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">GLUT4 translocates</div>
+      </div>
+
+      <strong>GLUT Transporter Map:</strong>
+      <table>
+        <tr><th>Transporter</th><th>Location</th><th>Key Feature</th></tr>
+        <tr><td><code>GLUT1</code></td><td>RBCs, brain, placenta</td><td>Always ON — basal glucose uptake</td></tr>
+        <tr><td><code>GLUT2</code></td><td>Liver, pancreatic β-cell, small intestine</td><td>High Km — glucose <em>sensor</em>; rises only when blood glucose rises</td></tr>
+        <tr><td><code>GLUT3</code></td><td>Neurons</td><td>Lowest Km — highest affinity — brain always gets glucose first</td></tr>
+        <tr><td><code>GLUT4</code></td><td>Muscle, adipose</td><td><mark>Insulin-dependent</mark> — stored in vesicles until insulin calls them to surface</td></tr>
+        <tr><td><code>GLUT5</code></td><td>Small intestine, sperm</td><td>Fructose transporter</td></tr>
+      </table>
+
+      <strong>Glucagon Signal Chain:</strong>
+      <div class="flow" style="margin:12px 0;">
+        <div class="flow-step red">Glucose ↓</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">α-cell releases Glucagon</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Gs-GPCR → cAMP ↑</div><div class="flow-arrow">→</div>
+        <div class="flow-step">PKA activated</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">↑ Glycogenolysis<br>↑ Gluconeogenesis<br>↑ Lipolysis</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">Type 2 Diabetes</div><div>Insulin resistance → GLUT4 doesn't respond → glucose stays in blood. Metformin activates AMPK → mimics energy-poor state → ↑ GLUT4, ↓ gluconeogenesis.</div>
+        <div class="k">Diazoxide</div><div>Opens K_ATP channels in β-cells → keeps β-cell hyperpolarised → no insulin release. Used for insulinoma and neonatal hyperinsulinism.</div>
+        <div class="k">SGLT2 Inhibitors</div><div>Block renal glucose reabsorption (GLUT2-dependent) → glucose lost in urine → blood glucose ↓. Bonus: cardiorenal protection.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Which GLUT is NOT insulin-dependent?</strong> → All except GLUT4. GLUT1 and GLUT3 are constitutive. GLUT2 in the liver is always there (the liver cannot "wait" for insulin to import glucose).<br><br>
+      <strong>Where is GLUT4 found?</strong> → Muscle AND adipose tissue. NOT in the liver or brain. This is why exercise (muscle contraction → independent GLUT4 translocation via AMPK) improves insulin sensitivity.
+    </div>
+  </div>
+
+  <div class="box mnemonic">
+    <div class="box-header">🧠 Original Mnemonic</div>
+    <div class="box-body">
+      <strong>GLUT transporter locations — "1 Red Blood Cell Always Brings 2 Liver Glucose 3 Never Starves 4 Muscle Acts 5 Fructose Swims"</strong><br>
+      <em>Broken down: GLUT1 = RBCs (always on). GLUT2 = Liver (high Km sensor). GLUT3 = Neurons (never starved). GLUT4 = Muscle/Adipose (Acts on insulin). GLUT5 = Fructose/intestine/sperm.</em>
+    </div>
+  </div>
+
+  <div class="box food">
+    <div class="box-header">🍎 Food for Thought</div>
+    <div class="box-body">
+      The pancreatic β-cell doesn't "know" blood glucose directly — it uses GLUT2 + glucokinase as a glucose-sensing system. Only when glucose is HIGH enough to saturate glucokinase does enough ATP build up to close K_ATP channels. This is why glucokinase activators (like Dorzagliatin) are being developed for T2DM — they lower the glucose threshold for insulin secretion.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-01</div>
+    <h3>The Sweating Medical Student</h3>
+    <p>A 26-year-old medical student skips breakfast and lunch before a 3-hour exam. By hour 2, she feels shaky, sweaty, and cannot concentrate. Her friend gives her a glucose tablet — within 5 minutes she is fine.</p>
+    <div class="answer">
+      <strong>Biochemistry:</strong> Fasting → glucagon ↑, insulin ↓ → GLUT4 in muscle stays dormant (no insulin) → glucose preserved for brain (GLUT3, always on). Adrenaline (sympathetic surge from hypoglycaemia) → sweating, tremor. <br>
+      <strong>Why glucose tablet works instantly:</strong> Absorbed in small intestine → GLUT2 in portal blood → liver processes it → blood glucose rises → β-cells detect via GLUT2/glucokinase → insulin released → symptoms resolve.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SM-2 ============================================================ -->
+<section class="sm-section" id="sm2">
+  <div class="sm-header">
+    <div>
+      <div class="sm-num-big">SM-02</div>
+      <div class="sm-title">Glycolysis — Ten Steps, Three Checkpoints</div>
+    </div>
+  </div>
+  <div class="sm-essence">Every glucose molecule passes through this gateway. Know the 3 irreversible steps and you know where every drug and every disease intervenes.</div>
+
+  <div class="sm-intro">
+    Glycolysis is not just a list of 10 reactions. It is a carefully regulated investment strategy: spend 2 ATP to activate glucose, then harvest 4 ATP and 2 NADH. The three irreversible steps are the metabolic checkpoints — the "one-way valves" that can be opened or closed to control the flow.
+  </div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>The Three Irreversible (Regulated) Steps:</strong>
+      <table>
+        <tr><th>Step</th><th>Enzyme</th><th>Activators</th><th>Inhibitors</th></tr>
+        <tr><td><strong>Step 1</strong></td><td>Hexokinase / Glucokinase</td><td>Glucose ↑</td><td>G6P (HK only, not GK)</td></tr>
+        <tr><td><strong>Step 3</strong></td><td><mark>PFK-1</mark> (Rate-Limiting)</td><td>AMP, F-2,6-BP, insulin</td><td>ATP, citrate, glucagon (↓ F-2,6-BP)</td></tr>
+        <tr><td><strong>Step 10</strong></td><td>Pyruvate kinase</td><td>F-1,6-BP (feed-forward)</td><td>ATP, alanine, glucagon (phosphorylation)</td></tr>
+      </table>
+
+      <strong>F-2,6-Bisphosphate (F-2,6-BP) — the master regulator:</strong>
+      <div class="flow" style="margin:12px 0;">
+        <div class="flow-step green">Insulin ↑</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">PFK-2 active (kinase mode)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">↑ F-2,6-BP</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">↑ PFK-1 → ↑ Glycolysis</div>
+      </div>
+      <div class="flow" style="margin:4px 0;">
+        <div class="flow-step red">Glucagon ↑</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">cAMP → PKA → PFK-2 phosphorylated (phosphatase mode)</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">↓ F-2,6-BP → ↓ PFK-1 → ↓ Glycolysis</div>
+      </div>
+
+      <strong>Special cases:</strong><br>
+      <strong>Warburg Effect:</strong> Cancer cells do glycolysis even in the presence of oxygen (aerobic glycolysis). Generates less ATP but provides biosynthetic intermediates for rapid growth. <code>18-FDG PET scan</code> detects tumours by high glucose uptake.<br><br>
+      <strong>Rapoport-Luebering Shunt:</strong> In RBCs — diverts from 1,3-BPG → 2,3-BPG (instead of ATP). 2,3-BPG shifts O₂ curve right. RBCs sacrifice ATP to make 2,3-BPG for oxygen delivery.
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">Arsenic poisoning</div><div>Arsenate replaces phosphate at step 6 (G3PD) → 1-arseno-3-PG formed → bypasses 1,3-BPG → no ATP made from glycolysis. Net ATP = 0.</div>
+        <div class="k">Pyruvate kinase deficiency</div><div>Last glycolytic enzyme fails → RBCs cannot make ATP → RBC membrane pumps fail → haemolytic anaemia. Also ↑ 2,3-BPG (substrate accumulates → more Rapoport shunt) → right-shifted O₂ curve → compensatory.</div>
+        <div class="k">2-Deoxyglucose</div><div>Experimental cancer drug — phosphorylated by hexokinase → cannot continue glycolysis → starves cancer cells (which depend on Warburg glycolysis).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Rate-limiting enzyme of glycolysis = PFK-1</strong> (not hexokinase, not pyruvate kinase).<br><br>
+      <strong>Fluoride inhibits enolase (step 9)</strong> → used in FLUORIDE TUBES for glucose measurement → stops glycolysis in the blood sample → glucose doesn't get consumed by RBCs while the sample sits.<br><br>
+      <strong>2,3-BPG is in the GLOBIN PART of Hb</strong> (central cavity between β-chains) — not the haem part. PYQ-confirmed (INI-CET Nov '23).
+    </div>
+  </div>
+
+  <div class="box mnemonic">
+    <div class="box-header">🧠 Original Mnemonic</div>
+    <div class="box-body">
+      <strong>"Hungry People Fight For Productivity"</strong> = the 3 irreversible steps' enzymes:<br>
+      <em>H</em>exokinase (step 1) → <em>P</em>FK-1 (step 3) → <em>P</em>yruvate kinase (step 10).<br><br>
+      Regulators of PFK-1: <strong>"AMP Fires, ATP Cools"</strong> — AMP/ADP activate (low energy → speed up glycolysis), ATP inhibits (high energy → slow down).
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-02</div>
+    <h3>The Jaundiced Newborn With Haemolytic Anaemia</h3>
+    <p>A 3-week-old infant presents with jaundice, splenomegaly, and a blood film showing spherocytes and no Heinz bodies. G6PD screen is normal. Osmotic fragility test is positive. Family history: father had "blood problems."</p>
+    <div class="answer">
+      <strong>Diagnosis: Pyruvate Kinase Deficiency.</strong> PK is the last glycolytic enzyme — without it, RBCs cannot generate enough ATP → membrane Na/K-ATPase fails → cells swell → spherocytes → haemolysis → jaundice.<br>
+      <strong>PYQ pearl:</strong> PK deficiency paradoxically causes <em>less</em> severe hypoxia than expected because ↑ 2,3-BPG (substrate backup → Rapoport shunt) right-shifts the O₂ curve → haemoglobin releases O₂ more readily to tissues.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SM-3 ============================================================ -->
+<section class="sm-section" id="sm3">
+  <div class="sm-header">
+    <div>
+      <div class="sm-num-big">SM-03</div>
+      <div class="sm-title">Pyruvate at the Crossroads</div>
+    </div>
+  </div>
+  <div class="sm-essence">Pyruvate is the Grand Central Station of metabolism. Where it goes depends entirely on what the cell needs right now.</div>
+
+  <div class="sm-intro">
+    Pyruvate sits at the intersection of four major roads. In the fed state with oxygen, it enters the TCA cycle. In oxygen-poor conditions, it becomes lactate. When glucose is scarce, it heads to gluconeogenesis. And if the cell needs fat, it converts to acetyl-CoA and then to fatty acids. The enzyme that decides the TCA fate is the PDH complex — one of the most clinically important enzyme complexes in all of biochemistry.
+  </div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>The Four Fates of Pyruvate:</strong>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin:16px 0;">
+        <div style="background:#EBF5FB; padding:14px; border-radius:8px; border-left:4px solid #1A5276;">
+          <div style="font-weight:700; color:#1A5276;">→ Acetyl-CoA</div>
+          <div style="font-size:12px; margin-top:6px;">By PDH complex (in mitochondria)<br>Aerobic conditions<br>→ TCA cycle</div>
+        </div>
+        <div style="background:#FDEDEC; padding:14px; border-radius:8px; border-left:4px solid #922B21;">
+          <div style="font-weight:700; color:#922B21;">→ Lactate</div>
+          <div style="font-size:12px; margin-top:6px;">By LDH<br>Anaerobic/RBCs/fast exercise<br>→ Cori cycle to liver</div>
+        </div>
+        <div style="background:#E9F7EF; padding:14px; border-radius:8px; border-left:4px solid #1E8449;">
+          <div style="font-weight:700; color:#1E8449;">→ Oxaloacetate</div>
+          <div style="font-size:12px; margin-top:6px;">By Pyruvate carboxylase (biotin)<br>Fasting + ↑ Acetyl-CoA<br>→ Gluconeogenesis</div>
+        </div>
+        <div style="background:#F5EEF8; padding:14px; border-radius:8px; border-left:4px solid #6C3483;">
+          <div style="font-weight:700; color:#6C3483;">→ Alanine</div>
+          <div style="font-size:12px; margin-top:6px;">By Alanine aminotransferase (PLP/B6)<br>Muscle → liver<br>→ Alanine cycle (gluconeogenesis)</div>
+        </div>
+      </div>
+
+      <strong>PDH Complex — 5 Enzymes, 5 Cofactors:</strong>
+      <table>
+        <tr><th>Cofactor</th><th>Vitamin</th><th>What it does in PDH</th></tr>
+        <tr><td>TPP</td><td>B1 (Thiamine)</td><td>Decarboxylation of pyruvate</td></tr>
+        <tr><td>Lipoic acid</td><td>—</td><td>Carries the acetyl group (swing arm)</td></tr>
+        <tr><td>CoA</td><td>B5 (Pantothenate)</td><td>Accepts acetyl group → Acetyl-CoA</td></tr>
+        <tr><td>FAD</td><td>B2 (Riboflavin)</td><td>Re-oxidises lipoic acid</td></tr>
+        <tr><td>NAD⁺</td><td>B3 (Niacin)</td><td>Final electron acceptor → NADH</td></tr>
+      </table>
+      <div style="background:#F5EEF8; padding:10px 14px; border-radius:6px; margin-top:8px;">
+        <strong style="color:#6C3483;">Mnemonic: "The Lovely Cat Finds Naps"</strong> — TPP · Lipoic acid · CoA · FAD · NAD⁺
+      </div>
+
+      <strong style="display:block; margin-top:16px;">PDH Regulation:</strong>
+      <div class="kv" style="margin-top:8px;">
+        <div class="k">PDH-kinase (inactivates PDH)</div><div>↑ by: ATP, NADH, Acetyl-CoA (all = energy-rich → no need to burn more pyruvate)</div>
+        <div class="k">PDH-phosphatase (activates PDH)</div><div>↑ by: Ca²⁺ (exercise), insulin, low energy</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">Thiamine deficiency (B1)</div><div>PDH, α-KGDH, BCKD all need TPP → all fail → pyruvate/lactate/ketoacids accumulate → lactic acidosis → Wernicke's. <em>Give B1 before glucose in alcoholics.</em></div>
+        <div class="k">Lactic acidosis — Type A</div><div>Hypoxia → tissues cannot oxidise NADH → LDH converts pyruvate → lactate to regenerate NAD⁺. Seen in shock, severe anaemia, CO poisoning.</div>
+        <div class="k">Lactic acidosis — Type B</div><div>Metformin (impairs Complex I → ↑ NADH/NAD⁺ → pyruvate → lactate). Most dangerous in renal failure (can't clear metformin).</div>
+        <div class="k">PDH deficiency (X-linked)</div><div>Pyruvate cannot enter TCA → lactic acidosis + neurodegeneration from birth. High-fat (ketogenic) diet provides alternative fuel (acetyl-CoA directly from fat).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>PDH complex cofactors are among the HIGHEST-YIELD biochemistry facts.</strong> The 5 cofactors (TPP/B1, Lipoate, CoA/B5, FAD/B2, NAD/B3) appear repeatedly as fill-in-the-blank and match-the-cofactor questions.<br><br>
+      <strong>Pyruvate carboxylase needs BIOTIN and is activated by ACETYL-CoA</strong> — this is the signal that says "TCA is full of acetyl-CoA, divert pyruvate to gluconeogenesis instead."<br><br>
+      <strong>Arsenic poisoning</strong> inhibits lipoic acid (forms covalent bonds with the thiol groups of lipoic acid) → PDH fails → pyruvate accumulates → lactic acidosis. Different from arsenic's effect on glycolysis (step 6).
+    </div>
+  </div>
+
+  <div class="box food">
+    <div class="box-header">🍎 Food for Thought</div>
+    <div class="box-body">
+      Why does the ketogenic diet help PDH deficiency? Because PDH converts pyruvate to acetyl-CoA — if PDH is absent, the brain starves of acetyl-CoA. But fat (via β-oxidation) produces acetyl-CoA directly, bypassing PDH. The liver then makes ketones (also acetyl-CoA derivatives) that cross the BBB and fuel neurons. The diet doesn't fix PDH — it circumvents it entirely.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-03</div>
+    <h3>The Alcoholic in the ED</h3>
+    <p>A 48-year-old chronic alcoholic is brought in confused and ataxic. Nurse starts IV dextrose. 20 minutes later, he has a tonic-clonic seizure.</p>
+    <div class="answer">
+      <strong>What happened:</strong> The dextrose load increased demand for PDH (to convert pyruvate → acetyl-CoA), but B1 (thiamine) was already depleted by chronic alcohol use. The glucose infusion consumed the last remaining TPP → PDH failed completely → pyruvate accumulated → lactic acidosis → Wernicke's precipitated acutely.<br>
+      <strong>Rule:</strong> In any alcoholic or malnourished patient: <mark>Thiamine IV FIRST → then glucose IV.</mark>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SM-4 ============================================================ -->
+<section class="sm-section" id="sm4">
+  <div class="sm-header">
+    <div>
+      <div class="sm-num-big">SM-04</div>
+      <div class="sm-title">TCA Cycle — Eight Reactions, One Central Truth</div>
+    </div>
+  </div>
+  <div class="sm-essence">The TCA cycle is not just an energy pathway — it is the metabolic hub where every fuel converges and biosynthetic precursors are born.</div>
+
+  <div class="sm-intro">
+    The TCA cycle is like a conveyor belt in a factory that never stops. Acetyl-CoA feeds in, and with each turn the belt strips electrons (into NADH and FADH₂) and pumps carbon out as CO₂. But the cycle also supplies oxaloacetate for gluconeogenesis, citrate for fat synthesis, and succinyl-CoA for haem synthesis. It never "runs dry" of intermediates — that is why it is called a cycle rather than a one-way street.
+  </div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Eight Steps — The Clinically Essential Ones:</strong>
+      <table>
+        <tr><th>Substrate → Product</th><th>Enzyme</th><th>Cofactor / Note</th></tr>
+        <tr><td>Acetyl-CoA + OAA → Citrate</td><td>Citrate synthase</td><td>Condensing step; citrate exits to cytoplasm for fatty acid synthesis</td></tr>
+        <tr><td>Isocitrate → α-KG</td><td><strong>Isocitrate dehydrogenase</strong></td><td>NAD⁺ → NADH; <mark>Rate-limiting step</mark></td></tr>
+        <tr><td>α-KG → Succinyl-CoA</td><td>α-KG Dehydrogenase</td><td>Same 5 cofactors as PDH (TLC FN); needs B1, B2, B3, B5, lipoate</td></tr>
+        <tr><td>Succinyl-CoA → Succinate</td><td>Succinyl-CoA synthetase</td><td>Substrate-level phosphorylation: GTP made directly</td></tr>
+        <tr><td>Succinate → Fumarate</td><td>Succinate dehydrogenase</td><td>FAD → FADH₂; this enzyme is <strong>Complex II of ETC</strong>; inhibited by malonate</td></tr>
+        <tr><td>Malate → OAA</td><td>Malate dehydrogenase</td><td>NAD⁺ → NADH; regenerates OAA for next cycle</td></tr>
+      </table>
+
+      <strong>Per Turn of TCA Cycle (one Acetyl-CoA input):</strong>
+      <div class="flow" style="margin:12px 0; flex-wrap:wrap;">
+        <div class="flow-step">3 NADH</div><div class="flow-arrow">+</div>
+        <div class="flow-step">1 FADH₂</div><div class="flow-arrow">+</div>
+        <div class="flow-step green">1 GTP</div><div class="flow-arrow">+</div>
+        <div class="flow-step red">2 CO₂ released</div>
+      </div>
+
+      <strong>Cataplerosis &amp; Anaplerosis:</strong> Intermediates leave (cataplerosis) → must be replenished (anaplerosis):<br>
+      • OAA leaves for gluconeogenesis → replenished by pyruvate carboxylase (biotin)<br>
+      • Succinyl-CoA leaves for haem synthesis → replenished from propionyl-CoA (odd-chain fats) or amino acids
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">Fluoroacetate (rat poison)</div><div>Fluoroacetyl-CoA + OAA → Fluorocitrate → <strong>inhibits aconitase</strong> → citrate accumulates → TCA halts → no energy → cardiac arrest. Called "suicide inhibition" — enzyme is irreversibly trapped.</div>
+        <div class="k">Arsenic (organic)</div><div>Inhibits lipoic acid → α-KG dehydrogenase fails (same as PDH effect) → TCA stalls at α-KG.</div>
+        <div class="k">Succinate dehydrogenase mutation</div><div>Germline SDHB/SDHC/SDHD mutations → paraganglioma and phaeochromocytoma. Succinate accumulates → inhibits HIF prolyl hydroxylases → ↑ HIF-1α → tumour hypoxia response → angiogenesis. Classic "pseudohypoxia."</div>
+        <div class="k">IDH mutations</div><div>IDH1/2 mutations in AML and glioma → produce 2-hydroxyglutarate (oncometabolite) → inhibits TET methylcytosine dioxygenases → hypermethylation → gene silencing → cancer.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Rate-limiting step of TCA = Isocitrate dehydrogenase</strong> (not citrate synthase).<br><br>
+      <strong>Only substrate-level phosphorylation in TCA = Succinyl-CoA synthetase (→ GTP)</strong>. All other ATP comes from OXPHOS via NADH/FADH₂.<br><br>
+      <strong>Citrate transporter across inner mitochondrial membrane:</strong> The tricarboxylate transporter exports citrate to cytoplasm (for fatty acid synthesis). This is why: <em>Inhibited TCA accumulates citrate → exported → used for lipogenesis.</em> Cancer cells and overfed states both show this.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-04</div>
+    <h3>The Glioma With the Unusual Mutation</h3>
+    <p>A 35-year-old presents with new-onset seizures. Brain MRI shows a low-grade glioma. Molecular testing reveals IDH1 R132H mutation. The oncologist says this is actually a "good prognostic sign."</p>
+    <div class="answer">
+      <strong>Why IDH1 mutation is a good sign:</strong> IDH1 normally converts isocitrate → α-ketoglutarate. Mutant IDH1 converts α-KG → 2-hydroxyglutarate (2-HG). 2-HG is an oncometabolite that inhibits TET enzymes → DNA hypermethylation → altered gene expression, but also impairs aggressive cancer behaviour. IDH-mutant gliomas are WHO grade II (lower grade), slower-growing, and more responsive to treatment. <br>
+      <strong>Clinical drug:</strong> Enasidenib (IDH2 inhibitor) used in IDH2-mutant AML.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SM-5 ============================================================ -->
+<section class="sm-section" id="sm5">
+  <div class="sm-header">
+    <div>
+      <div class="sm-num-big">SM-05</div>
+      <div class="sm-title">Electron Transport Chain &amp; Oxidative Phosphorylation</div>
+    </div>
+  </div>
+  <div class="sm-essence">The ETC is the cell's powerhouse finale. NADH and FADH₂ are cashed in here for ATP — and every inhibitor, uncoupler, and poison targets one specific complex.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>5 Complexes — The Essential Table:</strong>
+      <table>
+        <tr><th>Complex</th><th>Name</th><th>What it does</th><th>Inhibitors</th></tr>
+        <tr><td><strong>I</strong></td><td>NADH-CoQ reductase</td><td>NADH → CoQ; pumps 4H⁺</td><td><mark>Rotenone, Metformin, Amytal</mark></td></tr>
+        <tr><td><strong>II</strong></td><td>Succinate dehydrogenase</td><td>FADH₂ → CoQ; NO H⁺ pump</td><td>Malonate (competitive)</td></tr>
+        <tr><td><strong>III</strong></td><td>CoQ-Cyt c reductase</td><td>CoQ → Cyt c; pumps 4H⁺</td><td>Antimycin A</td></tr>
+        <tr><td><strong>IV</strong></td><td>Cytochrome c oxidase</td><td>Cyt c → O₂ (final acceptor); pumps 2H⁺</td><td><mark>CN⁻, CO, H₂S, Azide</mark></td></tr>
+        <tr><td><strong>V</strong></td><td>ATP synthase (F₀F₁)</td><td>H⁺ gradient → ATP</td><td>Oligomycin</td></tr>
+      </table>
+
+      <strong>Uncouplers — "Proton Leak Agents":</strong><br>
+      Dissipate the proton gradient without making ATP → energy released as heat → no ATP but high O₂ consumption:
+      <ul style="margin-top:8px;">
+        <li><strong>2,4-DNP (Dinitrophenol)</strong> — historical weight-loss drug; lethal; hyperthermia</li>
+        <li><strong>Thermogenin (UCP-1)</strong> — natural uncoupler in brown adipose tissue → non-shivering thermogenesis in neonates and cold-adapted animals</li>
+        <li><strong>Aspirin (high dose)</strong> — mild uncoupler → contributes to hyperthermia in salicylate toxicity</li>
+      </ul>
+
+      <strong>ATP Yield (per glucose, modern estimates):</strong><br>
+      NADH × 2.5 + FADH₂ × 1.5 + direct GTP/ATP = ~30–32 ATP (previously taught as 36–38 — that older value still appears in some exams).
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">Cyanide poisoning</div><div>CN⁻ binds Fe³⁺ of cytochrome a₃ (Complex IV) → irreversible → ETC stops → cells cannot use O₂ → histotoxic hypoxia. pO₂ NORMAL, but cells die. Mixed venous O₂ is HIGH (not consumed). Tx: Hydroxocobalamin (binds CN⁻) or dicobalt edetate.</div>
+        <div class="k">CO poisoning</div><div>CO binds Hb (240× O₂) → AND binds Complex IV (lower affinity). Cherry-red skin. Tx: 100% O₂ (displaces CO competitively).</div>
+        <div class="k">Metformin</div><div>Mild Complex I inhibitor → ↓ ATP → ↑ AMP:ATP → AMPK activated → ↓ gluconeogenesis, ↑ glucose uptake. At high doses or renal failure → Complex I fully inhibited → lactic acidosis.</div>
+        <div class="k">Thermogenin / Brown fat</div><div>Neonates have brown fat at interscapular region → UCP-1 → non-shivering thermogenesis. Premature neonates have less brown fat → hypothermia risk.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Complex IV inhibitors — CN⁻, CO, H₂S, Azide</strong> — all bind the iron-copper centre of cytochrome oxidase. High-yield: these cause <em>histotoxic hypoxia</em> (O₂ available but cannot be used).<br><br>
+      <strong>Complex I = only complex with FMN</strong> (not FAD). All other flavoproteins in ETC use FAD.<br><br>
+      <strong>Oligomycin</strong> blocks F₀ (proton channel of Complex V) → H⁺ cannot flow back → proton gradient builds → ETC also stops (because ETC needs ΔΨ to keep pumping). This is why oligomycin paradoxically increases the membrane potential.
+    </div>
+  </div>
+
+  <div class="box mnemonic">
+    <div class="box-header">🧠 Original Mnemonic</div>
+    <div class="box-body">
+      <strong>Complex IV blockers: "Can Cobras Harm Anyone?"</strong><br>
+      <em>C</em>yanide · <em>C</em>arbon monoxide · <em>H</em>₂S (hydrogen sulphide) · <em>A</em>zide<br><br>
+      <strong>Uncouplers heat you up: "DNP Burns, UCP Warms, Aspirin Fevers"</strong><br>
+      <em>2,4-DNP = lethal heat, UCP-1 = brown fat warmth, Aspirin overdose = hyperthermia</em>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-05</div>
+    <h3>The Farmer With Sudden Collapse</h3>
+    <p>A farmer is found collapsed in a barn. His skin is cherry-red. Pulse oximetry reads 99%. He is deeply unconscious and not responding to painful stimuli.</p>
+    <div class="answer">
+      <strong>Diagnosis: Carbon monoxide poisoning.</strong> Cherry-red = Carboxyhaemoglobin. SpO₂ reads falsely normal (pulse ox cannot distinguish HbO₂ from HbCO — both absorb the same wavelength). <br>
+      <strong>Treatment:</strong> 100% O₂ via non-rebreather mask → displaces CO from Hb (competitive). Hyperbaric O₂ for severe cases (↑ dissolved O₂ in plasma, rapidly clears CO).<br>
+      <strong>Key biochemistry:</strong> CO also inhibits Complex IV → histotoxic hypoxia on top of transport hypoxia. This double hit is why CO poisoning is so lethal even at seemingly survivable Hb saturations.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SM-6 ============================================================ -->
+<section class="sm-section" id="sm6">
+  <div class="sm-header">
+    <div>
+      <div class="sm-num-big">SM-06</div>
+      <div class="sm-title">HMP Shunt — The NADPH Factory</div>
+    </div>
+  </div>
+  <div class="sm-essence">Not about energy — about protection and biosynthesis. The HMP shunt generates NADPH to defend against oxidative stress and ribose-5-phosphate to build nucleotides.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <div class="flow" style="margin-bottom:14px;">
+        <div class="flow-step">G6P</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">G6PD<br>(Rate-limiting)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">6-Phosphogluconate</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Ribulose-5-P</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Ribose-5-P<br>(nucleotides)</div>
+      </div>
+      <strong>Products per G6P:</strong> 2 NADPH + 1 Ribose-5-P + 1 CO₂ (oxidative phase)<br><br>
+      <strong>NADPH uses:</strong>
+      <ul style="margin:8px 0;">
+        <li>Regenerate GSH (via glutathione reductase) → antioxidant defence</li>
+        <li>Respiratory burst (NADPH oxidase in neutrophils) → HOCl → bacterial killing</li>
+        <li>Fatty acid synthesis (FAS needs NADPH)</li>
+        <li>Cholesterol synthesis (HMG-CoA reductase pathway)</li>
+        <li>Cytochrome P450 reactions</li>
+        <li>Methylene blue reduction (treats methaemoglobinaemia)</li>
+      </ul>
+
+      <strong>G6PD deficiency — the RBC problem:</strong> RBCs have NO mitochondria → HMP shunt is their ONLY source of NADPH → cannot regenerate GSH → oxidative drugs/infection → H₂O₂ accumulates → Hb oxidised → Heinz bodies → haemolytic crisis.
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">G6PD deficiency</div><div>X-linked recessive; most common enzyme deficiency worldwide. Triggers: Primaquine, dapsone, fava beans, nitrofurantoin, infection. <em>Favism</em> = haemolysis after fava beans (contain vicine → generates H₂O₂).</div>
+        <div class="k">Methaemoglobinaemia</div><div>Oxidising agents → Fe²⁺ → Fe³⁺ → cannot carry O₂. Treatment: Methylene blue → reduced by G6PD-generated NADPH → reduces metHb back to Hb. <em>Fails in G6PD deficiency!</em></div>
+        <div class="k">Chronic Granulomatous Disease</div><div>NADPH oxidase defect (gp91phox) → no respiratory burst → no HOCl → catalase+ bacteria survive. NBT test negative (O₂•⁻ cannot reduce NBT to blue formazan).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>HMP shunt is active MAINLY in:</strong> Liver (lipid synthesis), adrenal cortex (steroid synthesis), lactating mammary gland, RBCs (antioxidant defence), activated phagocytes (NADPH oxidase).<br><br>
+      <strong>G6PD-deficient patient + Methaemoglobinaemia:</strong> Do NOT give methylene blue! It requires NADPH (from G6PD) to work. Give ascorbic acid (alternative, slower reducer) or exchange transfusion instead.<br><br>
+      <strong>G6PD most common in:</strong> Sub-Saharan Africans, Mediterranean populations, Middle East, South Asia — geographic overlap with malaria (G6PD deficiency confers partial protection against P. falciparum).
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-06</div>
+    <h3>The Soldier Back From the Tropics</h3>
+    <p>A Nigerian soldier takes primaquine for malaria prophylaxis on his return from deployment. Three days later he presents with dark urine, pallor, and fatigue. Blood film shows bite cells and Heinz body inclusions.</p>
+    <div class="answer">
+      <strong>G6PD deficiency haemolytic crisis.</strong> Primaquine is an oxidant → generates H₂O₂ → G6PD-deficient RBCs cannot make NADPH → no GSH regeneration → H₂O₂ oxidises Hb → Heinz bodies (denatured Hb clumps) → spleen culls damaged cells ("bite cells" from splenic macrophages biting out Heinz bodies) → haemolysis → dark urine (haemoglobinuria). <br>
+      <strong>Management:</strong> Stop primaquine. Transfuse if severe. Most crises are self-limiting (older RBCs have least G6PD activity; younger RBCs released from marrow have some activity).
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SM-7 ============================================================ -->
+<section class="sm-section" id="sm7">
+  <div class="sm-header">
+    <div>
+      <div class="sm-num-big">SM-07</div>
+      <div class="sm-title">Glycogen Metabolism &amp; Glycogen Storage Diseases</div>
+    </div>
+  </div>
+  <div class="sm-essence">Glycogen is the body's glucose battery. GSDs are what happen when one enzyme fails — and each failure teaches us exactly what that enzyme does.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Glycogen Synthesis vs Breakdown:</strong>
+      <table>
+        <tr><th>Process</th><th>Key Enzyme</th><th>Activated By</th><th>Inhibited By</th></tr>
+        <tr><td>Synthesis</td><td>Glycogen synthase</td><td>Insulin (dephosphorylation), G6P</td><td>Glucagon/Adrenaline (phosphorylation)</td></tr>
+        <tr><td>Breakdown</td><td>Glycogen phosphorylase</td><td>Glucagon, Adrenaline (via PKA), AMP, Ca²⁺</td><td>Glucose, ATP, insulin</td></tr>
+      </table>
+
+      <strong>Glycogen Storage Diseases — The Essential 7:</strong>
+      <table>
+        <tr><th>Type</th><th>Name</th><th>Enzyme Absent</th><th>Organ</th><th>Key Feature</th></tr>
+        <tr><td>I</td><td>Von Gierke</td><td>G6Phosphatase</td><td>Liver, Kidney</td><td>Hypoglycaemia + massive liver. No glucose from GNG. <mark>Glucagon challenge: no ↑ glucose</mark></td></tr>
+        <tr><td>II</td><td>Pompe</td><td>Acid maltase (lysosomal α-glucosidase)</td><td>All (Heart, Muscle)</td><td>Cardiomegaly, floppy baby, death by 2y. ERT: alglucosidase.</td></tr>
+        <tr><td>III</td><td>Cori / Forbes</td><td>Debranching enzyme</td><td>Liver, Muscle</td><td>Like Type I but milder; short outer glycogen chains</td></tr>
+        <tr><td>V</td><td>McArdle</td><td>Muscle phosphorylase</td><td>Muscle</td><td>Cramps on exercise; <mark>no lactate rise on ischaemic exercise test</mark>; "second-wind" phenomenon</td></tr>
+        <tr><td>VI</td><td>Hers</td><td>Liver phosphorylase</td><td>Liver</td><td>Mild hypoglycaemia, hepatomegaly; benign prognosis</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Glucagon challenge test:</strong> IV glucagon → normally stimulates glycogenolysis → blood glucose rises. In GSD Type I (no G6Pase), glycogen IS broken down to G6P but G6P cannot be released as free glucose → no blood glucose rise. In GSD Type III and VI, GNG is intact → partial rise.<br><br>
+      <strong>McArdle disease (Type V)</strong> — ischaemic forearm exercise test: normal patients → muscle glycogen → lactate → venous lactate rises. McArdle → muscle phosphorylase absent → no glycogen breakdown → no lactate → venous lactate FLAT → ammonia still rises (purine nucleotide cycle intact). This flatline lactate distinguishes McArdle from mitochondrial myopathies (where lactate rises but excessively).
+    </div>
+  </div>
+
+  <div class="box mnemonic">
+    <div class="box-header">🧠 Original Mnemonic</div>
+    <div class="box-body">
+      <strong>GSD types by organ and feature — "Von Gierke Plays Cornet, McArdle Hears":</strong><br>
+      <em>Von Gierke (I) = G6Pase, liver/kidney. Pompe (II) = Pump (heart fails). Cori (III) = Cornet (branching). McArdle (V) = Muscle cramps. Hers (VI) = Hers = Hepatic.</em><br><br>
+      <strong>"PAID" = Pompe is the only lysosomal GSD:</strong> <em>Pompe → Acid maltase → lysosomal → systemic → Infantile death</em>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-07</div>
+    <h3>The Floppy Baby With a Giant Heart</h3>
+    <p>A 3-month-old is brought in with poor feeding, weak cry, and a massive heart on echocardiogram. Muscle biopsy shows glycogen-filled vacuoles in every tissue including cardiac muscle.</p>
+    <div class="answer">
+      <strong>Pompe disease (GSD Type II).</strong> Acid maltase (lysosomal α-1,4-glucosidase) is absent → glycogen accumulates in lysosomes of every cell → cardiomegaly, hypotonia, respiratory failure.<br>
+      <strong>Treatment: Enzyme Replacement Therapy (ERT)</strong> with alglucosidase alfa (Myozyme) — the first ERT for a GSD. Must start early (before cardiac damage is irreversible). Newborn screening programmes now identify Pompe at birth.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SM-8 ============================================================ -->
+<section class="sm-section" id="sm8">
+  <div class="sm-header">
+    <div>
+      <div class="sm-num-big">SM-08</div>
+      <div class="sm-title">Gluconeogenesis, Cori &amp; Alanine Cycles</div>
+    </div>
+  </div>
+  <div class="sm-essence">Making glucose from scratch: the liver's gift to the fasting brain. Four unique enzymes bypass the irreversible steps of glycolysis.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>The 4 Unique GNG Enzymes (bypass irreversible glycolytic steps):</strong>
+      <table>
+        <tr><th>Bypasses</th><th>GNG Enzyme</th><th>Location</th><th>Cofactor</th></tr>
+        <tr><td>Pyruvate kinase (step 10)</td><td>Pyruvate carboxylase → PEPCK</td><td>Mito (PC) → Cytoplasm (PEPCK)</td><td>Biotin (PC); GTP (PEPCK)</td></tr>
+        <tr><td>PFK-1 (step 3)</td><td>Fructose-1,6-bisphosphatase</td><td>Cytoplasm</td><td>Inhibited by F-2,6-BP, AMP</td></tr>
+        <tr><td>Hexokinase (step 1)</td><td>Glucose-6-phosphatase</td><td>ER lumen</td><td>—</td></tr>
+      </table>
+
+      <strong>GNG Substrates (GOAL):</strong><br>
+      <em>G</em>lycerol (from triglycerides) · <em>O</em>dd-chain fatty acids (propionyl-CoA → succinyl-CoA → OAA) · <em>A</em>mino acids (glucogenic: Ala, Gln, Gly, Ser, Cys, most others) · <em>L</em>actate (Cori cycle)
+
+      <strong>Cori Cycle:</strong>
+      <div class="flow" style="margin:12px 0;">
+        <div class="flow-step red">Muscle: Glucose → Lactate (anaerobic)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Lactate in blood</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Liver: Lactate → Glucose (GNG)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Glucose back to muscle</div>
+      </div>
+      Cost: 2 ATP consumed in muscle; 6 ATP consumed in liver to regenerate glucose = net 4 ATP from cycle. The liver pays the energetic debt of muscle.
+
+      <strong>Alanine Cycle:</strong> Same as Cori but transfers amino nitrogen. Muscle protein → amino acids → transamination → Alanine → liver → Ala stripped of NH₂ (urea cycle) → Pyruvate → GNG.
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">Metformin</div><div>Inhibits PEPCK (via AMPK activation → ↓ cAMP → ↓ transcription of PEPCK gene) → ↓ gluconeogenesis → ↓ hepatic glucose output. Primary mechanism in T2DM.</div>
+        <div class="k">GSD Type I (Von Gierke)</div><div>G6Pase absent → G6P cannot be released as free glucose → GNG products pile up as G6P → hypoglycaemia despite active GNG. Tx: Frequent cornstarch feeds (slow glucose release).</div>
+        <div class="k">Alcohol + Hypoglycaemia</div><div>Ethanol metabolism → NADH/NAD⁺ ↑↑ → NAD⁺ depleted → malate dehydrogenase stalls → OAA depleted → GNG stops → hypoglycaemia. This is why alcoholics who skip meals go hypoglycaemic.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-08</div>
+    <h3>The Sunday Morning Collapse</h3>
+    <p>A 28-year-old is brought to ED by friends after collapsing at a party. He had been drinking heavily all night and skipped dinner. Blood glucose is 2.1 mmol/L.</p>
+    <div class="answer">
+      <strong>Alcohol-induced hypoglycaemia.</strong> Ethanol → Acetaldehyde → Acetate (by ADH and ALDH). Both steps consume NAD⁺ → ↑ NADH. ↑ NADH shifts malate↔OAA equilibrium toward malate → OAA depleted → pyruvate carboxylase has no substrate → GNG stopped. Without GNG and with depleted glycogen (he didn't eat) → glucose falls.<br>
+      <strong>Treatment:</strong> IV dextrose (after ensuring airway). Note: thiamine should accompany glucose in any alcoholic patient (see SM-3).
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SM-9 ============================================================ -->
+<section class="sm-section" id="sm9">
+  <div class="sm-header">
+    <div>
+      <div class="sm-num-big">SM-09</div>
+      <div class="sm-title">Fed-State Lipogenesis — Building Fat From Carbohydrate</div>
+    </div>
+  </div>
+  <div class="sm-essence">When glucose is abundant, the liver converts the excess to fat. Understanding this pathway explains obesity, fatty liver, and why a high-carb diet raises triglycerides.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>The Citrate Shuttle (getting Acetyl-CoA from mitochondria to cytoplasm):</strong>
+      <div class="flow" style="margin:12px 0;">
+        <div class="flow-step">Acetyl-CoA (mito)</div><div class="flow-arrow">+</div>
+        <div class="flow-step">OAA</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Citrate</div><div class="flow-arrow">→ exits mito →</div>
+        <div class="flow-step green">ATP Citrate Lyase (cytoplasm)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Acetyl-CoA + OAA (cytoplasm)</div>
+      </div>
+
+      <strong>Fatty Acid Synthesis — Committed Step:</strong>
+      <div class="flow" style="margin:12px 0;">
+        <div class="flow-step">Acetyl-CoA</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">ACC (Acetyl-CoA Carboxylase)<br>Rate-Limiting; Biotin</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Malonyl-CoA</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">FAS (uses NADPH)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Palmitate (16C)</div>
+      </div>
+
+      <strong>Malonyl-CoA's Double Role (PYQ-critical):</strong>
+      <ol style="margin:8px 0;">
+        <li>It is the building block for fatty acid synthesis (FAS substrate)</li>
+        <li>It <strong>INHIBITS carnitine acyltransferase I (CAT-I)</strong> → prevents fatty acids from entering mitochondria for β-oxidation → you cannot synthesise AND oxidise fat simultaneously</li>
+      </ol>
+
+      <strong>Regulation of ACC (rate-limiting enzyme of fat synthesis):</strong>
+      <div class="kv" style="margin-top:8px;">
+        <div class="k">Activated by</div><div>Insulin (dephosphorylation), Citrate (allosteric)</div>
+        <div class="k">Inhibited by</div><div>Glucagon/Adrenaline (phosphorylation via PKA), AMPK (energy-sensing), Palmitoyl-CoA (product feedback)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">Non-Alcoholic Fatty Liver (NAFLD)</div><div>↑ Carbohydrate → ↑ insulin → ↑ ACC → ↑ de novo lipogenesis in liver → TG accumulate → steatosis → NASH → cirrhosis. Metformin/GLP-1 agonists address this at the insulin resistance level.</div>
+        <div class="k">Statins (Atorvastatin)</div><div>Inhibit HMG-CoA reductase (downstream of acetyl-CoA) → ↓ cholesterol → liver upregulates LDL receptors → ↓ LDL-C. Note: HMG-CoA reductase is the cholesterol synthesis equivalent of ACC for fatty acids.</div>
+        <div class="k">Orlistat</div><div>Pancreatic lipase inhibitor → dietary TG not absorbed → excreted in stool (steatorrhoea). Mechanism is different: at the digestion level, not synthesis.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pearl">
+    <div class="box-header">💎 Clinical Pearl</div>
+    <div class="box-body">
+      The Malonyl-CoA switch is why you CANNOT do fat synthesis and fat oxidation at the same time in the same cell. High insulin (fed state) → ↑ ACC → ↑ malonyl-CoA → inhibits CAT-I → no fat entering mitochondria for β-oxidation → forces lipogenesis. Low insulin (fasting) → glucagon → ↓ ACC → ↓ malonyl-CoA → CAT-I free → β-oxidation can proceed.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-09</div>
+    <h3>The "Healthy" High-Carb Dieter</h3>
+    <p>A 40-year-old man cuts all fat from his diet and replaces it with "low-fat" products loaded with refined sugar. His LDL-C drops slightly, but his triglycerides double over 6 months, and he gains 5 kg of abdominal fat.</p>
+    <div class="answer">
+      <strong>De novo lipogenesis.</strong> ↑ refined carbohydrates → ↑ blood glucose → ↑ insulin → ↑ ACC (↑ malonyl-CoA) → ↑ FAS → excess glucose converted to palmitate → TG → packaged as VLDL → blood → adipose. Fat-free diet removed dietary fat but replaced it with the substrate (glucose) the liver needs to make fat internally. This explains why hypertriglyceridaemia responds to carbohydrate restriction, not just fat restriction.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SM-10 ============================================================ -->
+<section class="sm-section" id="sm10">
+  <div class="sm-header">
+    <div>
+      <div class="sm-num-big">SM-10</div>
+      <div class="sm-title">Cholesterol, Lipoproteins &amp; Dyslipidemias</div>
+    </div>
+  </div>
+  <div class="sm-essence">Cholesterol is not the villain — it is essential for membranes, steroids, and bile acids. The problem is when too much of it ends up in the wrong places.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Cholesterol Synthesis (in brief):</strong>
+      <div class="flow" style="margin:12px 0;">
+        <div class="flow-step">Acetyl-CoA × 3</div><div class="flow-arrow">→</div>
+        <div class="flow-step">HMG-CoA</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">HMG-CoA Reductase<br>(Rate-limiting)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Mevalonate</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Cholesterol</div>
+      </div>
+      HMG-CoA reductase is inhibited by: Statins (competitive), Cholesterol (feedback), Glucagon, High NADP⁺. Activated by: Insulin.
+
+      <strong>Lipoprotein Summary:</strong>
+      <table>
+        <tr><th>Lipoprotein</th><th>Made in</th><th>Carries</th><th>Key Apo</th><th>Clinical</th></tr>
+        <tr><td>Chylomicron</td><td>Intestine</td><td>Dietary TG</td><td>B-48, C-II, E</td><td>Apo C-II activates LPL; deficiency → hypertriglyceridaemia, pancreatitis</td></tr>
+        <tr><td>VLDL</td><td>Liver</td><td>Endogenous TG</td><td>B-100, C-II, E</td><td>Alcohol, diabetes → ↑ VLDL</td></tr>
+        <tr><td>IDL</td><td>From VLDL</td><td>TG + Cholesterol</td><td>B-100, E</td><td>Taken up by liver or → LDL</td></tr>
+        <tr><td>LDL</td><td>From IDL</td><td>Cholesterol</td><td><strong>B-100</strong></td><td>"Bad": enters artery walls; receptor = LDL-R (upregulated by statins)</td></tr>
+        <tr><td>HDL</td><td>Liver/Intestine</td><td>Cholesterol (reverse)</td><td><strong>A-I</strong></td><td>"Good": reverse cholesterol transport; Apo A-I activates LCAT</td></tr>
+        <tr><td>Lp(a)</td><td>Liver</td><td>LDL + Apo(a)</td><td>B-100 + Apo(a)</td><td>Independent CVD risk factor; mimics plasminogen → ↓ fibrinolysis</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">Familial Hypercholesterolaemia</div><div>LDL receptor absent (homozygous → extreme; heterozygous → common 1:500). LDL cannot be cleared → ↑↑ LDL → premature MI. Xanthomas (tendons, eyelids), corneal arcus &lt;45y. Tx: High-dose statin + ezetimibe + PCSK9 inhibitors (Evolocumab).</div>
+        <div class="k">Tangier Disease</div><div>ABC-A1 transporter absent → HDL cannot be loaded with cholesterol from cells → ↓↓ HDL → cholesterol deposits in tonsils (orange/yellow), peripheral neuropathy.</div>
+        <div class="k">Abetalipoproteinaemia</div><div>Apo B synthesis absent → no chylomicrons or VLDL → fat-soluble vitamins (A, D, E, K) not absorbed → spinocerebellar degeneration, acanthocytosis, retinitis pigmentosa.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>PCSK9 inhibitors</strong> (Evolocumab, Alirocumab) work by blocking PCSK9, the protein that degrades LDL receptors. By inhibiting PCSK9 → more LDL receptors on hepatocytes → more LDL cleared from blood. They are additive to statins.<br><br>
+      <strong>Apo C-II</strong> is the activator of Lipoprotein Lipase (LPL). Deficiency of Apo C-II (or LPL itself) → chylomicrons and VLDL cannot be broken down → Type I or Type V hyperlipidaemia → severe hypertriglyceridaemia → pancreatitis → eruptive xanthomas.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-10</div>
+    <h3>The 28-Year-Old With His Third Heart Attack</h3>
+    <p>A 28-year-old man presents with chest pain. ECG confirms STEMI. This is his third MI. He has nodular xanthomas over his Achilles tendons and a corneal arcus. His LDL is 18 mmol/L. His father died of MI at 35.</p>
+    <div class="answer">
+      <strong>Homozygous Familial Hypercholesterolaemia.</strong> Zero functional LDL receptors → LDL cannot be removed from blood → LDL-C ≥15 mmol/L → accelerated atherogenesis from childhood. Tendon xanthomas = LDL-loaded macrophages in tendons. Corneal arcus before 45 = sign of hypercholesterolaemia.<br>
+      <strong>Treatment:</strong> Maximum statin + ezetimibe + PCSK9 inhibitor. If refractory: LDL apheresis (mechanical removal of LDL from blood every 2 weeks). Lipoprotein apheresis is the only option when no functional LDL receptors exist.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SM-11 ============================================================ -->
+<section class="sm-section" id="sm11">
+  <div class="sm-header">
+    <div>
+      <div class="sm-num-big">SM-11</div>
+      <div class="sm-title">Beta-Oxidation — The Fat Burning Machinery</div>
+    </div>
+  </div>
+  <div class="sm-essence">Fat enters the mitochondria via the carnitine shuttle and is systematically stripped of 2-carbon units as acetyl-CoA. Each cycle generates enormous amounts of ATP.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Carnitine Shuttle (entry into mitochondria):</strong>
+      <div class="flow" style="margin:12px 0; flex-wrap:wrap;">
+        <div class="flow-step">Acyl-CoA (cytoplasm)</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">CAT-I (outer membrane)<br>INHIBITED by Malonyl-CoA</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Acylcarnitine</div><div class="flow-arrow">→ inner membrane →</div>
+        <div class="flow-step">CAT-II (inner membrane)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Acyl-CoA (matrix)</div>
+      </div>
+      <strong>PYQ trap:</strong> CoA does NOT cross the inner mitochondrial membrane. It must be re-added on the matrix side by CAT-II after acylcarnitine crosses.
+
+      <strong>Each cycle of β-oxidation produces (from a 2-carbon Acyl-CoA):</strong>
+      <div class="flow" style="margin:12px 0;">
+        <div class="flow-step">1 Acetyl-CoA</div><div class="flow-arrow">+</div>
+        <div class="flow-step">1 NADH</div><div class="flow-arrow">+</div>
+        <div class="flow-step">1 FADH₂</div><div class="flow-arrow">+</div>
+        <div class="flow-step grey">Acyl-CoA shortened by 2C</div>
+      </div>
+
+      <strong>Palmitate (16C) = 7 cycles → 8 Acetyl-CoA → ~129 ATP net</strong><br><br>
+      <strong>Odd-chain fatty acids:</strong> Last cycle → Propionyl-CoA → Methylmalonyl-CoA (needs Vit B12) → Succinyl-CoA → TCA. This is the ONLY gluconeogenic route from fat.
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">MCADD</div><div>Medium-Chain Acyl-CoA Dehydrogenase Deficiency → C6–C12 fatty acids cannot be oxidised → hypoglycaemia during fasting (no alternative fuel), hypoketosis (no ketones from medium-chain FAs). Sudden infant death. Newborn screening detects ↑ C8 acylcarnitine. Tx: Avoid prolonged fasting.</div>
+        <div class="k">Barth Syndrome</div><div>Tafazzin (TAZ) gene → Cardiolipin deficiency in inner mitochondrial membrane → β-oxidation and OXPHOS impaired (cardiolipin is required for ETC complex assembly) → cardiomyopathy, neutropenia, myopathy.</div>
+        <div class="k">Jamaican vomiting sickness</div><div>Ackee fruit → Hypoglycin A → inhibits MCAD and SCAD (acyl-CoA dehydrogenases) → β-oxidation fails → hypoglycaemia + toxic metabolites → vomiting, coma. Called "toxic hypoglycaemia."</td></tr>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>CoA does NOT cross the inner mitochondrial membrane</strong> — this is why the carnitine shuttle exists. The enzyme on the matrix side (CAT-II) re-adds CoA to the acylcarnitine. If asked "where does CoA join/leave" → it joins in the IMS (CAT-I) and re-joins in the matrix (CAT-II).<br><br>
+      <strong>Carnitine deficiency</strong> (primary or secondary to organic acidaemias) → fatty acids cannot enter mito → accumulate → hepatic steatosis, myopathy, cardiomyopathy. Treatment: L-carnitine supplementation.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-11</div>
+    <h3>The Infant Who Collapsed After Sleeping Through</h3>
+    <p>A 6-month-old boy is found floppy and unresponsive. He slept through the night (8 hours without feeding) for the first time. Blood glucose is 1.4 mmol/L. Urine ketones are absent. Blood acylcarnitine profile shows elevated C8 species.</p>
+    <div class="answer">
+      <strong>MCADD — Medium-Chain Acyl-CoA Dehydrogenase Deficiency.</strong> Infant fasted overnight → glycogen depleted in 6h → needs fat oxidation → MCAD absent → C6–C12 fatty acids cannot be oxidised → no acetyl-CoA from fat → no ketones → no alternative fuel for brain → hypoketotic hypoglycaemia → coma → SIDS risk.<br>
+      <strong>Key:</strong> Absence of ketonuria despite severe hypoglycaemia is the diagnostic clue (normal babies would be ketotic when hypoglycaemic). Dx confirmed by C8 acylcarnitine on MS/MS. All infants are screened at birth in many countries for exactly this reason.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SM-12 ============================================================ -->
+<section class="sm-section" id="sm12">
+  <div class="sm-header">
+    <div>
+      <div class="sm-num-big">SM-12</div>
+      <div class="sm-title">Ketogenesis &amp; DKA</div>
+    </div>
+  </div>
+  <div class="sm-essence">Ketone bodies are the brain's emergency fuel. In DKA, they are produced faster than they can be used — and the blood turns acidic.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Ketogenesis (in liver mitochondria only):</strong>
+      <div class="flow" style="margin:12px 0; flex-wrap:wrap;">
+        <div class="flow-step">2 Acetyl-CoA</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Acetoacetyl-CoA</div><div class="flow-arrow">→</div>
+        <div class="flow-step">HMG-CoA</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Acetoacetate</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">β-Hydroxybutyrate</div><div class="flow-arrow">or →</div>
+        <div class="flow-step red">Acetone (exhaled)</div>
+      </div>
+
+      <strong>Why the LIVER makes but CANNOT USE ketones:</strong><br>
+      Liver lacks <strong>Succinyl-CoA:3-oxoacid CoA transferase (Thiophorase)</strong> → cannot activate acetoacetate back to acetoacetyl-CoA → cannot use ketones for fuel. This enzyme is present in all other tissues (brain, heart, muscle).
+
+      <strong>Fate of ketones in tissues (outside liver):</strong>
+      <div class="flow" style="margin:12px 0;">
+        <div class="flow-step">Acetoacetate</div><div class="flow-arrow">+</div>
+        <div class="flow-step">Succinyl-CoA</div><div class="flow-arrow">→ Thiophorase →</div>
+        <div class="flow-step green">Acetoacetyl-CoA → 2 Acetyl-CoA</div><div class="flow-arrow">→ TCA →</div>
+        <div class="flow-step green">ATP</div>
+      </div>
+
+      <strong>Rothera's test:</strong> Detects acetone + acetoacetate in urine (NOT β-hydroxybutyrate). In DKA, if β-HB >> acetoacetate, Rothera's can be falsely negative or weakly positive even in severe DKA.
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">DKA (Type 1 DM)</div><div>No insulin → GLUT4 dormant → cells starve → glucagon ↑↑ → ↑ lipolysis → ↑ fatty acids → ↑ β-oxidation → ↑ Acetyl-CoA → overwhelms TCA → ketogenesis ↑↑ → ketonaemia → metabolic acidosis. Fruity breath = acetone. Anion gap = ↑ acetoacetate + β-HB.</div>
+        <div class="k">Starvation ketosis vs DKA</div><div>Starvation → moderate ketosis, pH >7.3, glucose normal. DKA → severe ketonuria, pH &lt;7.3, glucose >11 mmol/L, +/- HHS features. Both respond to glucose; DKA needs insulin.</div>
+        <div class="k">Ketogenic diet</div><div>High fat + very low carb → mimics starvation → sustained ketosis → ketones fuel brain → used for refractory epilepsy (anti-seizure mechanism unclear but effective). Also increasingly for metabolic syndrome.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>"The liver makes ketones but cannot use them"</strong> = because it lacks thiophorase (succinyl-CoA:3-oxoacid CoA transferase). This is the single most important fact about ketone metabolism.<br><br>
+      <strong>Ketone bodies in order of abundance in DKA: β-Hydroxybutyrate > Acetoacetate > Acetone.</strong> Dipstick tests (Rothera's) only detect the last two — so the dipstick can UNDERESTIMATE ketosis in severe DKA when β-HB is dominant. Clinical implication: treat based on clinical picture + blood β-HB, not just urine dipstick.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-12</div>
+    <h3>The Fruity-Breathed Teenager</h3>
+    <p>A 16-year-old known Type 1 diabetic is brought in drowsy with vomiting for 12 hours. He forgot his insulin for 2 days. Blood glucose: 28 mmol/L. pH: 7.18. Bicarb: 10 mEq/L. Urine dipstick: ketones 3+.</p>
+    <div class="answer">
+      <strong>Diabetic Ketoacidosis.</strong> No insulin → cells starve → glucagon dominates → lipolysis → ↑ FFA → ↑ β-oxidation → ↑ Acetyl-CoA (TCA is already full — no OAA to condense with, because GNG has drained OAA) → ketogenesis → acetoacetate + β-hydroxybutyrate → H⁺ → metabolic acidosis with ↑ anion gap.<br>
+      <strong>Fruity breath = acetone</strong> (exhaled — volatile, non-metabolised).<br>
+      <strong>Treatment:</strong> IV fluids + insulin infusion (suppresses lipolysis and ketogenesis, restores GLUT4, reduces glucose) + K⁺ replacement (insulin drives K⁺ into cells → hypokalaemia during treatment).
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SM-13 ============================================================ -->
+<section class="sm-section" id="sm13">
+  <div class="sm-header">
+    <div>
+      <div class="sm-num-big">SM-13</div>
+      <div class="sm-title">Integrated Starvation — The Body's Survival Playbook</div>
+    </div>
+  </div>
+  <div class="sm-essence">During starvation, the body runs through a precisely timed fuel hierarchy. Understanding this hierarchy predicts every symptom and every intervention point.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Hour-by-Hour Fuel Switch During Fasting:</strong>
+      <table>
+        <tr><th>Time</th><th>Fuel Source</th><th>Organ Providing</th><th>Hormones</th></tr>
+        <tr><td>0–4 hrs</td><td>Blood glucose</td><td>Diet / liver glycogen</td><td>Insulin ↓, Glucagon ↑</td></tr>
+        <tr><td>4–8 hrs</td><td>Liver glycogen depleting</td><td>Liver glycogenolysis</td><td>Glucagon ↑, Adrenaline ↑</td></tr>
+        <tr><td>8–16 hrs</td><td>Gluconeogenesis begins</td><td>Liver (from lactate, Ala, glycerol)</td><td>Cortisol ↑ (amino acid release from muscle)</td></tr>
+        <tr><td>16–48 hrs</td><td>Fat → FFA + glycerol</td><td>Adipose tissue lipolysis</td><td>Glucagon, Cortisol, GH</td></tr>
+        <tr><td>2–3 days</td><td>Ketones + FFA</td><td>Liver (ketogenesis)</td><td>High glucagon:insulin ratio</td></tr>
+        <tr><td>Prolonged (weeks)</td><td>Ketones fuel brain (↑ to 60–70%); muscle protein spared</td><td>Liver; adipose</td><td>Low insulin; high glucagon; ↑ ketones</td></tr>
+      </table>
+
+      <strong>Brain's adaptation to starvation:</strong><br>
+      Normally brain uses only glucose (GLUT3 — constitutive). After 2–3 days of starvation → brain adapts to use β-hydroxybutyrate (60–70% of fuel) → protein sparing (less muscle catabolism) → survival extended. This is the rationale behind the "protein-sparing modified fast."
+    </div>
+  </div>
+
+  <div class="box food">
+    <div class="box-header">🍎 Food for Thought</div>
+    <div class="box-body">
+      Why can you survive 40+ days of starvation (as Gandhi demonstrated), but only 3 days without water? Because fat stores are large and ketone bodies can replace most of the brain's glucose needs. But dehydration kills kidneys within days. The body has massive caloric reserves but minimal water reserves. This is why caloric restriction for weight loss is very different from water deprivation — metabolically, they are completely different crises.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-13</div>
+    <h3>The Hunger Strike Prisoner</h3>
+    <p>A political prisoner on hunger strike for 30 days is brought in semi-conscious. He has been drinking only water. Glucose: 3.2 mmol/L. Urine ketones: 4+. Blood β-HB: 5 mmol/L. Albumin: 2.8 g/dL.</p>
+    <div class="answer">
+      <strong>Prolonged starvation.</strong> Day 30: glycogen long gone, brain adapted to ketones (~60% of its fuel), some muscle catabolism (alanine → liver → GNG → residual glucose for RBCs and renal medulla which CANNOT use ketones). ↓ Albumin = muscle protein breakdown for GNG despite ketone adaptation.<br>
+      <strong>Refeeding syndrome risk:</strong> When you start feeding this patient → glucose → insulin surges → K⁺, Mg²⁺, PO₄³⁻ shift into cells suddenly → hypokalaemia, hypomagnesaemia, hypophosphataemia → cardiac arrhythmia, respiratory failure. Feed SLOWLY; monitor electrolytes; supplement K⁺, Mg²⁺, PO₄³⁻ and Thiamine before refeeding.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SM-14 ============================================================ -->
+<section class="sm-section" id="sm14">
+  <div class="sm-header">
+    <div>
+      <div class="sm-num-big">SM-14</div>
+      <div class="sm-title">Diabetes Mellitus — The Master Clinical Integration</div>
+    </div>
+  </div>
+  <div class="sm-essence">Diabetes is not one disease — it is a spectrum of insulin failure. Every drug in diabetology targets a specific point in the glucose-insulin axis we have built in this module.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <table>
+        <tr><th></th><th>Type 1 DM</th><th>Type 2 DM</th></tr>
+        <tr><td>Mechanism</td><td>Autoimmune destruction of β-cells → zero insulin</td><td>Insulin resistance + progressive β-cell failure</td></tr>
+        <tr><td>Onset</td><td>Childhood (usually); acute</td><td>Middle age; insidious</td></tr>
+        <tr><td>DKA risk</td><td>High (no insulin at all)</td><td>Low (some insulin present; HHS more common)</td></tr>
+        <tr><td>Treatment</td><td>Insulin always</td><td>Lifestyle → oral agents → insulin</td></tr>
+      </table>
+
+      <strong>Monitoring glycaemic control:</strong>
+      <div class="kv" style="margin-top:12px;">
+        <div class="k">HbA1c</div><div>Non-enzymatic glycation of N-terminal Val of β-globin chain. Reflects 2–3 month average glucose. NOT valid in haemolytic anaemia, haemoglobinopathies, or recent transfusion.</div>
+        <div class="k">Fructosamine</div><div>Non-enzymatic glycation of albumin. Reflects 2–3 WEEK average. Used when HbA1c unreliable (haemolytic anaemia, pregnancy).</div>
+        <div class="k">C-peptide</div><div>Equimolar with insulin from proinsulin cleavage. Used to distinguish Type 1 (C-peptide undetectable) from Type 2 (C-peptide present). Also detects insulinoma (↑ C-peptide + ↑ insulin with hypoglycaemia).</div>
+      </div>
+
+      <strong>Antidiabetic Drugs — Mechanism at a Glance:</strong>
+      <table>
+        <tr><th>Drug Class</th><th>Mechanism</th><th>Key Note</th></tr>
+        <tr><td>Metformin</td><td>↑ AMPK → ↓ GNG, ↑ GLUT4</td><td>No hypoglycaemia; lactic acidosis risk in renal failure</td></tr>
+        <tr><td>Sulphonylureas</td><td>Close K_ATP channels in β-cell → ↑ insulin secretion</td><td>Hypoglycaemia risk; weight gain</td></tr>
+        <tr><td>GLP-1 agonists</td><td>↑ Insulin, ↓ Glucagon, ↓ appetite, ↓ gastric emptying</td><td>Weight loss; CV benefit; injectable</td></tr>
+        <tr><td>DPP-4 inhibitors</td><td>↑ Endogenous GLP-1 (block its degradation)</td><td>Weight neutral</td></tr>
+        <tr><td>SGLT-2 inhibitors</td><td>↓ Renal glucose reabsorption → glycosuria</td><td>CV + renal protection; UTI risk; DKA risk (Type 1)</td></tr>
+        <tr><td>Thiazolidinediones</td><td>↑ PPARγ → ↑ insulin sensitivity in adipose/muscle</td><td>Weight gain; fluid retention; contraindicated in HF</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>HbA1c reflects 2–3 months</strong> (RBC lifespan = 120 days). Fructosamine reflects 2–3 weeks (albumin half-life = 14–21 days). Use fructosamine in haemolytic anaemia where RBCs turn over faster → HbA1c falsely low.<br><br>
+      <strong>DKA vs HHS:</strong> DKA = Type 1 mostly; ketonaemia + acidosis; moderate hyperglycaemia. HHS = Type 2; no/trace ketones (some insulin prevents lipolysis); severe hyperglycaemia (>33 mmol/L) + profound dehydration.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-14</div>
+    <h3>The Pregnant Diabetic</h3>
+    <p>A woman with Type 1 DM at 26 weeks gestation has HbA1c of 9.2%. You want to monitor her glucose control more frequently than every 3 months.</p>
+    <div class="answer">
+      <strong>Use Fructosamine.</strong> In pregnancy, the physiological increase in RBC turnover means HbA1c may be falsely low (newer, less glycated RBCs predominate). Fructosamine (reflects albumin glycation over 2–3 weeks) gives a more accurate recent picture of control during pregnancy.<br>
+      <strong>Also consider:</strong> Continuous glucose monitoring (CGM) is standard of care in T1DM in pregnancy — gives real-time data, including time-in-range, which is more clinically relevant than any glycated protein.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SM-15 ============================================================ -->
+<section class="sm-section" id="sm15">
+  <div class="sm-header">
+    <div>
+      <div class="sm-num-big">SM-15</div>
+      <div class="sm-title">Eicosanoids, Alcohol &amp; Fatty Liver</div>
+    </div>
+  </div>
+  <div class="sm-essence">Eicosanoids are the body's local signalling molecules derived from arachidonic acid. Alcohol disrupts fat metabolism at every level — and NSAIDs/aspirin work by targeting exactly this pathway.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Arachidonic Acid Cascade:</strong>
+      <div class="flow" style="margin:12px 0; flex-wrap:wrap;">
+        <div class="flow-step">Membrane Phospholipids</div><div class="flow-arrow">→ Phospholipase A₂ (blocked by glucocorticoids via Annexin-1) →</div>
+        <div class="flow-step">Arachidonic Acid (20C)</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;">
+        <div style="background:#EBF5FB; padding:14px; border-radius:8px; border-left:4px solid #1A5276;">
+          <strong style="color:#1A5276;">COX Pathway</strong><br>
+          Arachidonic acid → PGG₂ → PGH₂ → <strong>Prostaglandins, Thromboxane A₂, Prostacyclin (PGI₂)</strong><br>
+          <em style="font-size:12px;">Blocked by NSAIDs (COX-1+2) and Aspirin (irreversible acetylation of COX Ser530)</em>
+        </div>
+        <div style="background:#FDEDEC; padding:14px; border-radius:8px; border-left:4px solid #922B21;">
+          <strong style="color:#922B21;">LOX Pathway</strong><br>
+          Arachidonic acid → Leukotrienes (LTB4, LTC4, LTD4, LTE4)<br>
+          <em style="font-size:12px;">Blocked by Zileuton (5-LOX inhibitor), Montelukast (LTD4 receptor antagonist)</em>
+        </div>
+      </div>
+
+      <strong style="display:block; margin-top:16px;">Alcohol → Fatty Liver — The Three Metabolic Effects:</strong>
+      <ol style="margin-top:8px;">
+        <li><strong>↑ NADH/NAD⁺ ratio</strong> → glycolysis forced, GNG blocked, fat synthesis preferred → steatosis</li>
+        <li><strong>Acetaldehyde</strong> → toxic to mitochondria + protein adducts → inflammation → alcoholic hepatitis</li>
+        <li><strong>CYP2E1 induction</strong> → oxidative stress (NAPQI-like mechanism) → cell death → cirrhosis</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">Aspirin (low-dose)</div><div>Irreversibly acetylates COX-1 in platelets (no nucleus → cannot regenerate COX) → ↓ TXA₂ → ↓ platelet aggregation → antiplatelet. COX-1 in endothelium regenerates (nucleated) → PGI₂ (antithrombotic) still made.</div>
+        <div class="k">Aspirin (high-dose)</div><div>Uncouples OXPHOS + inhibits CO₂/H⁺ sensing in brain → hyperventilation (↓ PaCO₂) → respiratory alkalosis first → then metabolic acidosis (salicylate accumulation). Mixed acid-base disorder.</div>
+        <div class="k">Celecoxib</div><div>COX-2 selective → ↓ GI bleeding vs non-selective NSAIDs (COX-1 protects gastric mucosa). But ↑ CV risk (PGI₂ from COX-2 in vessels is antiplatelet — blocking it tips toward thrombosis).</div>
+        <div class="k">Montelukast</div><div>LTD4 antagonist → blocks bronchoconstriction caused by leukotrienes (major pathway in aspirin-exacerbated asthma / "aspirin-sensitive asthma") → useful add-on in asthma and allergic rhinitis.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Aspirin mechanism is IRREVERSIBLE</strong> in platelets (covalent Ser acetylation of COX). Single dose of aspirin → 7–10 day effect (platelet lifespan). Before elective surgery, stop aspirin 7–10 days in advance.<br><br>
+      <strong>Leukotrienes vs Prostaglandins in asthma:</strong> NSAIDs/aspirin may WORSEN asthma in aspirin-sensitive patients by shunting arachidonic acid to LOX → ↑ leukotrienes → ↑ bronchoconstriction. This is why aspirin is contraindicated in aspirin-exacerbated respiratory disease (AERD).<br><br>
+      <strong>Alcohol and hypertriglyceridaemia:</strong> ↑ NADH → ↑ VLDL synthesis (↑ fat synthesis) → ↑ TG. Alcohol is one of the most common secondary causes of hypertriglyceridaemia.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-15</div>
+    <h3>The Asthmatic Surgeon</h3>
+    <p>A 42-year-old asthmatic is given aspirin after his laparoscopic cholecystectomy (standard perioperative antiplatelet). Within 30 minutes he has acute severe bronchospasm not responding to his salbutamol inhaler.</p>
+    <div class="answer">
+      <strong>Aspirin-Exacerbated Respiratory Disease (AERD / Samter's Triad).</strong> Aspirin blocks COX-1/2 → ↓ PGE₂ (bronchodilatory prostaglandin that normally suppresses LOX activity) → LOX uninhibited → ↑ leukotrienes (LTC4, LTD4) → severe bronchoconstriction.<br>
+      <strong>Treatment:</strong> Stop aspirin. IV magnesium sulphate, IV hydrocortisone, salbutamol nebulisers, Montelukast (LTD4 antagonist). In future: use paracetamol or COX-2 selective agents (lower risk); desensitisation protocols exist for patients who need aspirin for cardiac indications.
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div style="background:#1a1a2e; color:#BDC3C7; text-align:center; padding:32px; font-size:13px; margin-top:40px;">
+  <div style="font-family:'Playfair Display', serif; font-size:20px; color:white; margin-bottom:8px;">Pillar 1 Complete</div>
+  Cross-references: Vitamin cofactors (B1, B2, B3, B5) → Pillar 4 SM-2 | Carnitine transport → Pillar 3 SM-3 | Insulin receptor (RTK) → Pillar 4 SM-5 | NADPH → Antioxidants → Pillar 4 SM-6
+</div>
+
+</main>
+
+<script>
+// Highlight active sidebar link on scroll
+const sections = document.querySelectorAll('.sm-section');
+const links = document.querySelectorAll('#sidebar nav a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const id = entry.target.id;
+      const link = document.querySelector(`#sidebar nav a[href="#${id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

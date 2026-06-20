@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pillar 3 — Molecular Lesion Module</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&family=Fira+Mono&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--core-bg:#EBF5FB;--core-border:#1A5276;--core-head:#1A5276;--bridge-bg:#E9F7EF;--bridge-border:#1E8449;--bridge-head:#1E8449;--pyq-bg:#FDEDEC;--pyq-border:#922B21;--pyq-head:#922B21;--food-bg:#FEF9E7;--food-border:#D4AC0D;--food-head:#9A7D0A;--pearl-bg:#EAF9F5;--pearl-border:#117A65;--pearl-head:#117A65;--mnemonic-bg:#F5EEF8;--mnemonic-border:#6C3483;--mnemonic-head:#6C3483;--pillar-color:#117A65;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:#F8F9FA;color:#1a1a2e;display:flex;min-height:100vh;}
+#sidebar{width:260px;min-width:260px;background:#0d2318;color:#fff;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;}
+#sidebar .pillar-title{background:var(--pillar-color);padding:20px 16px 14px;font-family:'Playfair Display',serif;font-size:14px;line-height:1.4;}
+#sidebar .pillar-title span{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.8;display:block;margin-bottom:4px;}
+#sidebar nav{padding:10px 0;flex:1;}
+#sidebar nav a{display:block;padding:9px 16px;color:#A9DFBF;text-decoration:none;font-size:12px;font-weight:500;border-left:3px solid transparent;transition:all .2s;}
+#sidebar nav a:hover,#sidebar nav a.active{color:#fff;border-left-color:#2ECC71;background:rgba(255,255,255,.07);}
+#sidebar nav a .sm-num{font-family:'Fira Mono';font-size:10px;color:#2ECC71;display:block;}
+#main{flex:1;overflow-y:auto;}
+.hero{background:linear-gradient(135deg,#0d2318 0%,#117A65 60%,#1E8449 100%);color:white;padding:60px 48px 48px;position:relative;overflow:hidden;}
+.hero::after{content:'🧪';position:absolute;right:48px;top:50%;transform:translateY(-50%);font-size:120px;opacity:.08;}
+.hero .badge{font-family:'Fira Mono';font-size:11px;letter-spacing:3px;text-transform:uppercase;background:rgba(255,255,255,.15);padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:16px;}
+.hero h1{font-family:'Playfair Display',serif;font-size:42px;line-height:1.2;margin-bottom:16px;}
+.hero p{font-size:16px;opacity:.85;max-width:600px;line-height:1.7;}
+.sm-section{padding:40px 48px 60px;border-bottom:2px solid #ECF0F1;}
+.sm-section:last-child{border-bottom:none;}
+.sm-header{position:sticky;top:0;background:#F8F9FA;padding:20px 0 16px;z-index:10;border-bottom:2px solid var(--pillar-color);margin-bottom:28px;display:flex;align-items:baseline;gap:16px;}
+.sm-num-big{font-family:'Fira Mono';font-size:13px;color:var(--pillar-color);font-weight:700;letter-spacing:1px;}
+.sm-title{font-family:'Playfair Display',serif;font-size:26px;color:#1a1a2e;}
+.sm-essence{font-size:13px;color:#7F8C8D;font-style:italic;margin-top:4px;padding-left:2px;margin-bottom:24px;}
+.sm-intro{font-size:16px;line-height:1.8;color:#2C3E50;margin-bottom:28px;padding:20px 24px;background:white;border-radius:12px;border-left:5px solid var(--pillar-color);}
+.box{border-radius:12px;margin-bottom:20px;overflow:hidden;}
+.box-header{padding:12px 20px;color:white;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:8px;}
+.box-body{padding:20px 24px;font-size:14px;line-height:1.8;}
+.box.core{background:var(--core-bg);border:2px solid var(--core-border);}
+.box.core .box-header{background:var(--core-head);}
+.box.bridge{background:var(--bridge-bg);border:2px solid var(--bridge-border);}
+.box.bridge .box-header{background:var(--bridge-head);}
+.box.pyq{background:var(--pyq-bg);border:2px solid var(--pyq-border);}
+.box.pyq .box-header{background:var(--pyq-head);}
+.box.food{background:var(--food-bg);border:2px solid var(--food-border);}
+.box.food .box-header{background:var(--food-head);}
+.box.pearl{background:var(--pearl-bg);border:2px solid var(--pearl-border);}
+.box.pearl .box-header{background:var(--pearl-head);}
+.box.mnemonic{background:var(--mnemonic-bg);border:2px solid var(--mnemonic-border);}
+.box.mnemonic .box-header{background:var(--mnemonic-head);}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:14px 0;}
+.flow-step{background:var(--core-head);color:white;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;font-family:'Fira Mono';text-align:center;}
+.flow-arrow{font-size:18px;color:var(--core-head);font-weight:700;}
+.flow-step.green{background:var(--bridge-head);}
+.flow-step.red{background:var(--pyq-head);}
+.flow-step.purple{background:var(--mnemonic-head);}
+.flow-step.gold{background:var(--food-head);}
+.flow-step.grey{background:#7F8C8D;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+th{background:rgba(0,0,0,.08);padding:8px 12px;text-align:left;font-weight:700;}
+td{padding:8px 12px;border-bottom:1px solid rgba(0,0,0,.06);}
+tr:hover td{background:rgba(0,0,0,.02);}
+.scenario{background:#0d2318;color:#ECF0F1;border-radius:16px;padding:28px 32px;margin-top:24px;position:relative;overflow:hidden;}
+.scenario::before{content:'🏥';position:absolute;right:24px;top:20px;font-size:48px;opacity:.15;}
+.scenario-badge{font-family:'Fira Mono';font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#A9DFBF;margin-bottom:10px;}
+.scenario h3{font-family:'Nunito',sans-serif;font-size:18px;color:#A9DFBF;margin-bottom:12px;}
+.scenario p{font-size:14px;line-height:1.8;opacity:.9;margin-bottom:8px;}
+.scenario .answer{margin-top:14px;padding:14px;background:rgba(255,255,255,.07);border-radius:8px;font-size:13px;line-height:1.7;}
+.scenario .answer strong{color:#A9DFBF;}
+.kv{display:grid;grid-template-columns:200px 1fr;gap:6px 12px;font-size:13px;}
+.kv .k{font-weight:700;color:var(--core-head);}
+mark{background:#FAD7A0;padding:1px 4px;border-radius:3px;}
+code{font-family:'Fira Mono';background:rgba(0,0,0,.08);padding:1px 6px;border-radius:4px;font-size:12px;}
+ul,ol{padding-left:20px;}
+li{margin-bottom:4px;}
+strong{color:#1a1a2e;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="pillar-title">
+    <span>Pillar 3</span>
+    Molecular Lesion Module
+  </div>
+  <nav>
+    <a href="#sm1"><span class="sm-num">SM-1</span>Amino Acid Properties</a>
+    <a href="#sm2"><span class="sm-num">SM-2</span>Protein Structure</a>
+    <a href="#sm3"><span class="sm-num">SM-3</span>Haemoglobin</a>
+    <a href="#sm4"><span class="sm-num">SM-4</span>Collagen &amp; ECM</a>
+    <a href="#sm5"><span class="sm-num">SM-5</span>Enzymes &amp; Kinetics</a>
+    <a href="#sm6"><span class="sm-num">SM-6</span>Vitamins as Cofactors</a>
+    <a href="#sm7"><span class="sm-num">SM-7</span>Inborn Errors of Metabolism</a>
+    <a href="#sm8"><span class="sm-num">SM-8</span>Sphingolipids &amp; LSDs</a>
+    <a href="#sm9"><span class="sm-num">SM-9</span>Haem Synthesis &amp; Porphyrias</a>
+    <a href="#sm10"><span class="sm-num">SM-10</span>Haem Degradation &amp; Jaundice</a>
+  </nav>
+</aside>
+
+<main id="main">
+<div class="hero">
+  <div class="badge">Pillar 3 of 4</div>
+  <h1>Molecular Lesion Module</h1>
+  <p>From the shape of an amino acid side chain to the colour of jaundiced sclera — this pillar follows the consequence of a single molecular defect as it cascades into clinical disease. Every enzyme, every structure, every cofactor exists to prevent a specific kind of molecular catastrophe.</p>
+</div>
+
+<!-- SM-1 -->
+<section class="sm-section" id="sm1">
+  <div class="sm-header"><div><div class="sm-num-big">SM-01</div><div class="sm-title">Amino Acid Properties</div></div></div>
+  <div class="sm-essence">The 20 amino acids are the chemical alphabet of proteins. Their side chains determine every property of every protein ever made.</div>
+  <div class="sm-intro">
+    Twenty amino acids. Twenty R-groups. Infinite protein possibilities. The secret is that the R-group (side chain) is everything — it determines whether an amino acid is soluble or hydrophobic, charged or neutral, reactive or inert. Before you can understand enzyme catalysis, protein folding, or haemoglobin, you must speak the chemical language of the side chains.
+  </div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Classification by R-group:</strong>
+      <table>
+        <tr><th>Category</th><th>Amino Acids</th><th>Key Property</th></tr>
+        <tr><td>Non-polar, aliphatic</td><td>Gly, Ala, Val, Leu, Ile, Pro, Met</td><td>Hydrophobic core of proteins</td></tr>
+        <tr><td>Aromatic</td><td>Phe, Trp, Tyr</td><td>Absorb UV at 280nm; bulky rings</td></tr>
+        <tr><td>Polar, uncharged</td><td>Ser, Thr, Cys, Asn, Gln</td><td>H-bond donors/acceptors</td></tr>
+        <tr><td>Positively charged</td><td>Lys (+), Arg (+), His (depends on pH)</td><td>Bind DNA, phospholipids</td></tr>
+        <tr><td>Negatively charged</td><td>Asp (−), Glu (−)</td><td>Active site catalysis, Ca²⁺ binding</td></tr>
+      </table>
+
+      <strong>Essential AAs — Mnemonic:</strong>
+      <div style="background:#F5EEF8;padding:14px;border-radius:8px;margin:12px 0;border-left:4px solid #6C3483;">
+        <strong style="color:#6C3483;">PVT TIM HALL</strong> (Private Tim Hall)<br>
+        <em>P</em>he · <em>V</em>al · <em>T</em>hr · <em>T</em>rp · <em>I</em>le · <em>M</em>et · <em>H</em>is · <em>A</em>rg · <em>L</em>eu · <em>L</em>ys<br>
+        (His and Arg conditionally essential — needed during growth/stress)
+      </div>
+
+      <strong>pI Calculation:</strong>
+      <div class="kv" style="margin-top:8px;">
+        <div class="k">Neutral AA (e.g. Glycine)</div><div>pI = (pKa1 + pKa2) / 2 = (2.34 + 9.60) / 2 = <mark>6.1</mark> ← PYQ-confirmed (INI May '25)</div>
+        <div class="k">Acidic AA (Asp/Glu)</div><div>pI = average of the TWO LOWEST pKa values (both carboxyl groups)</div>
+        <div class="k">Basic AA (Lys/Arg)</div><div>pI = average of the TWO HIGHEST pKa values (α-amino + R-amino)</div>
+      </div>
+
+      <strong>Key AA Derivatives (PYQ-critical Table):</strong>
+      <table>
+        <tr><th>Amino Acid</th><th>Derivative</th><th>Cofactor Needed</th></tr>
+        <tr><td>Tyrosine</td><td>Thyroxine (T4), Catecholamines, Melanin</td><td>Copper (for tyrosinase → melanin)</td></tr>
+        <tr><td>Tryptophan</td><td>Serotonin → <mark>Melatonin</mark>, Niacin (B3)</td><td>B6 (5-HTP decarboxylase)</td></tr>
+        <tr><td>Glycine</td><td><mark>Creatine</mark>, Porphyrins, Bile salts, Glutathione</td><td>SAM (for creatine synthesis)</td></tr>
+        <tr><td>Cysteine</td><td><mark>Taurine</mark>, Glutathione (GSH), Coenzyme A</td><td>B6</td></tr>
+        <tr><td>Histidine</td><td>Histamine, Carnosine</td><td>B6 (histidine decarboxylase)</td></tr>
+        <tr><td>Glutamate</td><td>GABA, Glutamine, α-KG</td><td>B6 (GABA from glutamate)</td></tr>
+        <tr><td>Arginine</td><td>Creatine, Nitric Oxide (NO), Urea</td><td>BH4 (for NO synthase)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>INI-CET Nov '25: Amino acid derivatives:</strong> Tyr→Thyroxine ✓; Trp→Melatonin ✓; Gly→Creatine ✓; Cys→Taurine ✓. These four combinations are extremely high-yield.<br><br>
+      <strong>Creatine is NOT a neurotransmitter</strong> (INI May '24). It is a high-energy phosphate buffer (Phosphocreatine → ATP in muscle). Neurotransmitters from AAs include: Dopamine, Noradrenaline, Serotonin, GABA, Glutamate, Histamine, Glycine (inhibitory NT).<br><br>
+      <strong>Glycine pI = 6.1</strong> — commit this to memory. Do not confuse with the pKa values (2.34 and 9.6).
+    </div>
+  </div>
+
+  <div class="box mnemonic">
+    <div class="box-header">🧠 Original Mnemonic</div>
+    <div class="box-body">
+      <strong>Aromatic AAs absorb UV — "The Pharaoh With Tyres":</strong><br>
+      <em>PHenylalanine · tryptoPHan · TYROsine</em> — all have benzene-like rings → absorb at 280nm → protein concentration measured at A₂₈₀.<br><br>
+      <strong>Amino acids with -SH groups: "Cysteine Holds the Sulfur Secret"</strong><br>
+      <em>Only Cysteine has a free thiol (-SH). Two cysteines → disulfide bond (-S-S-) = stabilises protein structure (e.g., keratin, IgG). Methionine has sulfur but in a thioether (cannot form disulfides).</em>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-01</div>
+    <h3>The Night Shift Worker Who Can't Sleep</h3>
+    <p>A 32-year-old nurse working permanent night shifts complains of insomnia and depression. She asks if there is any biochemical basis for her symptoms.</p>
+    <div class="answer">
+      <strong>Tryptophan → Serotonin → Melatonin pathway disruption.</strong> Light suppresses melatonin synthesis (from serotonin, from tryptophan, via AANAT and ASMT enzymes in the pineal gland). Night shift workers have disrupted light-dark cycles → abnormal melatonin peaks → circadian rhythm disorder → insomnia. Serotonin deficit → depression (SSRIs target serotonin reuptake).<br>
+      <strong>B6 (pyridoxine) connection:</strong> Both 5-HTP decarboxylase (Trp→serotonin) and DOPA decarboxylase (DOPA→dopamine) require PLP (active B6). B6 deficiency → ↓ serotonin AND ↓ dopamine. Clinical tip: Oral contraceptives deplete B6 → depression in OCP users.
+    </div>
+  </div>
+</section>
+
+<!-- SM-2 -->
+<section class="sm-section" id="sm2">
+  <div class="sm-header"><div><div class="sm-num-big">SM-02</div><div class="sm-title">Protein Structure — The Architecture of Life</div></div></div>
+  <div class="sm-essence">Proteins fold spontaneously into precise shapes determined entirely by their amino acid sequence. When folding goes wrong, the consequences range from cystic fibrosis to prion disease.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Four Structural Levels:</strong>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;">
+        <div style="background:#EBF5FB;padding:14px;border-radius:10px;border-left:4px solid #1A5276;">
+          <strong style="color:#1A5276;">1° Primary</strong><br>
+          <div style="font-size:12px;margin-top:6px;">Sequence of amino acids. Held by peptide bonds (covalent). Determined by DNA. One change → disease (e.g., HbS: Glu→Val).</div>
+        </div>
+        <div style="background:#E9F7EF;padding:14px;border-radius:10px;border-left:4px solid #1E8449;">
+          <strong style="color:#1E8449;">2° Secondary</strong><br>
+          <div style="font-size:12px;margin-top:6px;">α-helix (H-bonds within one chain, 3.6 aa/turn) and β-sheet (H-bonds between adjacent chains). No sequence specificity — just H-bonds between backbone NH and C=O.</div>
+        </div>
+        <div style="background:#FEF9E7;padding:14px;border-radius:10px;border-left:4px solid #9A7D0A;">
+          <strong style="color:#9A7D0A;">3° Tertiary</strong><br>
+          <div style="font-size:12px;margin-top:6px;">Overall 3D shape of one polypeptide. Stabilised by: hydrophobic interactions (strongest!), disulfide bonds (–S–S–), H-bonds, ionic bonds.</div>
+        </div>
+        <div style="background:#FDEDEC;padding:14px;border-radius:10px;border-left:4px solid #922B21;">
+          <strong style="color:#922B21;">4° Quaternary</strong><br>
+          <div style="font-size:12px;margin-top:6px;">Multiple polypeptide subunits assembled. Example: Haemoglobin (2α + 2β), collagen (triple helix of 3 chains). Same forces as tertiary.</div>
+        </div>
+      </div>
+
+      <strong>Anfinsen's Experiment (Nobel 1972):</strong> Ribonuclease A was completely denatured + its disulfide bonds reduced → it refolded spontaneously when denaturants removed → proved that primary sequence contains ALL information needed for correct 3D folding. Basis of the "protein folding problem."
+
+      <strong>Amyloid / Misfolding Diseases:</strong><br>
+      Normal protein → stress, mutation → misfolded → β-sheet aggregates → amyloid fibrils → organ damage.
+      <table>
+        <tr><th>Disease</th><th>Protein</th><th>Organ Affected</th></tr>
+        <tr><td>Alzheimer's disease</td><td>Amyloid-β (Aβ42) + Tau (tau tangles)</td><td>Brain</td></tr>
+        <tr><td>Type 2 Diabetes</td><td>IAPP (Islet Amyloid Polypeptide)</td><td>Pancreatic β-cells</td></tr>
+        <tr><td>AL Amyloidosis</td><td>Ig light chains (monoclonal)</td><td>Kidney, heart, liver</td></tr>
+        <tr><td>Prion disease (CJD)</td><td>PrPˢᶜ (misfolded PrPᶜ)</td><td>Brain</td></tr>
+        <tr><td>AA Amyloidosis</td><td>SAA (serum amyloid A)</td><td>Kidney → chronic infection/inflammation</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Strongest stabilising force in tertiary structure = hydrophobic interactions</strong> (NOT disulfide bonds — disulfides are covalent but fewer in number; hydrophobic interactions are more numerous). The hydrophobic core drives protein folding.<br><br>
+      <strong>Collagen is NOT a globular protein</strong> — it is a fibrous protein. Keratin, collagen, and elastin are all fibrous (structural); haemoglobin, myoglobin, enzymes are globular (functional).<br><br>
+      <strong>Cystic Fibrosis (ΔF508 CFTR)</strong> = misfolded protein (tertiary structure defect) → retained in ER → degraded by ERAD → not enough CFTR on cell surface → chloride channel absent → thick mucus.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-02</div>
+    <h3>The Elderly Man With Thickened Tongue &amp; Kidney Failure</h3>
+    <p>A 68-year-old man presents with macroglossia (enlarged tongue), periorbital purpura, and progressive renal failure. Serum protein electrophoresis shows a monoclonal spike. Urine: Bence Jones proteins. Rectal biopsy: Congo red staining shows apple-green birefringence under polarised light.</p>
+    <div class="answer">
+      <strong>AL Amyloidosis (Primary amyloidosis) secondary to Myeloma.</strong> Monoclonal plasma cells → excess Ig light chains (λ or κ) → misfolded light chains form β-sheet fibrils → deposit in kidney (nephrotic syndrome), heart (restrictive cardiomyopathy), tongue (macroglossia), periorbital fat (purpura from amyloid-weakened blood vessel walls).<br>
+      <strong>Congo red + Apple-green birefringence under polarised light = PATHOGNOMONIC of amyloid</strong>.<br>
+      <strong>Treatment:</strong> Treat underlying myeloma (bortezomib + dexamethasone ± autologous stem cell transplant). No treatment reverses established amyloid deposits, but stopping light chain production halts progression.
+    </div>
+  </div>
+</section>
+
+<!-- SM-3 -->
+<section class="sm-section" id="sm3">
+  <div class="sm-header"><div><div class="sm-num-big">SM-03</div><div class="sm-title">Haemoglobin — The Moving Machine</div></div></div>
+  <div class="sm-essence">Haemoglobin is not just an O₂ carrier — it is an allosteric machine that responds to pH, CO₂, temperature, and 2,3-BPG to deliver oxygen exactly where and when it is needed.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>T vs R State:</strong>
+      <table>
+        <tr><th></th><th>T State (Tense / Deoxy)</th><th>R State (Relaxed / Oxy)</th></tr>
+        <tr><td>O₂ affinity</td><td>LOW</td><td>HIGH</td></tr>
+        <tr><td>Stabilised by</td><td>2,3-BPG, H⁺, CO₂, Cl⁻, high temp</td><td>O₂ binding; low CO₂</td></tr>
+        <tr><td>O₂ curve effect</td><td>Right shift (↓ affinity)</td><td>Left shift (↑ affinity)</td></tr>
+      </table>
+
+      <strong>Allosteric Regulators — Effect on O₂ Curve:</strong>
+      <table>
+        <tr><th>Regulator</th><th>Effect on Hb</th><th>Clinical context</th></tr>
+        <tr><td>↑ 2,3-BPG</td><td>RIGHT shift — ↓ O₂ affinity, ↑ O₂ release to tissues</td><td>High altitude, anaemia, PK deficiency</td></tr>
+        <tr><td>↑ H⁺ (↓ pH)</td><td>RIGHT shift (Bohr effect)</td><td>Exercising muscle — more O₂ delivered where needed</td></tr>
+        <tr><td>↑ CO₂</td><td>RIGHT shift (CO₂ binds N-terminus of globin → carbaminoHb)</td><td>Same tissues — CO₂ from metabolism displaces O₂</td></tr>
+        <tr><td>↑ Temperature</td><td>RIGHT shift</td><td>Fever, exercising muscle</td></tr>
+        <tr><td>CO (carbon monoxide)</td><td>LEFT shift (↑ O₂ affinity of remaining hemes) + ↓ O₂ capacity</td><td>CO poisoning: double hit on delivery</td></tr>
+      </table>
+
+      <strong>Haemoglobin Types:</strong>
+      <table>
+        <tr><th>Hb Type</th><th>Chains</th><th>O₂ Affinity</th><th>Note</th></tr>
+        <tr><td>HbA (adult)</td><td>α₂β₂</td><td>Normal (reference)</td><td>95-97% in adults</td></tr>
+        <tr><td>HbA₂</td><td>α₂δ₂</td><td>Similar to HbA</td><td>↑ in β-thalassaemia trait (&gt;3.5%)</td></tr>
+        <tr><td>HbF (fetal)</td><td>α₂γ₂</td><td>HIGH (left-shifted)</td><td>γ-chains don't bind 2,3-BPG well → higher affinity → steals O₂ from mother's HbA</td></tr>
+        <tr><td>HbS</td><td>α₂βˢ₂</td><td>Normal when oxygenated</td><td>Val→Glu at β6; deoxyHbS polymerises → sickling</td></tr>
+        <tr><td>MetHb</td><td>Fe³⁺ (oxidised)</td><td>Cannot carry O₂</td><td>Methylene blue treatment requires NADPH/G6PD</td></tr>
+      </table>
+
+      <strong>HbS — Molecular Mechanism:</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step">GAG → GTG (codon 6 of β-chain)</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">Glu (hydrophilic) → Val (hydrophobic)</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">Deoxygenation exposes β6 Val "sticky patch"</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">Interaction with Phe85/Leu88 hydrophobic pockets</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">HbS polymerises → fibrous rods → sickling</div>
+      </div>
+
+      <strong>Hb Electrophoresis Order (alkaline pH):</strong>
+      <div style="background:#1a1a2e;color:white;padding:14px;border-radius:8px;font-family:'Fira Mono';font-size:13px;margin:12px 0;">
+        ← Cathode &nbsp;&nbsp; <span style="color:#E74C3C;">C</span> · <span style="color:#E67E22;">S</span> · <span style="color:#F1C40F;">A</span> · <span style="color:#2ECC71;">F</span> &nbsp;&nbsp; Anode →<br>
+        <div style="font-size:11px;color:#BDC3C7;margin-top:4px;">HbC(slowest) → HbS → HbA → HbF(fastest)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>2,3-BPG binds in the central cavity of the Hb tetramer</strong>, between the β-chains (INI Nov '23). It stabilises the T state (deoxy form) → right shift → lower O₂ affinity → more O₂ released.<br><br>
+      <strong>2,3-BPG stabilises T-structure (deoxy/low affinity) → right shift</strong> (INI Nov '22). Do NOT confuse T-structure (tense, deoxy, low affinity) with R-structure (relaxed, oxy, high affinity).<br><br>
+      <strong>HbF is LEFT-shifted</strong> (higher O₂ affinity) because γ-chains bind 2,3-BPG poorly → more HbF stays in the R state → extracts O₂ from maternal Hb across the placenta.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-03</div>
+    <h3>The Cyanotic Infant On Hydroxyurea</h3>
+    <p>A 4-year-old child with HbSS SCD is started on hydroxyurea. Over 6 months, his crisis rate falls from 6/year to 1/year. His mother asks why "a cancer drug" is helping sickle cell.</p>
+    <div class="answer">
+      <strong>Hydroxyurea re-activates HbF production.</strong> HbF (α₂γ₂) does NOT sickle when deoxygenated. Hydroxyurea inhibits ribonucleotide reductase → ↓ dNTP → DNA synthesis impaired → haematopoietic stress → γ-globin gene de-repressed → HbF synthesis → dilutes HbS → polymer formation threshold not reached at physiological O₂ → fewer crises.<br>
+      <strong>Target HbF level:</strong> ≥20% HbF significantly reduces sickling. Mechanism also reduces neutrophil count (anti-inflammatory) — crises have an inflammatory component.
+    </div>
+  </div>
+</section>
+
+<!-- SM-4 -->
+<section class="sm-section" id="sm4">
+  <div class="sm-header"><div><div class="sm-num-big">SM-04</div><div class="sm-title">Collagen &amp; Extracellular Matrix</div></div></div>
+  <div class="sm-essence">Collagen is the most abundant protein in the body. Its synthesis involves six post-translational modification steps — each one a clinical disease when it fails.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Collagen Structure — Gly-X-Y Repeat:</strong><br>
+      Every third amino acid MUST be Glycine (the only AA small enough to fit in the triple helix core). X is often Proline, Y is often Hydroxyproline (or Hydroxylysine). <mark>Phenylalanine is NOT abundant in collagen</mark> (INI May '23 PYQ trap).
+
+      <strong>6-Step Synthesis — The Disease Chain:</strong>
+      <table>
+        <tr><th>Step</th><th>Location</th><th>What happens</th><th>Enzyme</th><th>Disease if defective</th></tr>
+        <tr><td>1. Translation</td><td>Ribosome</td><td>Pro-α chains synthesised</td><td>Ribosomes</td><td>—</td></tr>
+        <tr><td>2. Hydroxylation</td><td>ER (rough)</td><td>Pro→HYP (Hydroxyproline); Lys→HYL</td><td>Prolyl hydroxylase (needs Vit C)</td><td><strong>Scurvy</strong> (↓ Vit C → ↓ hydroxylation → unstable helix)</td></tr>
+        <tr><td>3. Glycosylation</td><td>ER</td><td>Sugars added to HYL</td><td>Glycosyltransferase</td><td>—</td></tr>
+        <tr><td>4. Triple helix</td><td>ER→Golgi</td><td>3 chains wind into triple helix → procollagen</td><td>Chaperones</td><td>OI (Osteogenesis Imperfecta — Gly substitution → helix formation fails)</td></tr>
+        <tr><td>5. Secretion + Cleavage</td><td>Extracellular</td><td>N- and C-propeptides cleaved → tropocollagen</td><td>Procollagen peptidase</td><td>Dermatosparaxis EDS (enzyme absent → skin fragility)</td></tr>
+        <tr><td>6. Cross-linking</td><td>Extracellular</td><td>Lys residues oxidised → covalent cross-links between fibrils</td><td><strong>Lysyl oxidase (needs Cu²⁺)</strong></td><td><strong>Menkes disease</strong> (Cu²⁺ deficiency → LOX inactive → lax skin/joints)</td></tr>
+      </table>
+
+      <strong>Collagen Types — Clinical Quick Reference:</strong>
+      <table>
+        <tr><th>Type</th><th>Distribution</th><th>Clinical note</th></tr>
+        <tr><td>Type I</td><td>Bone, skin, tendon, cornea</td><td>OI (brittle bones), most common collagen</td></tr>
+        <tr><td>Type II</td><td>Cartilage</td><td>Achondroplasia affects Type II cartilage framework</td></tr>
+        <tr><td>Type III</td><td>Fetal skin, blood vessels, uterus</td><td>EDS Type IV (vascular EDS) — arterial rupture risk</td></tr>
+        <tr><td>Type IV</td><td>Basement membranes</td><td>Alport syndrome (Type IV COL4A3/4/5 mutation → glomerular BM defect)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Prolyl hydroxylase is the enzyme affected in scurvy</strong> (INI Nov '21). Requires Vit C (ascorbic acid) as a cofactor (keeps Fe²⁺ in reduced state for enzyme activity).<br><br>
+      <strong>Lysyl oxidase needs copper</strong> (INI Nov '24). Menkes disease = X-linked copper deficiency (ATP7A mutation → intestinal copper cannot exit → ↓ systemic copper → ↓ LOX → defective collagen cross-linking → kinky hair, lax joints, neurodegeneration).<br><br>
+      <strong>Most abundant amino acid in collagen = Glycine (~33% of total residues)</strong>, followed by proline and hydroxyproline. NOT phenylalanine (INI May '23 trap).
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-04</div>
+    <h3>The Sailor With Bleeding Gums</h3>
+    <p>A merchant sailor returns after 5 months at sea eating mostly tinned food. He presents with swollen, bleeding gums, painful joints, perifollicular haemorrhages, and a wound that has re-opened after healing 3 months ago.</p>
+    <div class="answer">
+      <strong>Scurvy — Vitamin C deficiency.</strong> Vit C is essential for prolyl hydroxylase (and lysyl hydroxylase) → without it, proline and lysine are not hydroxylated → collagen triple helix destabilised → collagen fibres fall apart.<br>
+      <strong>Clinical manifestations:</strong> All vascular/connective tissue → bleeding gums, perifollicular haemorrhages (vascular collagen fragile), corkscrew hairs (hair follicle collagen), wound reopening (new collagen not made properly). Joints painful because cartilage collagen also degrades.<br>
+      <strong>Treatment:</strong> Vitamin C 300-1000 mg/day → dramatic improvement within days to weeks.
+    </div>
+  </div>
+</section>
+
+<!-- SM-5 -->
+<section class="sm-section" id="sm5">
+  <div class="sm-header"><div><div class="sm-num-big">SM-05</div><div class="sm-title">Enzymes &amp; Kinetics — The Speed of Life</div></div></div>
+  <div class="sm-essence">Enzymes are biological catalysts that lower the activation energy of reactions. Every drug that works by inhibition — from aspirin to statins to antibiotics — targets a specific enzyme at a specific site.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Michaelis-Menten Equation: v = Vmax[S] / (Km + [S])</strong><br>
+      <div class="kv" style="margin:12px 0;">
+        <div class="k">Km (Michaelis constant)</div><div>Substrate concentration at which v = ½Vmax. LOW Km = HIGH affinity (enzyme grabs substrate easily). HIGH Km = LOW affinity.</div>
+        <div class="k">Vmax</div><div>Maximum velocity; proportional to enzyme concentration. Reflects how fast the enzyme works when saturated.</div>
+        <div class="k">Kcat (turnover number)</div><div>Reactions per enzyme per second. Catalytic efficiency = Kcat/Km.</div>
+      </div>
+
+      <strong>Lineweaver-Burk Plot (Double-Reciprocal Plot): 1/v vs 1/[S]</strong>
+      <div style="background:#f8f8f8;padding:16px;border-radius:8px;margin:12px 0;border:1px solid #ddd;">
+        <div style="font-family:'Fira Mono';font-size:12px;">
+          Y-intercept = 1/Vmax<br>
+          X-intercept = −1/Km<br>
+          Slope = Km/Vmax
+        </div>
+      </div>
+
+      <strong>The 4 Types of Inhibition — Lineweaver-Burk Effects:</strong>
+      <table>
+        <tr><th>Inhibition Type</th><th>Where inhibitor binds</th><th>Effect on Km</th><th>Effect on Vmax</th><th>LB Plot change</th></tr>
+        <tr><td>Competitive</td><td>Active site (competes with S)</td><td>↑ Km (can be overcome by ↑[S])</td><td>No change (same Vmax)</td><td><mark>X-intercept changes; Y-intercept same</mark></td></tr>
+        <tr><td>Non-competitive</td><td>Allosteric site (not active)</td><td>No change</td><td>↓ Vmax (cannot be overcome)</td><td>Y-intercept changes; X-intercept same</td></tr>
+        <tr><td>Uncompetitive</td><td>ES complex only</td><td>↓ Km (paradox!)</td><td>↓ Vmax</td><td>Parallel lines (both intercepts change proportionally)</td></tr>
+        <tr><td>Mixed</td><td>Either free E or ES complex</td><td>↑ or ↓ Km</td><td>↓ Vmax</td><td>Lines intersect left of Y-axis</td></tr>
+      </table>
+      <strong>PYQ:</strong> Competitive inhibition → Y-intercept (1/Vmax) does NOT change on Lineweaver-Burk (INI May '24, May '22).
+
+      <strong>Key Serum Enzyme Markers:</strong>
+      <table>
+        <tr><th>Enzyme</th><th>Elevated in</th><th>Note</th></tr>
+        <tr><td>AST (high in liver+muscle)</td><td>MI (early), liver disease</td><td>Less specific than ALT for liver</td></tr>
+        <tr><td>ALT (liver-specific)</td><td>Hepatitis, NAFLD</td><td>Best hepatocyte damage marker</td></tr>
+        <tr><td>LDH-1 (heart isoenzyme)</td><td>MI, haemolysis</td><td>Flipped AST:ALT ratio in MI vs hepatitis</td></tr>
+        <tr><td>Troponin I/T</td><td>Myocardial injury</td><td>Gold standard for MI; rises 4-6h, peaks 24h</td></tr>
+        <tr><td>Amylase + Lipase</td><td>Acute pancreatitis</td><td>Lipase more specific and lasts longer</td></tr>
+        <tr><td>ALP (Alk Phosphatase)</td><td>Cholestasis, bone disease, growth</td><td>GGT distinguishes liver (both ↑) from bone (ALP alone ↑)</td></tr>
+        <tr><td>PSA</td><td>Prostate cancer screening/monitoring</td><td>Not diagnostic alone — BPH also raises PSA</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Fisher template theory = "lock-and-key" model</strong> (INI Nov '23). The original Koshland "induced fit" model says the active site changes shape to accommodate substrate — NOT the same as lock-and-key. Lock-and-key = rigid complementarity (Fischer, 1894).<br><br>
+      <strong>Competitive inhibitor on Lineweaver-Burk:</strong> Vmax unchanged → Y-intercept (1/Vmax) SAME → but Km increased → X-intercept (−1/Km) moves closer to origin. The KEY exam point: "Y-intercept does NOT change in competitive inhibition" (INI May '22, May '24).
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-05</div>
+    <h3>The Heart Attack Confirmed in the Lab</h3>
+    <p>A 58-year-old presents with 2h of crushing central chest pain. ECG shows ST elevation in V1-V4. You request cardiac enzymes. Results 6h later: Troponin T = 2.8 ng/mL (high); LDH = 450 U/L; LDH-1:LDH-2 ratio = 0.9 (flipped).</p>
+    <div class="answer">
+      <strong>STEMI confirmed — LDH isoenzyme flip.</strong> Normally LDH-2 > LDH-1 in serum. After MI, cardiac myocytes release large quantities of LDH-1 (heart-predominant isoenzyme) → LDH-1 &gt; LDH-2 ("flipped pattern"). This was the original enzyme marker for MI before troponins — it peaks at 24-48h and remains elevated for up to 2 weeks (useful for late presentations). <br>
+      <strong>Modern practice:</strong> High-sensitivity Troponin I/T is now gold standard — rises within 1-3h of symptom onset. LDH flip is still tested in exams because it teaches isoenzyme biochemistry (tissue-specific isoforms).
+    </div>
+  </div>
+</section>
+
+<!-- SM-6 -->
+<section class="sm-section" id="sm6">
+  <div class="sm-header"><div><div class="sm-num-big">SM-06</div><div class="sm-title">Vitamins as Cofactors</div></div></div>
+  <div class="sm-essence">Vitamins are not just nutrients — they are the molecular keys that unlock enzyme activity. Without cofactors, enzymes are inert proteins. With them, they are catalytic machines.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Water-Soluble Vitamin Cofactors — Master Table:</strong>
+      <table>
+        <tr><th>Vitamin</th><th>Active Form</th><th>Key Enzyme(s)</th><th>Deficiency Sign</th><th>PYQ Trap</th></tr>
+        <tr><td><strong>B1 (Thiamine)</strong></td><td>TPP (Thiamine Pyrophosphate)</td><td>PDH, α-KGDH, BCKD, Transketolase</td><td>Beriberi (wet/dry), Wernicke-Korsakoff</td><td>Give B1 BEFORE glucose in alcoholics</td></tr>
+        <tr><td><strong>B2 (Riboflavin)</strong></td><td>FMN, FAD</td><td>Complex I (FMN), Succinate DH (FAD), Fatty acid synthesis</td><td>Glossitis, angular stomatitis, corneal vascularisation</td><td>FAD in ETC Complex II</td></tr>
+        <tr><td><strong>B3 (Niacin)</strong></td><td>NAD⁺, NADP⁺</td><td>Virtually all oxidation-reduction reactions</td><td>Pellagra (Dermatitis, Diarrhoea, Dementia, Death)</td><td>Tryptophan → Niacin (60 mg Trp = 1 mg Niacin)</td></tr>
+        <tr><td><strong>B5 (Pantothenate)</strong></td><td>CoA</td><td>PDH, TCA (Succinyl-CoA synthetase), FAS</td><td>Burning feet syndrome (rare)</td><td>"Panto" = everywhere (pan = all)</td></tr>
+        <tr><td><strong>B6 (Pyridoxine)</strong></td><td>PLP (Pyridoxal Phosphate)</td><td>Aminotransferases (ALT, AST), Decarboxylases, ALA synthase</td><td>Peripheral neuropathy, Sideroblastic anaemia, Xanthurinic aciduria</td><td><mark>Xanthurinic aciduria = B6 deficiency marker (kynureninase)</mark></td></tr>
+        <tr><td><strong>B7 (Biotin)</strong></td><td>Biotin (active as-is)</td><td>Pyruvate carboxylase, ACC, Propionyl-CoA carboxylase</td><td>Dermatitis, hair loss (raw egg whites → avidin blocks biotin)</td><td>All carboxylases need biotin</td></tr>
+        <tr><td><strong>B9 (Folate)</strong></td><td>THF (Tetrahydrofolate)</td><td>Thymidylate synthase (dTMP), purine synthesis</td><td>Megaloblastic anaemia, Neural tube defects</td><td>Folate trap: B12 needed to regenerate THF from methyl-THF</td></tr>
+        <tr><td><strong>B12 (Cobalamin)</strong></td><td>Methylcobalamin, Adenosylcobalamin</td><td>Methionine synthase, Methylmalonyl-CoA mutase</td><td>Megaloblastic anaemia + Subacute combined degeneration of cord</td><td>B12 deficiency → ↑ Methylmalonic acid + ↑ Homocysteine (both); Folate deficiency → only ↑ Homocysteine</td></tr>
+        <tr><td><strong>C (Ascorbate)</strong></td><td>Ascorbic acid</td><td>Prolyl/Lysyl hydroxylase, Dopamine β-hydroxylase, Iron absorption</td><td>Scurvy</td><td>Keeps Fe²⁺ for prolyl hydroxylase and dietary iron absorption</td></tr>
+      </table>
+
+      <strong>The Folate Trap:</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step">THF → methylene-THF (carries 1-C units)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">methyl-THF (final form)</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">Methionine synthase (B12) needed to transfer methyl to Hcy</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">THF regenerated</div>
+      </div>
+      Without B12 → methyl-THF accumulates → cannot regenerate THF → functional folate deficiency despite normal folate levels → megaloblastic anaemia. But B12 also needed for myelin (via Adenosyl-B12) → SCD. Folate supplementation normalises CBC but MASKS SCD — dangerous.
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Xanthurinic aciduria = B6 deficiency</strong> (INI Nov '25, May '23). Kynureninase (in tryptophan catabolism pathway) requires PLP. Without PLP → kynurenine builds up → xanthurenate excreted in urine. Diagnostic of B6 deficiency after tryptophan loading test.<br><br>
+      <strong>B12 deficiency affects methylmalonyl-CoA mutase → ↑ methylmalonic acid in urine/blood.</strong> Folate deficiency does NOT cause ↑ methylmalonic acid. Both deficiencies cause ↑ homocysteine. So: ↑ MMA = B12 deficiency (differentiates from folate).
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-06</div>
+    <h3>The Vegan With Pins and Needles</h3>
+    <p>A 34-year-old vegan of 8 years presents with symmetrical tingling in both hands and feet, difficulty walking in the dark, and fatigue. Blood count shows MCV = 118 fL (macrocytic). Serum B12 is undetectable. Folate is normal.</p>
+    <div class="answer">
+      <strong>B12 deficiency — Subacute Combined Degeneration of the Spinal Cord (SCD) + Megaloblastic anaemia.</strong> Strict veganism for &gt;5 years depletes B12 stores (liver stores 3-5 years' supply). Adenosyl-B12 → required for methylmalonyl-CoA mutase → propionyl-CoA → succinyl-CoA pathway → if blocked → odd-chain fatty acids accumulate → incorporated into myelin → myelin instability → posterior and lateral column degeneration → tingling, proprioception loss (posterior columns), spastic weakness (lateral columns = corticospinal tract).<br>
+      <strong>Treatment:</strong> IM B12 (hydroxocobalamin) 1 mg daily for 1 week, then weekly for 4 weeks, then monthly for life. Do NOT replace folate alone in B12 deficiency — it corrects anaemia but NOT the neurological damage (unmasks SCD).
+    </div>
+  </div>
+</section>
+
+<!-- SM-7 -->
+<section class="sm-section" id="sm7">
+  <div class="sm-header"><div><div class="sm-num-big">SM-07</div><div class="sm-title">Inborn Errors of Metabolism</div></div></div>
+  <div class="sm-essence">When a single enzyme in an amino acid pathway is absent from birth, the substrate accumulates, the product is missing, and sometimes a toxic by-product forms. Each IEM is a metabolic roadblock made visible by its unique biochemical signature.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Essential IEM Table — Enzyme, Substrate, Diagnosis, Rx:</strong>
+      <table>
+        <tr><th>Disease</th><th>Deficient Enzyme</th><th>Accumulates</th><th>Key Feature / Diagnosis</th><th>Treatment</th></tr>
+        <tr><td><strong>PKU</strong></td><td>Phenylalanine hydroxylase (PAH)</td><td>Phenylalanine → Phenylpyruvate</td><td>Musty urine, fair skin/hair (no melanin), intellectual disability. ↑ Phe on newborn screen (Guthrie test)</td><td>Phe-restricted diet + Tyrosine supplementation; Sapropterin (BH4) for BH4-responsive PKU</td></tr>
+        <tr><td><strong>Malignant PKU</strong></td><td>BH4 synthesis/recycling enzymes (not PAH)</td><td>Same as PKU + ↓ dopamine, serotonin, NO</td><td>PKU on newborn screen but PAH gene normal. Progressive neurology despite diet.</td><td>BH4 + neurotransmitter replacement</td></tr>
+        <tr><td><strong>Alkaptonuria</strong></td><td>Homogentisate oxidase</td><td>Homogentisic acid</td><td>Dark urine (oxidised → homogentisate), ochronosis (blue-black cartilage, sclera, earlobes), arthritis</td><td>High-dose Vit C (reduces oxidation), Nitisinone; symptomatic joint management</td></tr>
+        <tr><td><strong>Tyrosinaemia Type I</strong></td><td>Fumarylacetoacetate hydrolase</td><td>Fumarylacetoacetate → succinylacetone</td><td>Liver failure in infancy, Fanconi syndrome (renal tubular), ↑ AFP, hepatoma risk</td><td>Nitisinone (NTBC) + Tyr-restricted diet</td></tr>
+        <tr><td><strong>MSUD</strong></td><td>BCKD (Branched-Chain Keto-acid Dehydrogenase)</td><td>Leu, Ile, Val + their keto-acids</td><td>Sweet/maple syrup urine and cerumen; encephalopathy; neonatal</td><td>Restrict Leu + Ile + Val (NOT methionine — that's homocystinuria)</td></tr>
+        <tr><td><strong>Homocystinuria</strong></td><td>Cystathionine β-synthase (CBS)</td><td>Homocysteine</td><td>Lens dislocation (DOWNWARD), Marfanoid body, DVT/PE, intellectual disability</td><td>High-dose B6 (CBS is PLP-dependent in B6-responsive cases); Methionine restriction; Betaine</td></tr>
+        <tr><td><strong>Cystinuria</strong></td><td>Renal/intestinal cystine transporter (SLC3A1)</td><td>Cystine in urine (COLA stones)</td><td>Renal stones (radiopaque); young patient; positive nitroprusside test</td><td>High fluid intake, alkalinise urine (↑ cystine solubility), D-penicillamine (chelates cystine)</td></tr>
+        <tr><td><strong>Albinism</strong></td><td>Tyrosinase (melanin synthesis)</td><td>Tyrosine (cannot → melanin)</td><td>Hypopigmentation (skin, hair, iris), photophobia, nystagmus, ↑ skin cancer risk</td><td>Sun protection, visual aids</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>MSUD: Restrict Leu + Ile + Val. NOT methionine.</strong> (INI May '22). Methionine is restricted in homocystinuria (CBS deficiency). Commonly confused because both have "sweet" smelling urine in different descriptions. MSUD = maple syrup. Methionine → homocysteine (no sweet smell association).<br><br>
+      <strong>Homocystinuria vs Marfan's — Lens dislocation:</strong><br>
+      Homocystinuria = lens DOWNWARD (inferior ectopia lentis) + thromboembolic disease + intellectual disability + AR inheritance.<br>
+      Marfan = lens UPWARD (superior ectopia lentis) + aortic root dilatation + AD inheritance + normal intelligence.<br><br>
+      <strong>PKAN (Pantothenate Kinase-Associated Neurodegeneration)</strong> → Eye of Tiger sign on brain MRI (INI May '25). Involves pantothenate kinase (B5 enzyme) → iron deposits in globus pallidus.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-07</div>
+    <h3>The Newborn With Sweet-Smelling Urine</h3>
+    <p>A 4-day-old neonate becomes irritable, feeds poorly, then develops high-pitched cry and seizures. The urine has a distinctive sweet, maple-syrup odour. Plasma amino acids show markedly elevated Leu, Ile, Val. Organic acids show branched-chain keto-acids.</p>
+    <div class="answer">
+      <strong>Maple Syrup Urine Disease (MSUD).</strong> BCKD (Branched-Chain Keto-acid Dehydrogenase) is absent — same enzyme complex as PDH but for BCAAs. Leu/Ile/Val (branched-chain AAs) accumulate → their keto-acids (the sweet-smelling ones) accumulate → neurotoxic (especially Leucine → cerebral oedema).<br>
+      <strong>Treatment:</strong> Emergency: Stop protein intake → IV glucose + lipids to provide energy and suppress catabolism. Replace Leu/Ile/Val with BCAA-free formula (maintaining Phe, Met, Thr etc.). Long-term: Leu-restricted diet with supplementation of Ile + Val (as Leu is most toxic). <mark>Do NOT restrict methionine</mark> (that's homocystinuria). Liver transplant provides sufficient BCKD for normal diet in some cases.
+    </div>
+  </div>
+</section>
+
+<!-- SM-8 -->
+<section class="sm-section" id="sm8">
+  <div class="sm-header"><div><div class="sm-num-big">SM-08</div><div class="sm-title">Sphingolipids &amp; Lysosomal Storage Diseases</div></div></div>
+  <div class="sm-essence">Sphingolipids are structural components of cell membranes. When their specific hydrolytic enzymes are absent, they accumulate in lysosomes — and each accumulation has a characteristic tissue and clinical fingerprint.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>LSD Master Table — Enzyme, Substrate, Feature:</strong>
+      <table>
+        <tr><th>Disease</th><th>Enzyme Deficient</th><th>Accumulates</th><th>Cells / Organ</th><th>Pathognomonic Feature</th></tr>
+        <tr><td><strong>Gaucher's</strong></td><td>β-Glucocerebrosidase</td><td>Glucocerebroside</td><td>Macrophages (liver, spleen, BM)</td><td><mark>Crumpled tissue paper cells</mark> (INI Nov '25); Erlenmeyer flask femur</td></tr>
+        <tr><td><strong>Niemann-Pick A/B</strong></td><td>Sphingomyelinase</td><td>Sphingomyelin</td><td>Neurons + reticuloendothelial</td><td><mark>Cherry-red spot + hepatosplenomegaly</mark> (INI May '25)</td></tr>
+        <tr><td><strong>Tay-Sachs</strong></td><td>Hexosaminidase A</td><td>GM2 ganglioside</td><td>Neurons ONLY (no visceral)</td><td><mark>Cherry-red spot WITHOUT hepatosplenomegaly</mark> (INI May '25); Ashkenazi Jews</td></tr>
+        <tr><td><strong>Sandhoff</strong></td><td>Hexosaminidase A + B</td><td>GM2 + Globoside</td><td>Neurons + visceral</td><td>Like Tay-Sachs but more severe; non-Jewish</td></tr>
+        <tr><td><strong>Krabbe</strong></td><td>Galactocerebrosidase</td><td>Galactocerebroside (+ Psychosine)</td><td>Oligodendrocytes</td><td>Globoid cells in white matter; severe demyelination</td></tr>
+        <tr><td><strong>Fabry's</strong></td><td>α-Galactosidase A</td><td>Globotriaosylceramide (GL-3)</td><td>Endothelium, kidneys, heart</td><td>X-linked; angiokeratomas; burning pain in extremities; premature MI/stroke</td></tr>
+        <tr><td><strong>MLD</strong></td><td>Arylsulfatase A</td><td>Sulfatide</td><td>Myelin (CNS + PNS)</td><td>Peripheral neuropathy + dementia</td></tr>
+        <tr><td><strong>Pompe</strong></td><td>Acid maltase (lysosomal α-glucosidase)</td><td>Glycogen (lysosomal)</td><td>All (heart, muscle)</td><td>Cardiomegaly; floppy baby; only GSD that is lysosomal</td></tr>
+      </table>
+
+      <strong>Cherry-Red Spot Differential (critical):</strong>
+      <table>
+        <tr><th>Condition</th><th>Cherry-red spot</th><th>Hepatosplenomegaly</th><th>Enzyme</th></tr>
+        <tr><td>Tay-Sachs</td><td>✅ YES</td><td>❌ NO</td><td>Hex A</td></tr>
+        <tr><td>Niemann-Pick</td><td>✅ YES</td><td>✅ YES</td><td>Sphingomyelinase</td></tr>
+        <tr><td>Sandhoff</td><td>✅ YES</td><td>✅ YES</td><td>Hex A + B</td></tr>
+        <tr><td>CRAO (retinal artery occlusion)</td><td>✅ YES (non-LSD)</td><td>❌ NO</td><td>N/A — ischaemic</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Gaucher's — β-glucocerebrosidase deficiency → crumpled tissue paper cells (Gaucher cells = macrophages distended with glucocerebroside)</strong> (INI Nov '25).<br><br>
+      <strong>Niemann-Pick — sphingomyelinase deficiency → cherry-red spot + hepatosplenomegaly</strong> (INI May '25). NPC (Niemann-Pick Type C) = cholesterol trafficking defect (different gene), presents with vertical gaze palsy, cataplexy.<br><br>
+      <strong>Tay-Sachs — Hex A deficiency → cherry-red spot WITHOUT hepatosplenomegaly</strong> (INI May '25). The "without hepatosplenomegaly" is the crucial differentiator. Tay-Sachs ganglioside accumulates ONLY in neurons (GM2 ganglioside = neuronal) — no visceral involvement.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-08</div>
+    <h3>The 6-Month-Old Who Stopped Reaching</h3>
+    <p>An Ashkenazi Jewish couple's 6-month-old infant was reaching developmental milestones normally until 4 months. Now she has regression, exaggerated startle to sound (hyperacusis), and a cherry-red spot on fundoscopy. No hepatosplenomegaly. Enzyme assay: undetectable Hexosaminidase A.</p>
+    <div class="answer">
+      <strong>Tay-Sachs disease.</strong> Hex A deficiency → GM2 ganglioside accumulates in neurons → progressive neurodegeneration. Cherry-red spot = macula appears red because surrounding retinal ganglion cells (swollen with GM2) appear pale/grey → the red fovea (no ganglion cells, just rich choroidal vasculature) stands out.<br>
+      <strong>No hepatosplenomegaly</strong> — GM2 ganglioside is exclusively neuronal; macrophages/liver are not involved (unlike sphingomyelin in Niemann-Pick).<br>
+      <strong>Prognosis:</strong> Fatal by age 2-5 years. No disease-modifying treatment available. Carrier screening of Ashkenazi Jewish couples (1:30 carrier frequency) prevents affected births.<br>
+      <strong>Substrate reduction therapy</strong> (Miglustat) is investigational — reduces ganglioside synthesis rather than replacing the enzyme.
+    </div>
+  </div>
+</section>
+
+<!-- SM-9 -->
+<section class="sm-section" id="sm9">
+  <div class="sm-header"><div><div class="sm-num-big">SM-09</div><div class="sm-title">Haem Synthesis &amp; Porphyrias</div></div></div>
+  <div class="sm-essence">Haem synthesis is a tightly controlled 8-step pathway split between the mitochondria and cytoplasm. Defects at each step produce a distinct porphyria with a unique clinical triad.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Haem Synthesis Pathway:</strong>
+      <div class="flow" style="flex-wrap:wrap;margin:12px 0;">
+        <div class="flow-step">Glycine + Succinyl-CoA</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">ALA Synthase<br>(rate-limiting; mito; needs PLP/B6)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">δ-ALA</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">ALA Dehydratase<br>(inhibited by Pb²⁺)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Porphobilinogen (PBG)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Hydroxymethylbilane</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Uroporphyrinogen III</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Coproporphyrinogen III</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Protoporphyrin IX</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Ferrochelatase (Fe²⁺ + Proto IX → HAEM; inhibited by Pb²⁺)</div>
+      </div>
+
+      <strong>Key Porphyrias:</strong>
+      <table>
+        <tr><th>Disease</th><th>Enzyme Deficient</th><th>Accumulates</th><th>Clinical Triad</th></tr>
+        <tr><td><strong>AIP</strong> (Acute Intermittent Porphyria)</td><td>Porphobilinogen deaminase</td><td>ALA + PBG (in urine)</td><td><mark>Abdominal pain + Psychiatric symptoms + Peripheral neuropathy</mark> (no photosensitivity — ALA/PBG are non-photo)</td></tr>
+        <tr><td><strong>PCT</strong> (Porphyria Cutanea Tarda)</td><td>Uroporphyrinogen decarboxylase</td><td>Uroporphyrins (in urine)</td><td>Photosensitivity + Blistering skin + No abdominal attacks; triggered by alcohol, oestrogen, iron</td></tr>
+        <tr><td><strong>Lead poisoning</strong></td><td>ALA dehydratase + Ferrochelatase (both inhibited)</td><td>ALA, Protoporphyrin IX (no haem made)</td><td>Microcytic anaemia (with basophilic stippling), Abdominal pain, Encephalopathy, Wrist/foot drop; Lead lines on gums + bones</td></tr>
+      </table>
+
+      <strong>AIP Triggers (PATCH):</strong> <em>P</em>rogesterone/OCP · <em>A</em>lcohol · <em>T</em>hiopentone (barbiturates) · <em>C</em>YP-inducing drugs (induce ALA synthase) · <em>H</em>unger (fasting induces ALA synthase)
+
+      <strong>Watson-Schwartz Test:</strong> Qualitative test for PBG in urine (positive in acute porphyria attacks = AIP, HCP, VP). Red colour with Ehrlich's reagent.
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>ALA is NOT a product of haem catabolism</strong> (INI May '24). ALA is a synthesis intermediate. Haem catabolism produces: Biliverdin → Bilirubin (NOT ALA). This is a direct logic trap.<br><br>
+      <strong>Lead poisoning inhibits ALA dehydratase (step 2) AND Ferrochelatase (step 8)</strong> — both zinc-dependent enzymes. Lead displaces zinc from these enzymes. Result: ↑ ALA in blood + ↑ protoporphyrin IX in RBCs (zinc-protoporphyrin).<br><br>
+      <strong>AIP treatment:</strong> IV haem (haematin/panhematin) → replenishes haem → suppresses ALA synthase (via negative feedback) → stops the attack. IV glucose also suppresses ALA synthase (glucose suppresses attack).
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-09</div>
+    <h3>The Woman With "Everything" — The Great Masquerader</h3>
+    <p>A 28-year-old woman presents for the fourth time in a year with severe abdominal pain (no peritonism), vomiting, constipation, and confusion. Two previous laparotomies found nothing. She is on OCP. Urine is dark (red-brown). ECG shows sinus tachycardia.</p>
+    <div class="answer">
+      <strong>Acute Intermittent Porphyria (AIP) triggered by OCP.</strong> OCP (oestrogen) induces CYP450 enzymes → requires more haem → ↑ ALA synthase → ALA and PBG accumulate (PBG deaminase step is the bottleneck) → ALA is neurotoxic → autonomic neuropathy (tachycardia, constipation, abdominal pain via autonomic dysfunction) + peripheral motor neuropathy + psychiatric features. Dark urine = oxidised PBG → porphobilin (red/brown).<br>
+      <strong>Watson-Schwartz test: positive (red colour)</strong>. Watson-Schwartz positivity + this clinical picture = AIP until proven otherwise.<br>
+      <strong>Treatment:</strong> IV Givosiran (siRNA for ALA synthase mRNA — newest treatment), IV haematin (suppresses ALA synthase), IV glucose (suppresses ALA synthase), stop OCP. Pain management. Avoid all triggers.
+    </div>
+  </div>
+</section>
+
+<!-- SM-10 -->
+<section class="sm-section" id="sm10">
+  <div class="sm-header"><div><div class="sm-num-big">SM-10</div><div class="sm-title">Haem Degradation &amp; Jaundice — Integration Case</div></div></div>
+  <div class="sm-essence">Haem is degraded to bilirubin — and bilirubin's journey from RBC to stool tells the entire story of jaundice. Every type of jaundice is diagnosed by which step in this journey is blocked.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Bilirubin Journey:</strong>
+      <div class="flow" style="flex-wrap:wrap;margin:12px 0;">
+        <div class="flow-step red">Haem → Biliverdin (haem oxygenase; CO released)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Biliverdin → Unconjugated (indirect) Bilirubin (biliverdin reductase; NADPH)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">UCB + Albumin → Liver (non-covalent binding)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">UGT1A1 conjugates UCB + 2 glucuronides → Conjugated (direct) Bilirubin (CB)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">CB → Bile → Intestine</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Gut bacteria: CB → Urobilinogen → Stercobilin (brown stool)</div><div class="flow-arrow">→</div>
+        <div class="flow-step grey">Some urobilinogen → portal blood → urine (urobilinogen)</div>
+      </div>
+
+      <strong>Four Types of Jaundice — Panel Comparison:</strong>
+      <table>
+        <tr><th></th><th>Pre-hepatic (Haemolytic)</th><th>Hepatic</th><th>Post-hepatic (Obstructive)</th><th>Neonatal</th></tr>
+        <tr><td>Serum UCB</td><td>↑↑ (unconjugated)</td><td>↑ (both)</td><td>Normal or ↑</td><td>↑↑ (unconjugated)</td></tr>
+        <tr><td>Serum CB</td><td>Normal</td><td>↑</td><td>↑↑</td><td>Normal (physiological)</td></tr>
+        <tr><td>Urine bilirubin</td><td>Absent (UCB not water-soluble)</td><td>Present (CB is)</td><td>Present ↑↑</td><td>Absent (physiological)</td></tr>
+        <tr><td>Urine urobilinogen</td><td>↑↑ (more CB → gut → urobilinogen)</td><td>↑ or ↓</td><td>Absent (obstruction → no bile in gut)</td><td>—</td></tr>
+        <tr><td>Stool colour</td><td>Dark (more stercobilin)</td><td>Normal or pale</td><td>PALE (acholic = no bile)</td><td>Normal</td></tr>
+        <tr><td>ALP</td><td>Normal</td><td>↑ (hepatocellular damage)</td><td>↑↑ (cholestasis)</td><td>—</td></tr>
+      </table>
+
+      <strong>Specific Syndromes:</strong>
+      <table>
+        <tr><th>Syndrome</th><th>Defect</th><th>UCB/CB?</th><th>Severity</th></tr>
+        <tr><td>Gilbert's</td><td>UGT1A1 promoter → ↓ enzyme (~30%)</td><td>↑ UCB (mild)</td><td>Benign; triggered by stress/fasting/illness</td></tr>
+        <tr><td>Crigler-Najjar Type I</td><td>UGT1A1 completely absent</td><td>↑↑ UCB (severe)</td><td>Fatal without phototherapy/transplant; kernicterus</td></tr>
+        <tr><td>Crigler-Najjar Type II</td><td>UGT1A1 severely reduced (&lt;10%)</td><td>↑ UCB (moderate)</td><td>Responds to Phenobarbitone (induces residual UGT1A1)</td></tr>
+        <tr><td>Dubin-Johnson</td><td>MRP2 canalicular transporter defect</td><td>↑ CB</td><td>Benign; black liver (dark pigment); elevated coproporphyrin III</td></tr>
+        <tr><td>Rotor</td><td>OATP1B1/3 uptake defect</td><td>↑ CB</td><td>Benign; no pigment in liver; elevated coproporphyrin I</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>G6PD deficiency → ↑ indirect (unconjugated) bilirubin + ↑ urine urobilinogen</strong> (INI May '25). G6PD haemolysis = pre-hepatic jaundice → RBCs burst → haem → ↑ UCB → liver conjugates but is overwhelmed → some passes to gut → more urobilinogen → ↑ urine urobilinogen. NO bilirubin in urine (UCB not water-soluble).<br><br>
+      <strong>Obstructive jaundice:</strong> Bile duct blocked → CB cannot reach gut → stool PALE (no stercobilin) + urine DARK (CB enters blood → water-soluble → renally excreted → dark urine). Urine urobilinogen = ABSENT (no bile in gut → no urobilinogen formed).
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-10 | Grand Integration: Neonatal Jaundice</div>
+    <h3>The Yellow Baby — Neonatal Jaundice Integration Case</h3>
+    <p>Day 2 of life: Baby boy born to a mother with blood group O, baby is group A. Mother is Coombs positive. Baby has jaundice spreading from face to trunk. Bilirubin: 320 μmol/L (total), primarily unconjugated. Baby becomes increasingly lethargic; his cry changes to high-pitched. Neurological exam: opisthotonos.</p>
+    <div class="answer">
+      <strong>ABO Incompatibility → Haemolytic Disease of the Newborn → Kernicterus.</strong><br><br>
+      <strong>Biochemical chain:</strong><br>
+      1. Mother (O) has anti-A IgG → crosses placenta → attaches to baby's A-antigen RBCs → complement activation → haemolysis → ↑↑ UCB (haem → bilirubin, 75mg bilirubin per gram Hb)<br>
+      2. Neonatal liver has low UGT1A1 activity (physiological immaturity) → cannot conjugate the bilirubin flood → UCB accumulates<br>
+      3. UCB crosses blood-brain barrier (fat-soluble, not bound to albumin when overwhelmed) → deposits in basal ganglia, subthalamic nucleus, cerebellum → <strong>KERNICTERUS</strong><br>
+      4. Opisthotonos (backward arching) + high-pitched cry = nuclear (kern) jaundice (kernicterus)<br><br>
+      <strong>Treatment:</strong><br>
+      • Phototherapy: Blue light (430-490nm) converts UCB → lumirubin (water-soluble, excretable) — isomerisation, NOT conjugation<br>
+      • Exchange transfusion: removes sensitised RBCs + UCB + maternal antibodies → replaces with O negative blood<br>
+      • IVIG: saturates neonatal Fc receptors → blocks Fc-mediated haemolysis<br><br>
+      <strong>Comparison: If this were Crigler-Najjar Type I:</strong> No infection, no haemolysis — pure UGT1A1 absence → same ↑↑ UCB → same kernicterus risk → needs 16h/day phototherapy indefinitely → liver transplant (provides UGT1A1) is curative.<br>
+      <strong>If Gilbert's:</strong> Bilirubin rises mildly during illness/fasting (intercurrent stress) — never reaches kernicterus threshold — benign, no treatment needed.
+    </div>
+  </div>
+</section>
+
+<div style="background:#0d2318;color:#A9DFBF;text-align:center;padding:32px;font-size:13px;margin-top:40px;">
+  <div style="font-family:'Playfair Display',serif;font-size:20px;color:white;margin-bottom:8px;">Pillar 3 Complete</div>
+  Cross-references: Collagen Vit C → Pillar 4 SM-2 (water-soluble vitamins) | Lysyl oxidase Cu²⁺ → Pillar 4 SM-3 (minerals) | Haem synthesis needs ALA Synthase (PLP/B6) → Pillar 3 SM-6 | G6PD (haemolysis) → Pillar 1 SM-6 (HMP shunt) | Bilirubin UDP-glucuronyl → Pillar 4 SM-7 (CYP450 / UGT conjugation)
+</div>
+</main>
+
+<script>
+const sections=document.querySelectorAll('.sm-section');
+const links=document.querySelectorAll('#sidebar nav a');
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){links.forEach(l=>l.classList.remove('active'));const id=el.target.id;const lk=document.querySelector(`#sidebar nav a[href="#${id}"]`);if(lk)lk.classList.add('active');}});},{threshold:.3});
+sections.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

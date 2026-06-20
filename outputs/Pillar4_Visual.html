@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pillar 4 — Signal &amp; Defense Module</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&family=Fira+Mono&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--core-bg:#EBF5FB;--core-border:#1A5276;--core-head:#1A5276;--bridge-bg:#E9F7EF;--bridge-border:#1E8449;--bridge-head:#1E8449;--pyq-bg:#FDEDEC;--pyq-border:#922B21;--pyq-head:#922B21;--food-bg:#FEF9E7;--food-border:#D4AC0D;--food-head:#9A7D0A;--pearl-bg:#EAF9F5;--pearl-border:#117A65;--pearl-head:#117A65;--mnemonic-bg:#F5EEF8;--mnemonic-border:#6C3483;--mnemonic-head:#6C3483;--pillar-color:#884EA0;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:#F8F9FA;color:#1a1a2e;display:flex;min-height:100vh;}
+#sidebar{width:260px;min-width:260px;background:#1a0a2e;color:#fff;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;}
+#sidebar .pillar-title{background:var(--pillar-color);padding:20px 16px 14px;font-family:'Playfair Display',serif;font-size:14px;line-height:1.4;}
+#sidebar .pillar-title span{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.8;display:block;margin-bottom:4px;}
+#sidebar nav{padding:10px 0;flex:1;}
+#sidebar nav a{display:block;padding:9px 16px;color:#D7BDE2;text-decoration:none;font-size:12px;font-weight:500;border-left:3px solid transparent;transition:all .2s;}
+#sidebar nav a:hover,#sidebar nav a.active{color:#fff;border-left-color:#AF7AC5;background:rgba(255,255,255,.07);}
+#sidebar nav a .sm-num{font-family:'Fira Mono';font-size:10px;color:#AF7AC5;display:block;}
+#main{flex:1;overflow-y:auto;}
+.hero{background:linear-gradient(135deg,#1a0a2e 0%,#6C3483 60%,#884EA0 100%);color:white;padding:60px 48px 48px;position:relative;overflow:hidden;}
+.hero::after{content:'⚡';position:absolute;right:48px;top:50%;transform:translateY(-50%);font-size:120px;opacity:.08;}
+.hero .badge{font-family:'Fira Mono';font-size:11px;letter-spacing:3px;text-transform:uppercase;background:rgba(255,255,255,.15);padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:16px;}
+.hero h1{font-family:'Playfair Display',serif;font-size:42px;line-height:1.2;margin-bottom:16px;}
+.hero p{font-size:16px;opacity:.85;max-width:600px;line-height:1.7;}
+.sm-section{padding:40px 48px 60px;border-bottom:2px solid #ECF0F1;}
+.sm-section:last-child{border-bottom:none;}
+.sm-header{position:sticky;top:0;background:#F8F9FA;padding:20px 0 16px;z-index:10;border-bottom:2px solid var(--pillar-color);margin-bottom:28px;display:flex;align-items:baseline;gap:16px;}
+.sm-num-big{font-family:'Fira Mono';font-size:13px;color:var(--pillar-color);font-weight:700;letter-spacing:1px;}
+.sm-title{font-family:'Playfair Display',serif;font-size:26px;color:#1a1a2e;}
+.sm-essence{font-size:13px;color:#7F8C8D;font-style:italic;margin-top:4px;padding-left:2px;margin-bottom:24px;}
+.sm-intro{font-size:16px;line-height:1.8;color:#2C3E50;margin-bottom:28px;padding:20px 24px;background:white;border-radius:12px;border-left:5px solid var(--pillar-color);}
+.box{border-radius:12px;margin-bottom:20px;overflow:hidden;}
+.box-header{padding:12px 20px;color:white;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:8px;}
+.box-body{padding:20px 24px;font-size:14px;line-height:1.8;}
+.box.core{background:var(--core-bg);border:2px solid var(--core-border);}
+.box.core .box-header{background:var(--core-head);}
+.box.bridge{background:var(--bridge-bg);border:2px solid var(--bridge-border);}
+.box.bridge .box-header{background:var(--bridge-head);}
+.box.pyq{background:var(--pyq-bg);border:2px solid var(--pyq-border);}
+.box.pyq .box-header{background:var(--pyq-head);}
+.box.food{background:var(--food-bg);border:2px solid var(--food-border);}
+.box.food .box-header{background:var(--food-head);}
+.box.pearl{background:var(--pearl-bg);border:2px solid var(--pearl-border);}
+.box.pearl .box-header{background:var(--pearl-head);}
+.box.mnemonic{background:var(--mnemonic-bg);border:2px solid var(--mnemonic-border);}
+.box.mnemonic .box-header{background:var(--mnemonic-head);}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:14px 0;}
+.flow-step{background:var(--core-head);color:white;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;font-family:'Fira Mono';text-align:center;}
+.flow-arrow{font-size:18px;color:var(--core-head);font-weight:700;}
+.flow-step.green{background:var(--bridge-head);}
+.flow-step.red{background:var(--pyq-head);}
+.flow-step.purple{background:var(--mnemonic-head);}
+.flow-step.gold{background:var(--food-head);}
+.flow-step.grey{background:#7F8C8D;}
+.flow-step.teal{background:#117A65;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+th{background:rgba(0,0,0,.08);padding:8px 12px;text-align:left;font-weight:700;}
+td{padding:8px 12px;border-bottom:1px solid rgba(0,0,0,.06);}
+tr:hover td{background:rgba(0,0,0,.02);}
+.scenario{background:#1a0a2e;color:#ECF0F1;border-radius:16px;padding:28px 32px;margin-top:24px;position:relative;overflow:hidden;}
+.scenario::before{content:'🏥';position:absolute;right:24px;top:20px;font-size:48px;opacity:.15;}
+.scenario-badge{font-family:'Fira Mono';font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#D7BDE2;margin-bottom:10px;}
+.scenario h3{font-family:'Nunito',sans-serif;font-size:18px;color:#D7BDE2;margin-bottom:12px;}
+.scenario p{font-size:14px;line-height:1.8;opacity:.9;margin-bottom:8px;}
+.scenario .answer{margin-top:14px;padding:14px;background:rgba(255,255,255,.07);border-radius:8px;font-size:13px;line-height:1.7;}
+.scenario .answer strong{color:#D7BDE2;}
+.kv{display:grid;grid-template-columns:220px 1fr;gap:6px 12px;font-size:13px;}
+.kv .k{font-weight:700;color:var(--core-head);}
+mark{background:#FAD7A0;padding:1px 4px;border-radius:3px;}
+code{font-family:'Fira Mono';background:rgba(0,0,0,.08);padding:1px 6px;border-radius:4px;font-size:12px;}
+ul,ol{padding-left:20px;}
+li{margin-bottom:4px;}
+strong{color:#1a1a2e;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="pillar-title">
+    <span>Pillar 4</span>
+    Signal &amp; Defense Module
+  </div>
+  <nav>
+    <a href="#sm1"><span class="sm-num">SM-1</span>Fat-Soluble Vitamins</a>
+    <a href="#sm2"><span class="sm-num">SM-2</span>Water-Soluble Vitamins</a>
+    <a href="#sm3"><span class="sm-num">SM-3</span>Minerals</a>
+    <a href="#sm4"><span class="sm-num">SM-4</span>Second Messengers</a>
+    <a href="#sm5"><span class="sm-num">SM-5</span>Hormone Receptors</a>
+    <a href="#sm6"><span class="sm-num">SM-6</span>Free Radicals &amp; Antioxidants</a>
+    <a href="#sm7"><span class="sm-num">SM-7</span>CYP450 &amp; Detoxification</a>
+    <a href="#sm8"><span class="sm-num">SM-8</span>Immunoglobulins</a>
+  </nav>
+</aside>
+
+<main id="main">
+<div class="hero">
+  <div class="badge">Pillar 4 of 4</div>
+  <h1>Signal &amp; Defense Module</h1>
+  <p>The body is an embassy in a dangerous world. Vitamins and minerals are the diplomatic codes that unlock cellular signalling. Second messengers translate hormonal instructions into action. Free radical defense keeps the molecular machinery from burning up. And immunoglobulins are the standing army — trained, specific, and lethal to what they recognise.</p>
+</div>
+
+<!-- SM-1 -->
+<section class="sm-section" id="sm1">
+  <div class="sm-header"><div><div class="sm-num-big">SM-01</div><div class="sm-title">Fat-Soluble Vitamins</div></div></div>
+  <div class="sm-essence">Vitamins A, D, E, K are stored in fat and liver. They can accumulate to toxic levels — and each has a specific molecular receptor or enzyme target that no water-soluble vitamin shares.</div>
+  <div class="sm-intro">
+    The fat-soluble vitamins are not just cofactors — they are nuclear hormone receptor ligands (D, A), antioxidant shield molecules (E), and clotting cascade activators (K). Understanding their mechanisms tells you immediately why their deficiencies kill and why their toxicities look like hypervitaminosis rather than simple scurvy.
+  </div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Vitamin A — The Vision Molecule:</strong>
+      <div class="kv" style="margin:10px 0;">
+        <div class="k">Forms</div><div>Retinol (alcohol) → Retinal (aldehyde) → Retinoic acid (acid). Retinal = vision. Retinoic acid = gene expression (nuclear RAR receptor).</div>
+        <div class="k">Visual cycle</div><div>11-cis retinal + Opsin → Rhodopsin. Light → all-trans retinal → nerve impulse. All-trans retinal must be reconverted (needs B2/FAD in RPE).</div>
+        <div class="k">Deficiency</div><div>Night blindness (first sign), Bitot's spots (conjunctival keratinisation), Xerophthalmia (dry cornea), Keratomalacia (corneal ulceration).</div>
+        <div class="k">Toxicity</div><div>Pseudotumour cerebri (↑ ICP), Hepatotoxicity, Teratogenic (isotretinoin → neural crest defects). Stored in Ito (stellate) cells in liver.</div>
+      </div>
+
+      <strong>Vitamin D — The Hormone:</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step">UV-B (7-dehydrocholesterol) in skin → Previtamin D₃</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Liver: 25-hydroxylation (CYP27A1/CYP2R1) → 25-OH-D₃ (storage form)</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">Kidney: 1α-hydroxylation (CYP27B1) → 1,25-(OH)₂D₃ = Calcitriol (ACTIVE)</div>
+      </div>
+      <strong>Calcitriol (1,25-OH₂D₃) actions:</strong> Nuclear VDR → ↑ TRPV6 (intestinal Ca²⁺ absorption), ↑ PMCA/NCX (renal Ca²⁺ reabsorption), ↑ RANKL (osteoclast activation → bone resorption → Ca²⁺ release).<br>
+      <strong>Regulation:</strong> PTH stimulates CYP27B1 (kidney → more calcitriol). FGF23 inhibits CYP27B1 (negative feedback). Calcitriol itself suppresses its own synthesis.
+
+      <strong>Vitamin E (α-Tocopherol):</strong> Lipid-soluble antioxidant → protects polyunsaturated fatty acids (PUFAs) in membrane from peroxidation. Regenerated from Vit E radical by Vit C. Deficiency → haemolytic anaemia (RBC membrane fragile), spinocerebellar ataxia (like Friedreich's), peripheral neuropathy.
+
+      <strong>Vitamin K:</strong>
+      <div class="kv" style="margin:10px 0;">
+        <div class="k">Forms</div><div>K1 (phylloquinone, plants/diet) and K2 (menaquinone, gut bacteria). K3 = menadione (synthetic).</div>
+        <div class="k">Mechanism</div><div>VKOR (Vitamin K epOxide Reductase) recycles Vitamin K epoxide → active hydroquinone → γ-carboxylation of Glu residues in clotting factors (II, VII, IX, X, Protein C, S) by GGCX.</div>
+        <div class="k">Warfarin</div><div>Inhibits VKOR → blocks Vit K recycling → ↓ all Vit K-dependent factors → anticoagulation.</div>
+        <div class="k">Deficiency signs</div><div>Bleeding: prolonged PT (factor VII shortest half-life — first to fall), haemorrhagic disease of newborn, intracranial haemorrhage.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Rickets vs Osteomalacia:</strong> Same disease (Vit D deficiency causing soft bones), different age groups. Children = rickets (growth plates affected → bowing, Harrison's sulcus, rickety rosary). Adults = osteomalacia (bone matrix uncalcified → bone pain, muscle weakness, Looser's zones on X-ray).<br><br>
+      <strong>Warfarin toxicity:</strong> Vitamin K is the antidote (fresh frozen plasma for emergency reversal). Warfarin has no effect on already-formed clotting factors — takes 24-36h to see effect (half-life of Factor VII = 6h, Factor II = 60h).<br><br>
+      <strong>Retinoic acid embryopathy:</strong> Isotretinoin (oral Vit A analogue) in early pregnancy → ear/cardiac/CNS defects. Must have negative pregnancy test + 2 forms of contraception before prescribing (iPLEDGE programme).
+    </div>
+  </div>
+
+  <div class="box mnemonic">
+    <div class="box-header">🧠 Original Mnemonic</div>
+    <div class="box-body">
+      <strong>Fat-soluble vitamins: "DEKA Files" → D, E, K, A</strong><br>
+      <em>All stored in fat. All toxic in excess. DEKA = like a decade — long-lasting, long-stored.</em><br><br>
+      <strong>Vitamin K-dependent clotting factors: "1972 PC"</strong><br>
+      <em>Factors I (fibrinogen — NOT Vit K), II, VII, IX, X + Protein C + Protein S. (2, 7, 9, 10 + PC, PS)</em><br>
+      Shortcut: "Come To Pharm X, Protein C, Protein S" — factor II → 2, VII → 7, IX → 9, X → 10.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-01</div>
+    <h3>The Breast-Fed Baby With A Bleed</h3>
+    <p>A 3-week-old exclusively breast-fed infant presents with spontaneous bleeding from the umbilical stump and intracranial haemorrhage on CT. PT is markedly prolonged. APTT also prolonged. Platelet count normal. Mother declined Vitamin K injection at birth.</p>
+    <div class="answer">
+      <strong>Haemorrhagic Disease of the Newborn (Vitamin K Deficiency Bleeding, VKDB).</strong> Breast milk is low in Vit K (unlike formula). Neonatal gut has no colonising bacteria yet → no K2 production. VKOR cannot recycle what little Vit K there is → factors II, VII, IX, X not carboxylated → inactive → bleeding.<br>
+      <strong>PT prolonged (extrinsic pathway: VII):</strong> Factor VII has the shortest half-life (6h) → falls first. Both PT and APTT prolonged = common pathway factor deficiency (II, X) or multiple factors.<br>
+      <strong>Treatment:</strong> IV Phytomenadione (Vit K1) → factor synthesis begins within hours. Fresh Frozen Plasma (FFP) for immediate reversal of active bleeding. Prevention = IM Vit K at birth to all neonates.
+    </div>
+  </div>
+</section>
+
+<!-- SM-2 -->
+<section class="sm-section" id="sm2">
+  <div class="sm-header"><div><div class="sm-num-big">SM-02</div><div class="sm-title">Water-Soluble Vitamins — The Metabolic Keys</div></div></div>
+  <div class="sm-essence">See Pillar 3 SM-6 for the complete vitamin cofactor table. Here we focus on the clinically critical points that integrate with signalling and defence pathways in Pillar 4.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core — Key Integrations</div>
+    <div class="box-body">
+      <strong>B12 Absorption Pathway (the long road):</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step">B12 in food → released by HCl in stomach</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">Binds Intrinsic Factor (IF, from gastric parietal cells)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">B12-IF complex travels to terminal ileum</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">Cubam receptor (cubilin + amnionless) absorbs B12-IF</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">B12 in blood → TC-II (Transcobalamin II) carrier → cells</div>
+      </div>
+
+      <strong>Pernicious Anaemia:</strong> Autoimmune destruction of parietal cells → no IF → no B12 absorption. Anti-IF antibodies (specific). Anti-parietal cell antibodies (sensitive). Associated with: thyroid disease, vitiligo, T1DM (autoimmune cluster). Schilling Test (historical) localised defect to IF.
+
+      <strong>B12 vs Folate Deficiency — How to Distinguish:</strong>
+      <table>
+        <tr><th>Finding</th><th>B12 Deficiency</th><th>Folate Deficiency</th></tr>
+        <tr><td>Megaloblastic anaemia</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Subacute combined degeneration</td><td>✅ (dorsal + lateral columns)</td><td>❌</td></tr>
+        <tr><td>↑ Serum homocysteine</td><td>✅</td><td>✅</td></tr>
+        <tr><td>↑ Methylmalonic acid (MMA)</td><td>✅ (specific for B12)</td><td>❌</td></tr>
+        <tr><td>Serum folate</td><td>Normal or ↑ (methyl-THF trapped)</td><td>↓</td></tr>
+        <tr><td>Risk of masking</td><td>Folate can normalise anaemia but NOT neurology</td><td>No such risk</td></tr>
+      </table>
+
+      <strong>Niacin (B3) — Two Clinical Roles:</strong>
+      <ol style="margin-top:8px;">
+        <li><strong>Deficiency → Pellagra:</strong> 4 Ds: Dermatitis (sun-exposed areas, Casal's necklace), Diarrhoea, Dementia, Death. Common in maize-based diets (low Trp + maize niacin is bound/unavailable).</li>
+        <li><strong>Pharmacological dose → Antilipid:</strong> High-dose Niacin (nicotinic acid, 1-3g/day) → inhibits adipose tissue lipolysis (GPR109A) → ↓ VLDL/LDL, ↑ HDL. Side effect: Flushing (prostaglandin-mediated; prevented by aspirin premedication).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Hartnup Disease:</strong> Tryptophan transporter defect (neutral amino acid transporter, SLC6A19) → Trp not absorbed from gut → ↓ Trp → ↓ niacin synthesis → pellagra-like rash + cerebellar ataxia. Also: Trp needed for serotonin → mood symptoms. Urine: aminoaciduria for neutral AAs.<br><br>
+      <strong>Biotin deficiency (raw egg whites):</strong> Avidin in raw egg whites binds biotin tightly → biotin not absorbed → ALL carboxylases fail (pyruvate carboxylase, ACC, propionyl-CoA carboxylase) → organic aciduria. Clinically: dermatitis, alopecia, ataxia. Cooking eggs denatures avidin.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-02</div>
+    <h3>The Gastric Bypass With Neurological Problems</h3>
+    <p>A 42-year-old woman who underwent Roux-en-Y gastric bypass 3 years ago presents with tingling in hands, difficulty walking, and fatigue. Blood tests: MCV = 114 fL, B12 undetectable, MMA elevated, homocysteine elevated. Folate normal.</p>
+    <div class="answer">
+      <strong>B12 deficiency post-gastric bypass.</strong> Roux-en-Y bypasses the proximal stomach (parietal cells → no IF produced) AND the fundus/body of stomach (IF production) — OR even if some IF remains, bypass changes anatomy so terminal ileum cannot receive B12-IF complex. Plus: bypass → ↓ HCl → B12 not released from food.<br>
+      <strong>Treatment:</strong> IM B12 indefinitely (oral B12 requires IF, which is absent; however, very high dose oral B12 ≥1000 mcg/day can achieve passive absorption via 1% passive diffusion — an alternative). Monthly injections most reliable post-bypass.
+    </div>
+  </div>
+</section>
+
+<!-- SM-3 -->
+<section class="sm-section" id="sm3">
+  <div class="sm-header"><div><div class="sm-num-big">SM-03</div><div class="sm-title">Minerals — The Signalling Ions</div></div></div>
+  <div class="sm-essence">Minerals are not just structural — they are second messengers (Ca²⁺), enzyme activators (Zn, Cu, Se), and oxygen carriers (Fe). Each has a specific absorption, transport, and storage system that, when disrupted, produces a distinct clinical picture.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Iron — The Haem-Making Metal:</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step">Dietary Fe³⁺ (non-haem) → DcytB (Vit C maintains Fe²⁺) → DMT1 transporter → enterocyte</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Stored as Ferritin OR exported via Ferroportin → Hephaestin oxidises Fe²⁺→Fe³⁺ → Transferrin carries (2 Fe per TF)</div>
+      </div>
+      <div class="kv" style="margin:10px 0;">
+        <div class="k">Hepcidin (liver peptide)</div><div>The master iron regulator. Binds Ferroportin → internalisation and degradation → blocks Fe export from enterocytes + macrophages → ↓ serum Fe. ↑ Hepcidin in: inflammation (explains anaemia of chronic disease), iron overload. ↓ Hepcidin in: iron deficiency, hypoxia, erythropoiesis demand.</div>
+        <div class="k">Iron status markers</div><div>Serum Fe ↓ in IDA and ACD. TIBC: ↑ in IDA (empty transferrin slots), ↓ in ACD (TF synthesis ↓ in inflammation). Ferritin: ↑ in ACD (acute-phase reactant), ↓ in IDA.</div>
+        <div class="k">Haemochromatosis</div><div>HFE gene mutation → ↓ hepcidin production → unregulated Fe absorption → Fe deposits in liver (cirrhosis), pancreas (bronze diabetes), heart (cardiomyopathy), skin (slate-grey/bronze), pituitary (hypogonadism). Tx: Phlebotomy.</div>
+      </div>
+
+      <strong>Calcium as a Second Messenger:</strong><br>
+      Ca²⁺ released from ER (via IP3R or RyR) or entering from extracellular → binds Calmodulin (CaM) → CaM-Ca²⁺ complex → activates CaM-kinase → contraction, secretion, neurotransmitter release. Central to muscle contraction, exocytosis, and cell signalling.
+
+      <strong>Copper — Enzyme Activator:</strong>
+      <table>
+        <tr><th>Copper-Dependent Enzyme</th><th>Function</th><th>Deficiency Disease</th></tr>
+        <tr><td>Lysyl oxidase</td><td>Collagen cross-linking</td><td>Menkes disease</td></tr>
+        <tr><td>Cytochrome c oxidase (Complex IV)</td><td>ETC (electron transfer to O₂)</td><td>Menkes disease</td></tr>
+        <tr><td>Tyrosinase</td><td>Melanin synthesis</td><td>Menkes → hypopigmentation</td></tr>
+        <tr><td>Superoxide dismutase (Cu/Zn-SOD)</td><td>O₂•⁻ → H₂O₂ (antioxidant)</td><td>ALS-linked mutations (SOD1)</td></tr>
+        <tr><td>Dopamine β-hydroxylase</td><td>Dopamine → Noradrenaline</td><td>Menkes → neurotransmitter deficit</td></tr>
+      </table>
+
+      <strong>Menkes vs Wilson:</strong>
+      <table>
+        <tr><th></th><th>Menkes Disease</th><th>Wilson's Disease</th></tr>
+        <tr><td>Gene</td><td>ATP7A (X-linked)</td><td>ATP7B (AR)</td></tr>
+        <tr><td>Defect</td><td>Cu cannot leave enterocytes → systemic Cu deficiency</td><td>Cu cannot be excreted into bile → Cu accumulates</td></tr>
+        <tr><td>Serum Cu</td><td>↓ (deficiency)</td><td>↓ (paradox — most Cu is bound to caeruloplasmin, which is absent)</td></tr>
+        <tr><td>Caeruloplasmin</td><td>↓</td><td>↓</td></tr>
+        <tr><td>Urine Cu</td><td>↓</td><td>↑</td></tr>
+        <tr><td>Clinical</td><td>Kinky hair, neurodegeneration, death &lt;3y</td><td>Liver disease + Kayser-Fleischer rings + psychiatric symptoms</td></tr>
+        <tr><td>Treatment</td><td>SC copper-histidine (partial)</td><td>D-penicillamine, Zinc (↓ absorption), Liver transplant</td></tr>
+      </table>
+
+      <strong>Selenium — The Silent Antioxidant:</strong><br>
+      Active form: Selenocysteine (21st amino acid — encoded by UGA stop codon in specific context). Key selenoproteins:
+      <table>
+        <tr><th>Selenoprotein</th><th>Function</th><th>Deficiency consequence</th></tr>
+        <tr><td>Glutathione Peroxidase (GPx)</td><td>Reduces H₂O₂ → H₂O using GSH; NADPH indirect</td><td>↑ oxidative stress → Keshan disease (cardiomyopathy)</td></tr>
+        <tr><td>Iodothyronine deiodinase</td><td>Converts T4 → T3 (active thyroid hormone)</td><td>Hypothyroid-like features despite normal T4; low T3</td></tr>
+        <tr><td>Thioredoxin reductase</td><td>Maintains thioredoxin in reduced state → antioxidant system</td><td>Impaired cellular redox homeostasis</td></tr>
+      </table>
+      <mark>PYQ-confirmed (INI Nov '22): All three above are selenocysteine-containing enzymes.</mark>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Wilson's disease paradox:</strong> Total serum copper is LOW (because caeruloplasmin, which carries 90% of serum Cu, is absent/reduced → Cu not incorporated into caeruloplasmin → falls from circulation). But FREE Cu is HIGH (it accumulates in liver/brain/cornea without being bound to caeruloplasmin). Urine Cu is ↑ (excess free Cu filtered by kidney). <br><br>
+      <strong>Zinc cofactor enzymes (memorise 3):</strong> Carbonic anhydrase (CO₂ hydration), Carboxypeptidase A (digestive protease), ALA dehydratase (haem synthesis — explains lead poisoning: Pb displaces Zn in ALA dehydratase).<br><br>
+      <strong>Iodine:</strong> Thyroid peroxidase (TPO) and Pendrin (iodide transporter) require iodine. Deficiency → goitre (TSH stimulates thyroid growth). Excess iodine → Wolff-Chaikoff effect (paradoxical inhibition of thyroid hormone synthesis).
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-03</div>
+    <h3>The Teenager With Tremor and Liver Disease</h3>
+    <p>A 17-year-old boy presents with tremor, dysarthria, and psychiatric symptoms (mood changes, aggressive behaviour) for 6 months. Examination reveals Kayser-Fleischer rings on slit-lamp. LFTs show chronic liver disease. Serum caeruloplasmin: 8 mg/dL (low). 24h urine Cu: elevated.</p>
+    <div class="answer">
+      <strong>Wilson's Disease (Hepatolenticular Degeneration).</strong> ATP7B mutation → biliary Cu excretion fails → Cu accumulates in liver (cirrhosis), brain (basal ganglia → tremor, dysarthria), cornea (K-F rings = Cu deposition in Descemet membrane), kidneys (Fanconi syndrome), RBCs (haemolysis).<br>
+      <strong>K-F rings:</strong> Golden-brown/grey-green rings at the corneal periphery (limbus). Present in neurological Wilson's but may be absent in pure hepatic Wilson's → slit lamp examination is mandatory in any teenager with unexplained liver disease.<br>
+      <strong>Treatment:</strong> D-penicillamine (Cu chelator — excreted in urine) OR Trientine (alternative chelator). Zinc (inhibits gut Cu absorption — maintenance therapy). Liver transplant for fulminant Wilson's hepatitis (corrects genetic defect — liver transplant provides functional ATP7B).
+    </div>
+  </div>
+</section>
+
+<!-- SM-4 -->
+<section class="sm-section" id="sm4">
+  <div class="sm-header"><div><div class="sm-num-big">SM-04</div><div class="sm-title">Second Messengers — The Intracellular Translators</div></div></div>
+  <div class="sm-essence">Hormones bind receptors at the surface. Second messengers carry the signal inside. Understanding each second messenger pathway tells you exactly how cholera kills, why lithium works, and how sildenafil produces its effect.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>G-Protein Types — The Foundation:</strong>
+      <table>
+        <tr><th>G-protein</th><th>Effector</th><th>Second Messenger</th><th>Hormones that use it</th><th>Bacterial toxin</th></tr>
+        <tr><td><strong>Gs (stimulatory)</strong></td><td>Adenylyl cyclase ↑</td><td>↑ cAMP → PKA</td><td>Glucagon, Adrenaline (β), PTH, TSH, FSH, LH, GHRH, ACTH</td><td><mark>Cholera toxin</mark> (ADP-ribosylates Gsα → locks ON → ↑↑ cAMP → ↑ CFTR → Cl⁻/H₂O secretion)</td></tr>
+        <tr><td><strong>Gi (inhibitory)</strong></td><td>Adenylyl cyclase ↓</td><td>↓ cAMP</td><td>Somatostatin, α₂-adrenergic, M2 muscarinic, Opioids, Dopamine D2</td><td><mark>Pertussis toxin</mark> (ADP-ribosylates Giα → locks Gi OFF → cannot inhibit → ↑ cAMP in airways → impairs mucociliary clearance)</td></tr>
+        <tr><td><strong>Gq</strong></td><td>PLCβ → IP3 + DAG</td><td>IP3 (→ Ca²⁺) + DAG (→ PKC)</td><td>Adrenaline (α₁), M1/M3 muscarinic, H1 histamine, Angiotensin II, Oxytocin, TRH</td><td>—</td></tr>
+        <tr><td><strong>G12/13</strong></td><td>RhoGEF → Rho GTPase</td><td>Rho kinase (ROCK)</td><td>Thrombin, endothelin</td><td>—</td></tr>
+      </table>
+
+      <strong>cAMP Pathway (Gs/Gi):</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step">Hormone → GPCR → Gs → Adenylyl Cyclase (AC) ↑</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">ATP → cAMP (AC catalyses)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">cAMP → PKA (activated)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">PKA phosphorylates targets (glycogen phosphorylase kinase, HSL, CREB, etc.)</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">PDE degrades cAMP → 5'-AMP (terminates signal)</div>
+      </div>
+      <strong>Methylxanthines</strong> (Caffeine, Theophylline) inhibit PDE → prolong cAMP → bronchodilation (theophylline in asthma).
+
+      <strong>IP3/DAG Pathway (Gq):</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step">Gq → PLCβ → PIP2</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">IP3 (→ ER IP3R → Ca²⁺ released) + DAG (→ PKC activated)</div>
+      </div>
+      <strong>Lithium mechanism:</strong> Inhibits <strong>Inositol monophosphatase</strong> and <strong>Inositol polyphosphate 1-phosphatase</strong> → cannot recycle inositol → ↓ PIP2 → ↓ IP3/DAG signalling in overactive neurons (mania) → mood stabilisation.
+
+      <strong>cGMP Pathway (NO/ANP):</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step">Acetylcholine (endothelium) or Shear stress</div><div class="flow-arrow">→</div>
+        <div class="flow-step">eNOS (requires Ca²⁺-CaM, BH4, NADPH, Arg)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">NO</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Guanylyl cyclase (sGC) in smooth muscle → cGMP → PKG → myosin dephosphorylation → RELAXATION</div>
+      </div>
+      <strong>Sildenafil (PDE5 inhibitor)</strong> → prevents cGMP degradation → sustained smooth muscle relaxation → penile erection (+ ↓ pulmonary arterial pressure in PAH).
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Cholera toxin ADP-ribosylates Gsα → locks Gs ON → ↑↑ cAMP → ↑ CFTR Cl⁻ channel → massive Cl⁻/H₂O secretion into intestinal lumen → rice-water diarrhoea.</strong> The toxin does NOT need bacteria present to keep working — it's irreversible.<br><br>
+      <strong>Pertussis toxin ADP-ribosylates Giα → locks Gi UNABLE to be inhibited → Gs dominates → ↑ cAMP in airway epithelium → impairs mucociliary clearance → bacteria stick → whooping cough.</strong><br><br>
+      <strong>Lithium inhibits INOSITOL recycling (not PLC or Gq directly)</strong>. Inositol must be recycled from IP3 → IP2 → IP1 → Inositol. Lithium inhibits the phosphatases in this pathway → inositol depleted → PIP2 cannot be regenerated → Gq pathways quieted. This is the "inositol depletion hypothesis" of lithium's mood-stabilising effect.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-04</div>
+    <h3>The Profuse Watery Diarrhoea From the Street Food</h3>
+    <p>During a cholera outbreak, a 30-year-old presents with sudden-onset "rice-water" diarrhoea — massive, painless, with no fever. He is severely dehydrated. Stool culture: Vibrio cholerae.</p>
+    <div class="answer">
+      <strong>Cholera toxin → cAMP storm → CFTR hypersecretion.</strong> V. cholerae CT-B subunit binds GM1 ganglioside on enterocyte surface → CT-A1 enters cell → ADP-ribosylates Gsα Arg201 → Gsα cannot hydrolyse GTP → stays permanently ON → AC continuously active → ↑↑ cAMP → PKA → phosphorylates CFTR → CFTR opens maximally → Cl⁻ pours into lumen → Na⁺ and H₂O follow osmotically → up to 20L/day fluid loss.<br>
+      <strong>Treatment:</strong> Oral Rehydration Therapy (ORS) — Na⁺ and glucose together (SGLT1 co-transporter bypasses CFTR — Na⁺/glucose co-transport is not affected by cAMP). IV fluids for severe dehydration. Antibiotics (Doxycycline) shorten illness but ORS is lifesaving. The ORS story is one of the greatest public health successes in history.
+    </div>
+  </div>
+</section>
+
+<!-- SM-5 -->
+<section class="sm-section" id="sm5">
+  <div class="sm-header"><div><div class="sm-num-big">SM-05</div><div class="sm-title">Hormone Receptors — Where the Signal Lands</div></div></div>
+  <div class="sm-essence">Every drug is ultimately a receptor interaction story. Knowing whether a hormone uses a membrane receptor or a nuclear receptor predicts the speed, duration, and drug-targetability of its effect.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Receptor Superfamilies:</strong>
+      <table>
+        <tr><th>Receptor Type</th><th>Location</th><th>Hormones</th><th>Speed</th><th>Drug Examples</th></tr>
+        <tr><td>GPCR (7-TM)</td><td>Plasma membrane</td><td>Adrenaline, Glucagon, PTH, TSH, LH, FSH</td><td>Seconds–minutes</td><td>β-blockers, AT1 blockers, opioids</td></tr>
+        <tr><td>RTK (Receptor Tyrosine Kinase)</td><td>Plasma membrane</td><td>Insulin, IGF-1, EGF, PDGF, FGF</td><td>Minutes</td><td>Imatinib (BCR-ABL), Trastuzumab (HER2)</td></tr>
+        <tr><td>JAK-STAT</td><td>Plasma membrane (cytokine R)</td><td>EPO, Prolactin, GH, IL-2, IFN</td><td>Minutes–hours</td><td>Ruxolitinib (JAK2 inhibitor in MF/PV)</td></tr>
+        <tr><td>Guanylyl cyclase</td><td>Plasma membrane</td><td>ANP, BNP, NO</td><td>Seconds–minutes</td><td>Sacubitril (neprilysin inhibitor → ↑ BNP)</td></tr>
+        <tr><td>Nuclear Receptor</td><td>Cytoplasm/Nucleus</td><td>Steroids, Thyroid hormones, Vit D, Retinoids</td><td>Hours–days</td><td>Tamoxifen, Dexamethasone, Finasteride</td></tr>
+      </table>
+
+      <strong>Nuclear Receptor Mechanism (ALL steroids, Vit D, thyroid hormones, retinoids):</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step">Lipophilic hormone diffuses through membrane</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Binds cytoplasmic receptor (steroids) or nuclear receptor (TR, VDR)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Receptor changes conformation → releases HSP90 → exposes DNA-binding domain</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Receptor-hormone complex translocates to nucleus (if cytoplasmic)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Binds HRE (Hormone Response Element) on DNA → recruits coactivators</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">↑ mRNA transcription → new proteins → slow but sustained effect</div>
+      </div>
+
+      <strong>Glucocorticoid Receptor (GR) — the clinical powerhouse:</strong><br>
+      Cortisol/Dexamethasone → GR in cytoplasm → nucleus → binds GRE → ↑ Annexin-1 (inhibits PLA₂ → ↓ arachidonate → ↓ ALL eicosanoids), ↑ IκBα (inhibits NF-κB → ↓ inflammatory cytokines), ↑ Gluconeogenesis enzymes, ↓ Lymphocyte proliferation. This integrated mechanism explains why glucocorticoids are the most potent anti-inflammatory agents.
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Thyroid hormone receptor (TR) is a NUCLEAR receptor even though T3/T4 are not steroids.</strong> T3 is the active form (T4 → T3 by type II deiodinase in target tissues). TR binds DNA (TRE) even without ligand — acts as a repressor until T3 binds → converts to activator. This is why hypothyroidism has widespread effects (TR is tonically repressing thyroid-responsive genes).<br><br>
+      <strong>Insulin receptor (RTK):</strong> Insulin → IR autophosphorylation → IRS-1/2 → PI3K → Akt/PKB → GLUT4 translocation. Separate pathway: Grb2/SOS → Ras → MAPK → proliferation. This is why insulin both metabolic (PI3K arm) and mitogenic (MAPK arm) — the MAPK arm explains IGF-1R role in cancer.<br><br>
+      <strong>Finasteride</strong> = 5α-reductase inhibitor → blocks Testosterone → DHT conversion → less AR activation in prostate → treats BPH and male-pattern baldness.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-05</div>
+    <h3>The Cushingoid Man On Prednisolone</h3>
+    <p>A 55-year-old on prednisolone 40mg/day for autoimmune hepatitis for 3 months develops central obesity, moon face, purple striae, hypertension, and is now found to have a fasting blood glucose of 9.1 mmol/L.</p>
+    <div class="answer">
+      <strong>Iatrogenic Cushing's syndrome — Glucocorticoid excess.</strong><br>
+      <strong>Moon face + central obesity:</strong> GR activation → ↑ fat redistribution (central accumulation). <strong>Purple striae:</strong> ↓ Collagen synthesis (GR suppresses fibroblast collagen production). <strong>Hypertension:</strong> Cortisol binds mineralocorticoid receptor at high concentrations → ↑ Na⁺/water retention; also ↑ vascular sensitivity to catecholamines. <strong>Hyperglycaemia:</strong> GR → ↑ PEPCK (gluconeogenesis) + ↑ GNG → insulin resistance → steroid-induced diabetes.<br>
+      <strong>Management:</strong> Lowest effective prednisolone dose + steroid-sparing agents (Azathioprine, Mycophenolate). Add metformin or insulin for steroid-induced diabetes. Bone protection (Ca²⁺ + Vit D + Bisphosphonate — GR suppresses osteoblasts → osteoporosis).
+    </div>
+  </div>
+</section>
+
+<!-- SM-6 -->
+<section class="sm-section" id="sm6">
+  <div class="sm-header"><div><div class="sm-num-big">SM-06</div><div class="sm-title">Free Radicals &amp; Antioxidants — The Molecular Firefighters</div></div></div>
+  <div class="sm-essence">Reactive oxygen species are the unavoidable by-products of aerobic life. The antioxidant hierarchy exists in every cell to quench them before they destroy DNA, proteins, and membranes.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>ROS Generation and the Fenton Reaction:</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step">O₂ + e⁻ → O₂•⁻ (Superoxide)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">SOD → H₂O₂</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Catalase / GPx → H₂O</div><div class="flow-arrow">OR</div>
+        <div class="flow-step red">Fe²⁺ (Fenton) → •OH (Hydroxyl radical — MOST damaging)</div>
+      </div>
+
+      <strong>Antioxidant Defence Hierarchy:</strong>
+      <table>
+        <tr><th>Level</th><th>Antioxidant</th><th>Mechanism</th><th>Location</th><th>Note</th></tr>
+        <tr><td>1</td><td>Superoxide Dismutase (Cu/Zn-SOD, Mn-SOD)</td><td>O₂•⁻ → H₂O₂</td><td>Cytoplasm (Cu/Zn), Mitochondria (Mn)</td><td>SOD1 mutations → ALS (familial)</td></tr>
+        <tr><td>2</td><td>Catalase</td><td>2H₂O₂ → 2H₂O + O₂</td><td>Peroxisomes</td><td>Highest in liver/RBCs</td></tr>
+        <tr><td>3</td><td>Glutathione Peroxidase (GPx)</td><td>H₂O₂ + 2GSH → 2GSSG + 2H₂O</td><td>Cytoplasm/mito</td><td>Requires Se (selenocysteine) + GSH; GSSG recycled by GR (NADPH)</td></tr>
+        <tr><td>4</td><td>Vitamin E (α-Tocopherol)</td><td>Stops lipid peroxidation chain in membranes</td><td>Membranes</td><td>Regenerated by Vit C</td></tr>
+        <tr><td>5</td><td>Vitamin C (Ascorbate)</td><td>Scavenges aqueous radicals; regenerates Vit E</td><td>Cytoplasm/blood</td><td>Also reduces Fe³⁺→Fe²⁺ for absorption</td></tr>
+        <tr><td>6</td><td>GSH (Glutathione)</td><td>Direct radical scavenger; substrate for GPx</td><td>All cells, especially liver</td><td>Tripeptide: Glu-Cys-Gly. Cys has the reactive -SH.</td></tr>
+      </table>
+
+      <strong>NADPH Oxidase — The Immune Weapon:</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step purple">Phagocyte activated</div><div class="flow-arrow">→</div>
+        <div class="flow-step purple">NADPH oxidase (NOX2) assembles at membrane</div><div class="flow-arrow">→</div>
+        <div class="flow-step">NADPH + 2O₂ → NADP⁺ + 2O₂•⁻</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">SOD → H₂O₂ → MPO + Cl⁻ → HOCl (bleach — kills bacteria)</div>
+      </div>
+
+      <strong>CGD (Chronic Granulomatous Disease):</strong> gp91phox (CYBB) X-linked mutation → NADPH oxidase cannot generate O₂•⁻ → no respiratory burst → catalase-positive organisms (S. aureus, Aspergillus, Burkholderia) survive inside phagocytes → recurrent serious infections. NBT test: NBT dye normally turns blue (reduced by O₂•⁻) → in CGD: NBT REMAINS YELLOW (no O₂•⁻). DHR test (Dihydrorhodamine): preferred modern test.
+
+      <strong>NAPQI (Paracetamol Toxicity):</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step">Paracetamol (normal dose)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Glucuronidation/Sulfation (UGT/SULT) → safe conjugates → excreted</div>
+      </div>
+      <div class="flow" style="margin:8px 0;flex-wrap:wrap;">
+        <div class="flow-step red">Overdose: CYP2E1 converts → NAPQI (toxic electrophile)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">NAPQI + GSH → harmless mercapturate (if GSH available)</div><div class="flow-arrow">OR</div>
+        <div class="flow-step red">GSH DEPLETED → NAPQI attacks hepatocyte proteins/mitochondria → Centrilobular necrosis</div>
+      </div>
+      <strong>N-Acetylcysteine (NAC)</strong> treatment: replenishes GSH (NAC → Cys → GSH) → NAPQI detoxified.
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>NBT test in CGD:</strong> NBT (Nitroblue Tetrazolium) is reduced by O₂•⁻ to blue/purple formazan precipitate. Normal neutrophils: blue. CGD neutrophils: YELLOW (no O₂•⁻). Used for screening. DHR (flow cytometry) is now preferred (measures oxidative burst quantitatively).<br><br>
+      <strong>NADPH oxidase generates O₂•⁻ (uses NADPH from HMP shunt)</strong>. This is why HMP shunt is the only source of NADPH in RBCs AND in phagocytes. G6PD deficiency → impaired respiratory burst in neutrophils too (less important clinically than the haemolytic anaemia, but theoretically important).<br><br>
+      <strong>Paracetamol safe dose:</strong> Normal hepatocyte GSH handles up to ~10g. Above this (especially with alcohol/CYP2E1 induction) → GSH depleted → NAPQI toxic. Alcohol INDUCES CYP2E1 → even normal doses of paracetamol produce more NAPQI in alcoholics → lower toxic threshold.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-06</div>
+    <h3>The Alcoholic Who "Only" Took 6 Grams of Paracetamol</h3>
+    <p>A 45-year-old chronic alcoholic takes 6g paracetamol (3 × 500mg tablets every 2h for severe back pain over 24h). He presents 36h later with right upper quadrant pain, vomiting, and jaundice. ALT: 4200 U/L. PT: 28 seconds.</p>
+    <div class="answer">
+      <strong>Paracetamol hepatotoxicity at sub-overdose dose — alcoholism lowers the toxic threshold.</strong><br>
+      <strong>Mechanism:</strong> Chronic alcohol → CYP2E1 induced → more paracetamol → NAPQI per dose → AND chronic alcohol → depletes GSH (alcohol oxidation consumes NADPH → less glutathione regeneration). Double hit: more NAPQI produced + less GSH to detoxify it → centrilobular (zone 3) hepatic necrosis at only 6g.<br>
+      <strong>Treatment:</strong> IV NAC (N-Acetylcysteine) — effective even when started &gt;24h after ingestion (NAC also has direct hepatoprotective effects beyond just GSH precursor). Liver transplant assessment if ALT continues rising + INR &gt;6.5 (King's College Criteria for ALF).
+    </div>
+  </div>
+</section>
+
+<!-- SM-7 -->
+<section class="sm-section" id="sm7">
+  <div class="sm-header"><div><div class="sm-num-big">SM-07</div><div class="sm-title">CYP450 &amp; Drug Metabolism</div></div></div>
+  <div class="sm-essence">CYP450 enzymes are the body's detoxification factory. Genetic variation in these enzymes and drug-drug interactions at these enzymes explain why the same drug dose kills one patient and fails to work in another.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Phase I vs Phase II Reactions:</strong>
+      <table>
+        <tr><th>Phase</th><th>Reactions</th><th>Enzymes</th><th>Result</th></tr>
+        <tr><td><strong>Phase I</strong></td><td>Oxidation, Reduction, Hydrolysis</td><td>CYP450 (oxidation), Esterases, Monoamine oxidases</td><td>Adds reactive -OH, -NH₂, etc. May activate pro-drugs. May create toxic intermediates (NAPQI).</td></tr>
+        <tr><td><strong>Phase II</strong></td><td>Conjugation</td><td>UGT (glucuronidation), SULT (sulfation), NAT (acetylation), GST (glutathionylation), MT (methylation)</td><td>Adds large polar groups → water-soluble → renal/biliary excretion.</td></tr>
+      </table>
+
+      <strong>Key CYP Enzymes — Clinical Drug Interactions:</strong>
+      <table>
+        <tr><th>CYP</th><th>Key Substrates (metabolised by this CYP)</th><th>Inhibitors (↑ drug level)</th><th>Inducers (↓ drug level)</th></tr>
+        <tr><td>CYP3A4</td><td>Statins, Cyclosporine, Tacrolimus, Midazolam, HIV PIs, Amiodarone, many others (50% of drugs)</td><td>Azole antifungals, Macrolides, HIV PIs, Grapefruit juice (bergamottin)</td><td><mark>Rifampicin</mark>, Carbamazepine, Phenytoin, St John's Wort</td></tr>
+        <tr><td>CYP2D6</td><td>Codeine (→ Morphine), Tamoxifen (→ Endoxifen), Beta-blockers, SSRIs</td><td>Fluoxetine, Paroxetine (SSRIs inhibit their own metabolism)</td><td>Rifampicin (mild)</td></tr>
+        <tr><td>CYP2C9</td><td>Warfarin (S-enantiomer), NSAIDs, Phenytoin</td><td>Amiodarone, Fluconazole, Metronidazole</td><td>Rifampicin, Carbamazepine</td></tr>
+        <tr><td>CYP2C19</td><td>Omeprazole (PPIs), Clopidogrel (→ active form)</td><td>Omeprazole (self-inhibitor), Fluconazole</td><td>Rifampicin, Carbamazepine</td></tr>
+        <tr><td>CYP2E1</td><td>Paracetamol (→ NAPQI), Ethanol</td><td>Disulfiram</td><td>Ethanol (chronic), Isoniazid (low dose)</td></tr>
+      </table>
+
+      <strong>Rifampicin — The Ultimate CYP3A4 Inducer:</strong><br>
+      Rifampicin activates PXR nuclear receptor → transcription of CYP3A4 (and P-gp, UGT, etc.) → accelerated metabolism of co-administered drugs → therapeutic failure. Clinical: ↓ OCP efficacy (pregnancy risk), ↓ Warfarin (need higher INR monitoring), ↓ Ciclosporin (transplant rejection), ↓ HIV antiretrovirals, ↓ Antifungals.
+
+      <strong>Grapefruit Juice — The Intestinal CYP3A4 Inhibitor:</strong><br>
+      Bergamottin (furanocoumarin in grapefruit) → irreversibly inhibits CYP3A4 in small intestinal enterocytes → first-pass metabolism reduced → ↑ plasma levels of Statins (myopathy risk), Ciclosporin, Calcium channel blockers, HIV drugs.
+
+      <strong>NAT2 Polymorphism (N-acetyltransferase 2):</strong><br>
+      <em>Slow acetylators</em> (homozygous for loss-of-function NAT2 alleles) → cannot acetylate isoniazid (INH) rapidly → INH accumulates → peripheral neuropathy (INH inhibits B6) → give B6 (Pyridoxine) prophylactically in slow acetylators on TB treatment. Slow acetylators also at risk of lupus-like syndrome from Procainamide, Hydralazine, INH (drug-induced lupus = slow acetylators more susceptible).
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Rifampicin induces CYP3A4</strong> (not inhibits). Students often confuse with azole antifungals (which INHIBIT CYP3A4). Rifampicin = inducer → drugs broken down faster → therapeutic failure. Azoles = inhibitors → drugs accumulate → toxicity.<br><br>
+      <strong>Grapefruit juice inhibits CYP3A4 in the GUT (not liver)</strong>. The interaction is via intestinal enterocytes. Taking drugs hours after grapefruit can still cause the interaction because bergamottin inactivates CYP3A4 irreversibly — recovery requires synthesis of new CYP3A4 (24-72h).<br><br>
+      <strong>CYP2D6 polymorphism — Poor metabolisers:</strong> Cannot activate Codeine → Morphine → no analgesia from codeine. Ultra-rapid metabolisers: Too much Morphine from Codeine → respiratory depression.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-07</div>
+    <h3>The Transplant Rejection On TB Treatment</h3>
+    <p>A 44-year-old kidney transplant recipient on stable Cyclosporine (trough levels 180 ng/mL) is started on Rifampicin for TB. 3 weeks later his cyclosporine trough is 42 ng/mL despite taking the same dose. His creatinine rises from 130 to 280 μmol/L.</p>
+    <div class="answer">
+      <strong>Rifampicin induction of CYP3A4 → accelerated cyclosporine metabolism → subtherapeutic trough → rejection.</strong><br>
+      Rifampicin activates PXR nuclear receptor → ↑ CYP3A4 transcription in liver and intestinal wall → Cyclosporine (CYP3A4 substrate) metabolised 3-5× faster → plasma levels fall → immunosuppression inadequate → T-cell activation → acute rejection → creatinine rise.<br>
+      <strong>Management:</strong> Increase cyclosporine dose (often 3-5×) and monitor troughs closely. Consider rifabutin (weaker CYP3A4 inducer) as alternative anti-TB drug in transplant recipients. This interaction is a classic example of why pharmacogenomics and drug interaction knowledge is essential clinical biochemistry.
+    </div>
+  </div>
+</section>
+
+<!-- SM-8 -->
+<section class="sm-section" id="sm8">
+  <div class="sm-header"><div><div class="sm-num-big">SM-08</div><div class="sm-title">Immunoglobulins — The Protein Soldiers + Integration Case</div></div></div>
+  <div class="sm-essence">Immunoglobulins are glycoproteins designed to recognise infinite variety and execute five different effector functions. The 21st-century explosion in monoclonal antibody drugs is built directly on this biochemical architecture.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Immunoglobulin Structure:</strong>
+      <div class="kv" style="margin:10px 0;">
+        <div class="k">Basic unit</div><div>2 Heavy (H) chains + 2 Light (L) chains joined by disulfide bonds (–S–S–). Y-shaped tetramer. MW ~150 kDa.</div>
+        <div class="k">Fab fragment</div><div>"Fragment Antigen Binding" — contains VH + VL (variable domains). Antigen-binding site = CDRs (Complementarity-Determining Regions). Highly diverse → infinite specificity.</div>
+        <div class="k">Fc fragment</div><div>"Fragment Crystallisable" — constant region of heavy chains. Determines Ig class (isotype) and effector function (complement, Fc receptor binding, placental transfer).</div>
+        <div class="k">Hinge region</div><div>Between Fab and Fc; flexible; contains disulfide bonds; gives Ig mobility to simultaneously bind two antigen molecules.</div>
+      </div>
+
+      <strong>5 Immunoglobulin Classes:</strong>
+      <table>
+        <tr><th>Class</th><th>Heavy chain</th><th>Structure</th><th>Key Function</th><th>Clinical</th></tr>
+        <tr><td><strong>IgG</strong></td><td>γ</td><td>Monomer (4 subclasses: G1-G4)</td><td>Secondary response; ONLY Ig that crosses placenta (via FcRn); opsonisation; ADCC; complement (G1,G3)</td><td>Most abundant; maternally derived IgG protects neonate for 3-6 months</td></tr>
+        <tr><td><strong>IgM</strong></td><td>μ</td><td>Pentamer (J chain)</td><td>PRIMARY response (first Ig made); best complement activator (10 Fc regions)</td><td>Elevated in primary infection; Waldenström's macroglobulinaemia (IgM monoclonal)</td></tr>
+        <tr><td><strong>IgA</strong></td><td>α</td><td>Dimer (secretory IgA = sIgA + J chain + secretory component)</td><td>Mucosal immunity (gut, respiratory, breast milk); neutralisation</td><td>Selective IgA deficiency = most common primary immunodeficiency; anaphylaxis risk with blood transfusion</td></tr>
+        <tr><td><strong>IgE</strong></td><td>ε</td><td>Monomer</td><td>Allergic reactions (binds FcεRI on mast cells/basophils → cross-linking → degranulation); anti-parasitic</td><td>↑↑ in atopy, asthma, parasitic infection. Omalizumab = anti-IgE monoclonal (asthma treatment)</td></tr>
+        <tr><td><strong>IgD</strong></td><td>δ</td><td>Monomer</td><td>Naïve B-cell surface receptor; function unclear</td><td>Rare; IgD myeloma</td></tr>
+      </table>
+
+      <strong>Key Monoclonal Antibody Drugs:</strong>
+      <table>
+        <tr><th>Drug</th><th>Target</th><th>Disease</th></tr>
+        <tr><td>Rituximab</td><td>CD20 (B-cells)</td><td>B-cell lymphoma, RA, ANCA vasculitis</td></tr>
+        <tr><td>Trastuzumab (Herceptin)</td><td>HER2 (ERBB2)</td><td>HER2+ breast cancer, gastric cancer</td></tr>
+        <tr><td>Bevacizumab (Avastin)</td><td>VEGF</td><td>Colorectal cancer, glioblastoma, macular degeneration</td></tr>
+        <tr><td>Adalimumab (Humira)</td><td>TNF-α</td><td>RA, Crohn's, psoriasis, AS</td></tr>
+        <tr><td>Pembrolizumab / Nivolumab</td><td>PD-1</td><td>Melanoma, NSCLC, MSI-H cancers (checkpoint inhibitor)</td></tr>
+        <tr><td>Ipilimumab</td><td>CTLA-4</td><td>Melanoma (checkpoint inhibitor)</td></tr>
+        <tr><td>Omalizumab</td><td>IgE</td><td>Severe allergic asthma</td></tr>
+        <tr><td>Cetuximab</td><td>EGFR (ErbB1)</td><td>Colorectal cancer (KRAS wild-type), head and neck cancer</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>IgG is the ONLY immunoglobulin that crosses the placenta</strong> (via FcRn — neonatal Fc receptor, also known as Brambell receptor). This is why: (1) Maternal IgG protects neonates for first 3-6 months. (2) Maternal pathological IgG (anti-Rh, anti-platelet, anti-thyroid) can cause disease in neonates (HDN, neonatal thrombocytopenia, neonatal hyperthyroidism).<br><br>
+      <strong>IgM is the best complement activator</strong> (pentameric → 5 sets of Fc regions → C1q binding vastly more efficient than monomer). IgM is also the first Ig in a primary immune response (class switching to IgG, IgA, IgE occurs later with T-cell help).
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-08 | Grand Integration Case: The Alcoholic</div>
+    <h3>The Malnourished Alcoholic — Pillar 4 Integration</h3>
+    <p>A 48-year-old chronic alcoholic is brought in confused with eye movement abnormalities (bilateral horizontal nystagmus, lateral rectus palsy) and unsteady gait. He is febrile (38.9°C) with purulent sputum. Chest X-ray: right lower lobe consolidation. Coagulation: PT 22s (INR 1.8). Platelets 52×10⁹/L.</p>
+    <div class="answer">
+      <strong>Four biochemical problems, one patient:</strong><br><br>
+      <strong>1. Wernicke's Encephalopathy (B1/Thiamine deficiency):</strong><br>
+      Alcohol → poor nutrition + impaired thiamine absorption + increased demand. TPP (active B1) needed for PDH, α-KGDH, transketolase (HMP shunt). Deficiency → inadequate ATP in high-metabolic-demand regions (mammillary bodies, periaqueductal grey, cranial nerve nuclei VI). Clinical triad: Confusion + Ophthalmoplegia + Ataxia.<br>
+      <strong>Treatment: IV Thiamine 500mg TDS BEFORE any glucose infusion.</strong><br><br>
+      <strong>2. Coagulopathy (Vitamin K deficiency + liver disease):</strong><br>
+      Alcohol → liver damage → ↓ synthesis of Vitamin K-dependent factors (II, VII, IX, X) AND ↓ Protein C/S → ↑ PT. Malnutrition + alcohol-induced bile acid deficiency → ↓ Vit K absorption (fat-soluble). Thrombocytopenia from: portal hypertension (splenic sequestration) + alcohol bone marrow suppression + folate deficiency (↓ thrombopoiesis).<br>
+      <strong>Treatment: IV Vit K + FFP for active bleeding; folate supplementation.</strong><br><br>
+      <strong>3. Bacterial Pneumonia (Staph or Klebsiella in alcoholics):</strong><br>
+      Alcohol impairs: mucociliary clearance (impairs respiratory epithelial cilia via ↑ cAMP mechanism); neutrophil respiratory burst (depletes GSH, reduces NADPH oxidase efficiency); IgA secretion (impaired mucosal immunity). Classical organisms: Klebsiella (upper lobe, currant-jelly sputum) in alcoholics; Aspiration pneumonia (Bacteroides, mixed anaerobes) from loss of gag reflex during intoxication.<br>
+      <strong>Treatment: Antibiotics (Piperacillin-tazobactam/Amoxicillin-clavulanate for aspiration; Ceftriaxone for CAP).</strong><br><br>
+      <strong>4. Free Radical Burden:</strong><br>
+      Alcohol → CYP2E1 induction → ROS production → GSH depletion → oxidative hepatocyte damage. Malnourished state → ↓ Vit E, ↓ Selenium (GPx), ↓ GSH. Additive oxidative stress from bacterial infection (respiratory burst in neutrophils).<br>
+      <strong>Treatment: N-acetylcysteine (GSH precursor) + nutritional support with antioxidant micronutrients.</strong><br><br>
+
+      <strong>Integrated Treatment Sequence:</strong><br>
+      ① IV Thiamine 500mg TDS (BEFORE ANY GLUCOSE)<br>
+      ② IV fluids + electrolytes (K⁺, Mg²⁺, PO₄³⁻)<br>
+      ③ IV antibiotics (appropriate coverage)<br>
+      ④ Vitamin K IV (for coagulopathy)<br>
+      ⑤ FFP if active bleeding or INR &gt;2 with procedure planned<br>
+      ⑥ Folate 5mg daily<br>
+      ⑦ Nutritional support — NG feeding with multivitamin formula<br>
+      ⑧ Alcohol cessation support + Naltrexone/Acamprosate planning
+    </div>
+  </div>
+</section>
+
+<div style="background:#1a0a2e;color:#D7BDE2;text-align:center;padding:32px;font-size:13px;margin-top:40px;">
+  <div style="font-family:'Playfair Display',serif;font-size:22px;color:white;margin-bottom:8px;">🎓 All 4 Pillars Complete</div>
+  <div style="max-width:600px;margin:0 auto;line-height:1.8;">
+    <strong style="color:#AF7AC5;">Pillar 1</strong> — Fuel &amp; Fasting (15 SMs + DKA case) ·
+    <strong style="color:#3498DB;">Pillar 2</strong> — Information (13 SMs + BRCA1 case) ·
+    <strong style="color:#2ECC71;">Pillar 3</strong> — Molecular Lesion (10 SMs + Neonatal Jaundice case) ·
+    <strong style="color:#AF7AC5;">Pillar 4</strong> — Signal &amp; Defense (8 SMs + Alcoholic integration case)<br><br>
+    The Grand Unified Clinical Biochemistry Map awaits — linking all four pillars into one network.
+  </div>
+</div>
+</main>
+
+<script>
+const sections=document.querySelectorAll('.sm-section');
+const links=document.querySelectorAll('#sidebar nav a');
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){links.forEach(l=>l.classList.remove('active'));const id=el.target.id;const lk=document.querySelector(`#sidebar nav a[href="#${id}"]`);if(lk)lk.classList.add('active');}});},{threshold:.3});
+sections.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

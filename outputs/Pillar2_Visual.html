@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pillar 2 — Information Module</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&family=Fira+Mono&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --core-bg:#EBF5FB;--core-border:#1A5276;--core-head:#1A5276;
+  --bridge-bg:#E9F7EF;--bridge-border:#1E8449;--bridge-head:#1E8449;
+  --pyq-bg:#FDEDEC;--pyq-border:#922B21;--pyq-head:#922B21;
+  --food-bg:#FEF9E7;--food-border:#D4AC0D;--food-head:#9A7D0A;
+  --pearl-bg:#EAF9F5;--pearl-border:#117A65;--pearl-head:#117A65;
+  --mnemonic-bg:#F5EEF8;--mnemonic-border:#6C3483;--mnemonic-head:#6C3483;
+  --pillar-color:#1A5276;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:#F8F9FA;color:#1a1a2e;display:flex;min-height:100vh;}
+#sidebar{width:260px;min-width:260px;background:#0d1b2a;color:#fff;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;}
+#sidebar .pillar-title{background:var(--pillar-color);padding:20px 16px 14px;font-family:'Playfair Display',serif;font-size:14px;line-height:1.4;}
+#sidebar .pillar-title span{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.8;display:block;margin-bottom:4px;}
+#sidebar nav{padding:10px 0;flex:1;}
+#sidebar nav a{display:block;padding:9px 16px;color:#BDC3C7;text-decoration:none;font-size:12px;font-weight:500;border-left:3px solid transparent;transition:all .2s;}
+#sidebar nav a:hover,#sidebar nav a.active{color:#fff;border-left-color:#3498DB;background:rgba(255,255,255,.07);}
+#sidebar nav a .sm-num{font-family:'Fira Mono';font-size:10px;color:#3498DB;display:block;}
+#main{flex:1;overflow-y:auto;}
+.hero{background:linear-gradient(135deg,#0d1b2a 0%,#1A5276 60%,#2E86C1 100%);color:white;padding:60px 48px 48px;position:relative;overflow:hidden;}
+.hero::after{content:'🧬';position:absolute;right:48px;top:50%;transform:translateY(-50%);font-size:120px;opacity:.08;}
+.hero .badge{font-family:'Fira Mono';font-size:11px;letter-spacing:3px;text-transform:uppercase;background:rgba(255,255,255,.15);padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:16px;}
+.hero h1{font-family:'Playfair Display',serif;font-size:42px;line-height:1.2;margin-bottom:16px;}
+.hero p{font-size:16px;opacity:.85;max-width:600px;line-height:1.7;}
+.sm-section{padding:40px 48px 60px;border-bottom:2px solid #ECF0F1;}
+.sm-section:last-child{border-bottom:none;}
+.sm-header{position:sticky;top:0;background:#F8F9FA;padding:20px 0 16px;z-index:10;border-bottom:2px solid var(--pillar-color);margin-bottom:28px;display:flex;align-items:baseline;gap:16px;}
+.sm-num-big{font-family:'Fira Mono';font-size:13px;color:var(--pillar-color);font-weight:700;letter-spacing:1px;}
+.sm-title{font-family:'Playfair Display',serif;font-size:26px;color:#1a1a2e;}
+.sm-essence{font-size:13px;color:#7F8C8D;font-style:italic;margin-top:4px;padding-left:2px;margin-bottom:24px;}
+.sm-intro{font-size:16px;line-height:1.8;color:#2C3E50;margin-bottom:28px;padding:20px 24px;background:white;border-radius:12px;border-left:5px solid var(--pillar-color);}
+.box{border-radius:12px;margin-bottom:20px;overflow:hidden;}
+.box-header{padding:12px 20px;color:white;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:8px;}
+.box-body{padding:20px 24px;font-size:14px;line-height:1.8;}
+.box.core{background:var(--core-bg);border:2px solid var(--core-border);}
+.box.core .box-header{background:var(--core-head);}
+.box.bridge{background:var(--bridge-bg);border:2px solid var(--bridge-border);}
+.box.bridge .box-header{background:var(--bridge-head);}
+.box.pyq{background:var(--pyq-bg);border:2px solid var(--pyq-border);}
+.box.pyq .box-header{background:var(--pyq-head);}
+.box.food{background:var(--food-bg);border:2px solid var(--food-border);}
+.box.food .box-header{background:var(--food-head);}
+.box.pearl{background:var(--pearl-bg);border:2px solid var(--pearl-border);}
+.box.pearl .box-header{background:var(--pearl-head);}
+.box.mnemonic{background:var(--mnemonic-bg);border:2px solid var(--mnemonic-border);}
+.box.mnemonic .box-header{background:var(--mnemonic-head);}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:14px 0;}
+.flow-step{background:var(--core-head);color:white;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;font-family:'Fira Mono';text-align:center;}
+.flow-arrow{font-size:18px;color:var(--core-head);font-weight:700;}
+.flow-step.green{background:var(--bridge-head);}
+.flow-step.red{background:var(--pyq-head);}
+.flow-step.purple{background:var(--mnemonic-head);}
+.flow-step.gold{background:var(--food-head);}
+.flow-step.grey{background:#7F8C8D;}
+.flow-step.teal{background:#117A65;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+th{background:rgba(0,0,0,.08);padding:8px 12px;text-align:left;font-weight:700;}
+td{padding:8px 12px;border-bottom:1px solid rgba(0,0,0,.06);}
+tr:hover td{background:rgba(0,0,0,.02);}
+.scenario{background:#0d1b2a;color:#ECF0F1;border-radius:16px;padding:28px 32px;margin-top:24px;position:relative;overflow:hidden;}
+.scenario::before{content:'🏥';position:absolute;right:24px;top:20px;font-size:48px;opacity:.15;}
+.scenario-badge{font-family:'Fira Mono';font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#F0B27A;margin-bottom:10px;}
+.scenario h3{font-family:'Nunito',sans-serif;font-size:18px;color:#F0B27A;margin-bottom:12px;}
+.scenario p{font-size:14px;line-height:1.8;opacity:.9;margin-bottom:8px;}
+.scenario .answer{margin-top:14px;padding:14px;background:rgba(255,255,255,.07);border-radius:8px;font-size:13px;line-height:1.7;}
+.scenario .answer strong{color:#F0B27A;}
+.kv{display:grid;grid-template-columns:200px 1fr;gap:6px 12px;font-size:13px;}
+.kv .k{font-weight:700;color:var(--core-head);}
+mark{background:#FAD7A0;padding:1px 4px;border-radius:3px;}
+code{font-family:'Fira Mono';background:rgba(0,0,0,.08);padding:1px 6px;border-radius:4px;font-size:12px;}
+ul,ol{padding-left:20px;}
+li{margin-bottom:4px;}
+strong{color:#1a1a2e;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+/* DNA Diagram */
+.dna-box{display:flex;gap:4px;align-items:center;padding:12px;background:#1a1a2e;border-radius:8px;overflow-x:auto;}
+.base-pair{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.base{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:white;font-family:'Fira Mono';}
+.base.A{background:#E74C3C;}
+.base.T{background:#3498DB;}
+.base.G{background:#27AE60;}
+.base.C{background:#E67E22;}
+.base-bond{width:2px;height:8px;background:#BDC3C7;}
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="pillar-title">
+    <span>Pillar 2</span>
+    Information Module
+  </div>
+  <nav>
+    <a href="#sm1"><span class="sm-num">SM-1</span>Nucleotides &amp; DNA</a>
+    <a href="#sm2"><span class="sm-num">SM-2</span>DNA Replication</a>
+    <a href="#sm3"><span class="sm-num">SM-3</span>Transcription</a>
+    <a href="#sm4"><span class="sm-num">SM-4</span>RNA Processing</a>
+    <a href="#sm5"><span class="sm-num">SM-5</span>Translation &amp; Ribosomes</a>
+    <a href="#sm6"><span class="sm-num">SM-6</span>Mutations &amp; DNA Repair</a>
+    <a href="#sm7"><span class="sm-num">SM-7</span>Cell Cycle &amp; Cancer</a>
+    <a href="#sm8"><span class="sm-num">SM-8</span>Oncogenes &amp; TSGs</a>
+    <a href="#sm9"><span class="sm-num">SM-9</span>PCR &amp; Blotting</a>
+    <a href="#sm10"><span class="sm-num">SM-10</span>Recombinant DNA</a>
+    <a href="#sm11"><span class="sm-num">SM-11</span>Mitochondrial Genetics</a>
+    <a href="#sm12"><span class="sm-num">SM-12</span>Epigenetics</a>
+    <a href="#sm13"><span class="sm-num">SM-13</span>Chromatin &amp; Gene Regulation</a>
+  </nav>
+</aside>
+
+<main id="main">
+<div class="hero">
+  <div class="badge">Pillar 2 of 4</div>
+  <h1>Information Module</h1>
+  <p>DNA is the master blueprint. RNA is the working copy. Protein is the final product. This module traces the Central Dogma from nucleotide chemistry to gene expression, mutations, cancer genetics, and the molecular tools we use to read and rewrite the code of life.</p>
+</div>
+
+<!-- SM-1 -->
+<section class="sm-section" id="sm1">
+  <div class="sm-header"><div><div class="sm-num-big">SM-01</div><div class="sm-title">Nucleotides &amp; DNA Structure</div></div></div>
+  <div class="sm-essence">Before you can understand any gene-related disease, you must understand what DNA is made of — and the chemical rules governing its stability.</div>
+  <div class="sm-intro">
+    The DNA double helix is not just pretty — it is an engineering marvel. Each strand is antiparallel, held together by hydrogen bonds that are individually weak but collectively unbreakable at physiological temperature. The sequence of bases is the language; the sugar-phosphate backbone is the grammar that gives it direction. Every drug that targets DNA (antibiotics, chemotherapy, antivirals) exploits either the chemistry of the bases or the direction of the backbone.
+  </div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Purines vs Pyrimidines:</strong>
+      <table>
+        <tr><th>Category</th><th>Bases</th><th>Ring</th><th>Memory</th></tr>
+        <tr><td><strong>Purines</strong></td><td>Adenine, Guanine</td><td>Double ring (6+5)</td><td><em>PURe As Gold</em> — A and G</td></tr>
+        <tr><td><strong>Pyrimidines</strong></td><td>Cytosine, Thymine, Uracil</td><td>Single ring (6)</td><td><em>CUT the Pie</em> — C, U, T</td></tr>
+      </table>
+
+      <strong>Base Pairing Rules (Chargaff's):</strong>
+      <div style="display:flex;gap:12px;margin:12px 0;flex-wrap:wrap;">
+        <div style="background:#1a1a2e;padding:16px 24px;border-radius:10px;text-align:center;color:white;">
+          <div style="font-size:24px;font-weight:800;color:#E74C3C;">A</div>
+          <div style="font-size:16px;color:#BDC3C7;">= = (2 H-bonds)</div>
+          <div style="font-size:24px;font-weight:800;color:#3498DB;">T</div>
+        </div>
+        <div style="background:#1a1a2e;padding:16px 24px;border-radius:10px;text-align:center;color:white;">
+          <div style="font-size:24px;font-weight:800;color:#27AE60;">G</div>
+          <div style="font-size:16px;color:#BDC3C7;">≡ ≡ ≡ (3 H-bonds)</div>
+          <div style="font-size:24px;font-weight:800;color:#E67E22;">C</div>
+        </div>
+      </div>
+      <strong>Clinical importance of G≡C vs A=T:</strong> High G+C content → more H-bonds → higher melting temperature (Tm). GC-rich DNA is harder to denature. Used in PCR: Tm determines annealing temperature.
+
+      <strong style="display:block;margin-top:16px;">Nucleoside vs Nucleotide:</strong>
+      <div class="flow" style="margin:10px 0;">
+        <div class="flow-step">Base</div><div class="flow-arrow">+</div>
+        <div class="flow-step">Ribose/Deoxyribose</div><div class="flow-arrow">= </div>
+        <div class="flow-step green">Nucleoside</div><div class="flow-arrow">+</div>
+        <div class="flow-step">1-3 Phosphates</div><div class="flow-arrow">=</div>
+        <div class="flow-step green">Nucleotide</div>
+      </div>
+
+      <strong>DNA Double Helix (B-form, the standard):</strong>
+      <ul style="margin-top:8px;">
+        <li>Right-handed; 10 bp per turn; major + minor grooves</li>
+        <li><mark>5' → 3' direction</mark> for synthesis (ALWAYS — every polymerase works this way)</li>
+        <li>Antiparallel: one strand runs 5'→3', the complementary strand runs 3'→5'</li>
+        <li>DNA in humans = ~3.2 billion bp, ~2 metres if unravelled, packaged into 46 chromosomes</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">Deoxyribose vs Ribose</div><div>DNA uses deoxyribose (no 2'-OH) → more stable (OH group makes RNA prone to hydrolysis). This is why DNA is the permanent archive; RNA is the temporary messenger.</div>
+        <div class="k">Hypouricaemia</div><div>Purines are degraded to uric acid (via xanthine oxidase). Xanthine oxidase inhibitor = Allopurinol → ↓ uric acid → treats gout. Also given during chemotherapy (tumour lysis syndrome = massive purine release → hyperuricaemia → renal failure).</div>
+        <div class="k">Hydroxyurea</div><div>Inhibits ribonucleotide reductase → ↓ deoxyribonucleotides → slows DNA synthesis → used in sickle cell (↑ HbF) and CML.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>RNA has Uracil, NOT Thymine.</strong> Thymine = methylated uracil. DNA uses Thymine; RNA uses Uracil. This one substitution is a highly reliable exam question.<br><br>
+      <strong>Chargaff's rules: A=T and G=C</strong> → therefore %A = %T and %G = %C in any double-stranded DNA. If asked "%A in a DNA strand is 30%, what is %G?" → %T = 30%, %G = %C = (100-60)/2 = 20%.
+    </div>
+  </div>
+
+  <div class="box mnemonic">
+    <div class="box-header">🧠 Original Mnemonic</div>
+    <div class="box-body">
+      <strong>"Pure Gold, Cut Pie" for distinguishing bases:</strong><br>
+      <em>PURines = A + G (double ring, PURe As Gold)</em><br>
+      <em>PYRimidines = C + U + T (single ring, CUT the PIE)</em><br><br>
+      <strong>H-bonds: "AT the bAT, G triple C is the Triple Champion"</strong><br>
+      <em>A-T = 2 bonds (a baseball bAT has 2 sides). G-C = 3 bonds (triple champion).</em>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-01</div>
+    <h3>The Gout Patient Starting Chemotherapy</h3>
+    <p>A 62-year-old with gout starts induction chemotherapy for AML. His baseline uric acid is 8.5 mg/dL. The oncologist starts Allopurinol and IV fluids prophylactically before chemotherapy.</p>
+    <div class="answer">
+      <strong>Tumour Lysis Syndrome Prevention.</strong> Chemotherapy kills thousands of rapidly dividing blast cells → massive release of intracellular contents → purines (DNA degradation) → xanthine → uric acid (via xanthine oxidase) → hyperuricaemia + hyperphosphataemia + hyperkalaemia → renal failure, cardiac arrhythmia.<br>
+      <strong>Allopurinol</strong> (xanthine oxidase inhibitor) → ↓ conversion of xanthine to uric acid → ↓ uric acid load on kidneys. Note: Allopurinol cannot clear already-formed uric acid crystals; Rasburicase (recombinant urate oxidase) is used in high-risk patients — it converts uric acid → allantoin (more soluble, renally excreted).
+    </div>
+  </div>
+</section>
+
+<!-- SM-2 -->
+<section class="sm-section" id="sm2">
+  <div class="sm-header"><div><div class="sm-num-big">SM-02</div><div class="sm-title">DNA Replication — Semi-Conservative &amp; Bidirectional</div></div></div>
+  <div class="sm-essence">The cell must copy 3.2 billion base pairs with near-perfect fidelity before every cell division. The machinery to do this is the most complex enzymatic system in biology.</div>
+
+  <div class="sm-intro">
+    Every time a cell divides, it copies its entire genome. The template strand is read 3'→5', and the new strand is synthesised 5'→3'. The leading strand is synthesised continuously. The lagging strand is synthesised in Okazaki fragments — backwards, one piece at a time. DNA ligase stitches the pieces together. Errors occur once every 10⁹ base pairs — better than any human-made machine.
+  </div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Replication Enzymes — The Key Players:</strong>
+      <table>
+        <tr><th>Enzyme</th><th>Function</th><th>Inhibited By / Clinical Note</th></tr>
+        <tr><td>Helicase</td><td>Unwinds double helix at replication fork</td><td>Creates torsional strain ahead → topoisomerase needed</td></tr>
+        <tr><td>Topoisomerase I</td><td>Relaxes supercoils (nicks ONE strand)</td><td>Camptothecin, Irinotecan (cancer)</td></tr>
+        <tr><td>Topoisomerase II</td><td>Relaxes supercoils (nicks BOTH strands)</td><td><mark>Fluoroquinolones (bacteria), Etoposide (cancer)</mark></td></tr>
+        <tr><td>Primase</td><td>Lays short RNA primers (3'OH needed for elongation)</td><td>DNA polymerase cannot start without an existing 3'OH</td></tr>
+        <tr><td>DNA Pol III</td><td>Main synthesis enzyme (prokaryotes)</td><td>3'→5' proofreading exonuclease activity</td></tr>
+        <tr><td>DNA Pol I</td><td>Removes RNA primers; fills gaps</td><td>5'→3' exonuclease to remove primer</td></tr>
+        <tr><td>DNA Ligase</td><td>Seals nicks between Okazaki fragments</td><td>Needs NAD⁺ (bacteria) or ATP (eukaryotes)</td></tr>
+        <tr><td>Telomerase</td><td>Extends telomeres (5' end of chromosomes)</td><td>Uses built-in RNA template; absent in most somatic cells → ageing</td></tr>
+      </table>
+
+      <strong>Okazaki Fragment Summary:</strong>
+      <div class="flow" style="flex-wrap:wrap;margin:12px 0;">
+        <div class="flow-step red">Primase → RNA primer (5'→3')</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Pol III extends (5'→3')</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">Pol I removes primer (5'→3' exo)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Pol I fills gap (5'→3' synth)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Ligase seals nick</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">Fluoroquinolones</div><div>Inhibit bacterial DNA gyrase (topoisomerase II) → DNA cannot relax → replication halts → bacterial death. Selective for bacterial topoisomerase over human (different enzyme structure). Used for UTIs, pneumonia, TB (Moxifloxacin).</div>
+        <div class="k">Etoposide / Teniposide</div><div>Topoisomerase II inhibitors in eukaryotes → used in cancer chemotherapy. Stabilise the DNA-Topo II complex after cutting → DNA breaks accumulate → apoptosis.</div>
+        <div class="k">Telomerase activation</div><div>In ~85% of cancers, telomerase is re-activated → cancer cells evade senescence → immortalisation. Normal somatic cells lack telomerase → telomeres shorten with each division → Hayflick limit → cell senescence.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>DNA polymerase cannot start synthesis de novo — it needs a primer (RNA) first.</strong> This is a fundamental fact that underlies the Okazaki fragment mechanism, PCR primer design, and why primase is essential.<br><br>
+      <strong>Semi-conservative replication (Meselson-Stahl experiment)</strong> — each daughter DNA has one original strand + one new strand. The other models (conservative and dispersive) were ruled out by density gradient centrifugation of E. coli grown in ¹⁵N then switched to ¹⁴N.<br><br>
+      <strong>Telomerase</strong> — active in: germline cells, stem cells, cancer cells, white blood cells. NOT in: most adult somatic cells.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-02</div>
+    <h3>The UTI That Won't Clear</h3>
+    <p>A 28-year-old develops a complicated UTI with E. coli. First-line trimethoprim fails. The GP prescribes ciprofloxacin (a fluoroquinolone). She returns 1 week later with worsening symptoms. Urine culture shows E. coli resistant to ciprofloxacin.</p>
+    <div class="answer">
+      <strong>Mechanism of fluoroquinolone resistance:</strong> Most common = point mutation in gyrA gene (encoding the A subunit of DNA gyrase) → altered drug binding site → fluoroquinolone can no longer bind → drug ineffective. Also: plasmid-mediated resistance via Qnr proteins (protect gyrase from quinolone binding).<br>
+      <strong>Treatment options:</strong> Nitrofurantoin (acts on multiple bacterial enzymes — resistance rare), Fosfomycin (inhibits cell wall synthesis early step), or culture-guided antibiotic based on sensitivity.
+    </div>
+  </div>
+</section>
+
+<!-- SM-3 -->
+<section class="sm-section" id="sm3">
+  <div class="sm-header"><div><div class="sm-num-big">SM-03</div><div class="sm-title">Transcription — Reading the Blueprint</div></div></div>
+  <div class="sm-essence">Transcription is DNA → RNA. It is the first controlled step in gene expression — and it is where most regulatory decisions are made.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Three Eukaryotic RNA Polymerases:</strong>
+      <table>
+        <tr><th>RNA Pol</th><th>Makes</th><th>Inhibited By</th></tr>
+        <tr><td><strong>RNA Pol I</strong></td><td>rRNA (large — 28S, 18S, 5.8S)</td><td>Low dose actinomycin D</td></tr>
+        <tr><td><strong>RNA Pol II</strong></td><td>mRNA (all protein-coding genes)</td><td><mark>α-Amanitin (death cap mushroom, LOW dose)</mark></td></tr>
+        <tr><td><strong>RNA Pol III</strong></td><td>tRNA, 5S rRNA, small RNAs</td><td>High dose α-amanitin</td></tr>
+      </table>
+
+      <strong>Bacterial RNA Pol (ONE enzyme, all RNAs):</strong> Core enzyme (α₂ββ'ω) + σ (sigma) factor for promoter recognition. Rifampicin inhibits bacterial RNA pol (β subunit) → first-line TB drug.
+
+      <strong>Promoter Elements (Eukaryotic):</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step red">-35 box<br>TTGACA (bacteria)</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">-10 box (Pribnow)<br>TATAAT (bacteria)</div><div class="flow-arrow">OR</div>
+        <div class="flow-step purple">TATA Box<br>-30 region (eukaryotes)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">CAAT Box<br>-80 region</div><div class="flow-arrow">+</div>
+        <div class="flow-step green">GC Box<br>Sp1 binding</div>
+      </div>
+
+      <strong>Steps of Transcription (Prokaryotic model):</strong>
+      <ol style="margin:8px 0;">
+        <li><strong>Initiation:</strong> σ factor binds promoter (-10 and -35) → RNA pol binds → bubble opens</li>
+        <li><strong>Elongation:</strong> RNA pol moves 3'→5' on template → synthesises 5'→3' mRNA</li>
+        <li><strong>Termination:</strong> Rho-dependent (Rho ATPase unwinds) or Rho-independent (hairpin loop in mRNA + poly-U causes pol to fall off)</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">Rifampicin</div><div>Inhibits bacterial RNA pol → used in TB (most important first-line drug), leprosy, meningococcal prophylaxis. Major enzyme inducer (CYP450) → reduces effectiveness of OCP, anticoagulants, antiretrovirals.</div>
+        <div class="k">α-Amanitin</div><div>In Amanita phalloides (death cap mushroom). Inhibits RNA Pol II (very low dose) → mRNA transcription stops → liver fails (hepatocytes are metabolically most active → most dependent on continuous mRNA). Delayed liver necrosis (24-48h after ingestion). No antidote — liver transplant only option in severe cases.</div>
+        <div class="k">Actinomycin D</div><div>Intercalates into DNA (GC regions) → RNA pol cannot move → blocks transcription AND replication. Used in Wilms tumour, rhabdomyosarcoma chemotherapy.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>RNA Pol II makes mRNA — α-amanitin is the specific inhibitor at low dose.</strong> At high dose, it also inhibits RNA Pol III. RNA Pol I is least sensitive to α-amanitin.<br><br>
+      <strong>Rifampicin = RNA pol inhibitor (transcription), NOT DNA pol inhibitor (replication).</strong> Quinolones = topoisomerase inhibitors (replication). These two mechanisms are commonly confused.<br><br>
+      <strong>Template strand vs coding strand:</strong> RNA pol reads the template strand (3'→5') and produces mRNA identical to the coding strand (5'→3', except U for T). The coding strand = same sequence as mRNA.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-03</div>
+    <h3>The Wild Mushroom Soup</h3>
+    <p>A family of four eat wild mushrooms harvested from a park. 12 hours later, all four develop severe vomiting and diarrhoea. They stabilise briefly, then 48 hours after ingestion, the parents (who ate more) develop acute liver failure.</p>
+    <div class="answer">
+      <strong>Amanita phalloides (Death Cap) poisoning — α-amanitin toxicity.</strong> The brief recovery ("honeymoon period") between initial GI symptoms and liver failure is classic. α-Amanitin inhibits RNA Pol II → hepatocytes cannot make new mRNA → proteins (including liver enzymes, clotting factors) depleted → fulminant hepatic failure.<br>
+      <strong>Why liver?</strong> Liver has highest concentration of OATP1B1/1B3 transporters → actively uptakes α-amanitin from blood. <strong>Treatment:</strong> Supportive (N-acetylcysteine, Silibinin/milk thistle for partial protection), liver transplant if fulminant failure.
+    </div>
+  </div>
+</section>
+
+<!-- SM-4 -->
+<section class="sm-section" id="sm4">
+  <div class="sm-header"><div><div class="sm-num-big">SM-04</div><div class="sm-title">RNA Processing — From Pre-mRNA to Mature mRNA</div></div></div>
+  <div class="sm-essence">The raw RNA transcript is useless until it is processed. The three key modifications — capping, polyadenylation, and splicing — are each drug and disease targets.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Three Post-Transcriptional Modifications:</strong>
+      <table>
+        <tr><th>Modification</th><th>What happens</th><th>Function</th><th>Clinical</th></tr>
+        <tr><td><strong>5' Cap (7-methyl guanosine)</strong></td><td>Added co-transcriptionally to 5' end</td><td>Ribosome recognition; protection from exonucleases</td><td>Blocked by some viral strategies</td></tr>
+        <tr><td><strong>3' Poly-A tail</strong></td><td>~200 adenine nucleotides added by poly-A polymerase</td><td>mRNA stability; export from nucleus</td><td>Tail length correlates with mRNA half-life</td></tr>
+        <tr><td><strong>Splicing (intron removal)</strong></td><td>Spliceosome (snRNPs U1,U2,U4,U5,U6) removes introns</td><td>Joins exons; enables alternative splicing</td><td>Splice site mutations cause many diseases</td></tr>
+      </table>
+
+      <strong>Alternative Splicing:</strong> One gene → multiple mRNA isoforms → multiple protein products. ~95% of human multi-exon genes are alternatively spliced. Example: Troponin T has 64 isoforms from alternative splicing. Clinical: Dysregulation → cancer (Bcl-x splice variant: Bcl-xL = anti-apoptotic vs Bcl-xS = pro-apoptotic).
+
+      <strong>Introns vs Exons:</strong> <mark>Exons are EXpressed; Introns are INtronic (staying IN)</mark>. Exons = coding sequence. Introns = non-coding, removed by splicing.
+
+      <strong>snRNA (small nuclear RNA):</strong> Components of the spliceosome. U1 snRNA recognises the 5' splice site (GU at intron start); U2 snRNA binds the branch point (adenosine near 3' end of intron).
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">Beta-thalassaemia</div><div>Many cases caused by splice site mutations in β-globin gene → exon 2 skipped → truncated non-functional Hb → haemolytic anaemia requiring transfusions. One of the most common single-gene disorders globally.</div>
+        <div class="k">Spinal Muscular Atrophy (SMA)</div><div>SMN1 deletion → splicing of SMN2 produces mostly shortened mRNA (exon 7 skipped → truncated, unstable protein). Nusinersen (antisense oligonucleotide) corrects SMN2 splicing → more full-length SMN → treatment of SMA.</div>
+        <div class="k">Duchenne Muscular Dystrophy</div><div>Exon deletion → reading frame disrupted. Eteplirsen and similar exon-skipping antisense oligos → skip the problematic exon → restore the reading frame → shorter but functional dystrophin (Becker-like).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-04</div>
+    <h3>The Baby Who Couldn't Move</h3>
+    <p>A 6-month-old presents with progressive weakness, cannot hold head up, absent deep tendon reflexes, tongue fasciculations. His elder sister died of "a muscle disease" at age 2. Genetic testing reveals homozygous deletion of SMN1 exon 7-8.</p>
+    <div class="answer">
+      <strong>Spinal Muscular Atrophy Type 1 (Werdnig-Hoffmann).</strong> SMN protein is needed for assembly of snRNPs → without it, RNA splicing is globally impaired in motor neurons → motor neuron death → progressive weakness → death from respiratory failure.<br>
+      <strong>Treatment:</strong> Nusinersen (intrathecal antisense oligonucleotide) → redirects SMN2 splicing to include exon 7 → functional SMN protein. Onasemnogene abeparvovec (Zolgensma) = one-time IV gene therapy (AAV9 vector delivers SMN1) — must be given before age 2 for best outcome. These molecular treatments represent the direct clinical translation of RNA splicing biology.
+    </div>
+  </div>
+</section>
+
+<!-- SM-5 -->
+<section class="sm-section" id="sm5">
+  <div class="sm-header"><div><div class="sm-num-big">SM-05</div><div class="sm-title">Translation — The Genetic Code &amp; Ribosome</div></div></div>
+  <div class="sm-essence">The ribosome is a biological computer that reads mRNA triplets and assembles amino acids into proteins with stunning speed and accuracy — ~15 amino acids per second.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>The Genetic Code — Key Properties:</strong>
+      <table>
+        <tr><th>Property</th><th>Meaning</th><th>Exception</th></tr>
+        <tr><td>Triplet</td><td>3 bases = 1 codon = 1 amino acid</td><td>—</td></tr>
+        <tr><td>Degenerate</td><td>Multiple codons for the same AA</td><td>Met (AUG) and Trp (UGG) have only ONE codon each</td></tr>
+        <tr><td>Non-overlapping</td><td>Each base belongs to only one codon</td><td>Some viruses overlap</td></tr>
+        <tr><td>Universal</td><td>Same code in all organisms</td><td>Mitochondria use slightly different code</td></tr>
+        <tr><td>No commas</td><td>Read without gaps from start codon</td><td>Frameshifts disrupt all downstream reading</td></tr>
+      </table>
+
+      <strong>Ribosome Sites (A, P, E):</strong>
+      <div class="flow" style="margin:12px 0;">
+        <div class="flow-step red">A site (Aminoacyl)<br>New tRNA enters here</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">P site (Peptidyl)<br>Growing chain is here</div><div class="flow-arrow">→</div>
+        <div class="flow-step grey">E site (Exit)<br>Empty tRNA leaves</div>
+      </div>
+
+      <strong>Aminoacyl-tRNA Synthetase</strong> — "The Second Genetic Code": each enzyme recognises its specific tRNA AND its specific amino acid → catalyses aminoacyl-AMP → tRNA charging. Error rate = 1 in 10,000 (proofreading).
+
+      <strong>Ribosome Sizes:</strong>
+      <table>
+        <tr><th></th><th>Prokaryote</th><th>Eukaryote</th><th>Mitochondria</th></tr>
+        <tr><td>Whole</td><td>70S</td><td>80S</td><td>55S</td></tr>
+        <tr><td>Small</td><td>30S</td><td>40S</td><td>28S</td></tr>
+        <tr><td>Large</td><td>50S</td><td>60S</td><td>39S</td></tr>
+      </table>
+
+      <strong>Antibiotic Targets on Bacterial Ribosome:</strong>
+      <table>
+        <tr><th>Subunit</th><th>Antibiotic</th><th>Mechanism</th></tr>
+        <tr><td>30S</td><td>Aminoglycosides (Streptomycin, Gentamicin)</td><td>Bind 16S rRNA → misreading of mRNA → wrong AA inserted</td></tr>
+        <tr><td>30S</td><td>Tetracyclines</td><td>Block aminoacyl-tRNA from entering A site</td></tr>
+        <tr><td>50S</td><td>Chloramphenicol</td><td>Inhibits peptidyl transferase (23S rRNA)</td></tr>
+        <tr><td>50S</td><td>Macrolides (Erythromycin)</td><td>Block translocation (23S rRNA)</td></tr>
+        <tr><td>50S</td><td>Linezolid</td><td>Blocks 30S+50S joining → no initiation complex</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Start codon = AUG (codes for Met in eukaryotes; fMet in prokaryotes)</strong>. This is a frequently tested fact. N-formylmethionine (fMet) is the first amino acid in all bacterial proteins — it is often cleaved afterwards.<br><br>
+      <strong>Stop codons = UAA, UAG, UGA</strong> — No tRNA recognises these; instead, release factors (RF1, RF2 in bacteria) recognise them → hydrolysis of peptidyl-tRNA → protein released.<br><br>
+      <strong>Chloramphenicol and mitochondria:</strong> Mitochondrial ribosomes (70S-like) are sensitive to chloramphenicol → explains why chloramphenicol causes dose-dependent mitochondrial toxicity (grey baby syndrome in neonates whose immature liver cannot clear the drug).
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-05</div>
+    <h3>The Neonatal Drug Reaction</h3>
+    <p>A premature neonate with sepsis is started on chloramphenicol when gentamicin fails. 3 days later the baby becomes grey, cyanotic, and vascular collapse ensues. Blood chloramphenicol levels are toxic.</p>
+    <div class="answer">
+      <strong>Grey Baby Syndrome — Chloramphenicol toxicity.</strong> Neonates lack mature UGT1A1 (glucuronosyl transferase) → cannot conjugate chloramphenicol → drug accumulates → inhibits mitochondrial 50S ribosomes (70S-like) → impaired OXPHOS → cardiovascular collapse, grey cyanosis.<br>
+      <strong>Lesson:</strong> Chloramphenicol is now rarely used in neonates. This case illustrates how the antibiotic's mechanism of action (70S inhibitor) explains its toxicity — mitochondria (endosymbiotic bacteria) are collateral damage.
+    </div>
+  </div>
+</section>
+
+<!-- SM-6 -->
+<section class="sm-section" id="sm6">
+  <div class="sm-header"><div><div class="sm-num-big">SM-06</div><div class="sm-title">Mutations &amp; DNA Repair</div></div></div>
+  <div class="sm-essence">Every cancer starts with a mutation that wasn't repaired. Understanding mutation types and repair pathways explains hereditary cancer syndromes and why chemotherapy works.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Types of Mutations:</strong>
+      <table>
+        <tr><th>Type</th><th>What changes</th><th>Effect</th><th>Example</th></tr>
+        <tr><td>Silent</td><td>Base change → same AA (codon degeneracy)</td><td>No protein change</td><td>CGA→CGG (both = Arg)</td></tr>
+        <tr><td>Missense</td><td>Base change → different AA</td><td>May alter protein function</td><td>HbS: GAG→GTG (Glu→Val)</td></tr>
+        <tr><td>Nonsense</td><td>Base change → stop codon</td><td>Truncated protein</td><td>TGA, TAA, TAG</td></tr>
+        <tr><td>Frameshift</td><td>Insertion or deletion (not multiple of 3)</td><td>All downstream AAs change</td><td>Duchenne MD (exon deletion)</td></tr>
+        <tr><td>Triplet repeat</td><td>Expansion of (CAG)n etc.</td><td>Gain-of-function toxicity</td><td>Huntington's (CAG>36), Fragile X (CGG)</td></tr>
+      </table>
+
+      <strong>DNA Repair Systems — the essential 5:</strong>
+      <table>
+        <tr><th>System</th><th>What it fixes</th><th>Key Proteins</th><th>Disease if defective</th></tr>
+        <tr><td>BER (Base Excision)</td><td>Single base damage (oxidation, deamination)</td><td>DNA glycosylase, APE1</td><td>—</td></tr>
+        <tr><td>NER (Nucleotide Excision)</td><td>Bulky adducts (UV dimers, chemical carcinogens)</td><td>XPC, XPA, ERCC1-XPF</td><td><mark>Xeroderma Pigmentosum (XP)</mark></td></tr>
+        <tr><td>MMR (Mismatch Repair)</td><td>Replication errors (mismatched bases)</td><td>MLH1, MSH2, MSH6, PMS2</td><td><mark>Lynch Syndrome (HNPCC)</mark></td></tr>
+        <tr><td>HR (Homologous Recombination)</td><td>Double-strand breaks (in S/G2 phase)</td><td>BRCA1, BRCA2, RAD51</td><td>Hereditary Breast/Ovarian Cancer</td></tr>
+        <tr><td>NHEJ (Non-Homologous End Joining)</td><td>Double-strand breaks (any phase, error-prone)</td><td>Ku70/80, DNA-PKcs</td><td>SCID (RAG/Artemis defects)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">Xeroderma Pigmentosum</div><div>Autosomal recessive NER defect → UV-induced pyrimidine dimers (TT, CT) not removed → multiple skin cancers by age 10. Strict UV avoidance + frequent skin exams. 1000× increased risk of skin cancer.</div>
+        <div class="k">Lynch Syndrome (HNPCC)</div><div>MMR gene mutation (MLH1, MSH2) → microsatellite instability (MSI-H) → colorectal, endometrial, ovarian, urinary tract cancers. Lynch tumours are actually RESPONSIVE to PD-1 checkpoint inhibitors (Pembrolizumab) because MSI-H tumours have many neo-antigens.</div>
+        <div class="k">BRCA1/2 mutation</div><div>HR defect → PARP becomes the only repair pathway for double-strand breaks → PARP inhibitors (Olaparib) = synthetic lethality → cancer cells die, normal cells survive (still have one functional HR copy).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Xeroderma Pigmentosum = NER defect</strong> (not BER). NER fixes bulky lesions (thymine dimers from UV). BER fixes small modifications (deamination, oxidation).<br><br>
+      <strong>HNPCC (Lynch) = MMR defect → Microsatellite Instability</strong>. Microsatellites are short tandem repeat sequences particularly prone to replication errors — MMR normally fixes these. Defective MMR → "MSI-H" tumour signature → measurable on PCR by comparing microsatellite lengths in tumour vs normal tissue.<br><br>
+      <strong>BRCA1 vs BRCA2:</strong> Both are HR repair proteins. BRCA2 is more specifically associated with Fanconi anaemia (biallelic BRCA2 = Fanconi D1 subtype). BRCA1 is also involved in checkpoint signalling (co-activates p53 response).
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-06</div>
+    <h3>The BRCA1-Positive Woman</h3>
+    <p>A 35-year-old woman tests positive for a BRCA1 pathogenic variant after her mother died of ovarian cancer at 50. She asks about her options.</p>
+    <div class="answer">
+      <strong>Hereditary Breast and Ovarian Cancer (HBOC) syndrome.</strong> BRCA1 carriers have ~70% lifetime risk of breast cancer and ~40% of ovarian cancer. Options: (1) Enhanced surveillance (annual MRI + mammogram from age 25). (2) Risk-reducing salpingo-oophorectomy (after childbearing) → ↓ ovarian cancer risk 80-90%. (3) Risk-reducing mastectomy → ↓ breast cancer risk >90%. (4) Chemoprevention (tamoxifen reduces ER+ breast cancer, but most BRCA1 cancers are ER-).<br>
+      <strong>PARP inhibitors</strong> (Olaparib) are used when BRCA1-mutant cancer develops — synthetic lethality kills tumour cells that have lost the second BRCA1 allele (lost HR repair).
+    </div>
+  </div>
+</section>
+
+<!-- SM-7 -->
+<section class="sm-section" id="sm7">
+  <div class="sm-header"><div><div class="sm-num-big">SM-07</div><div class="sm-title">Cell Cycle &amp; Checkpoints</div></div></div>
+  <div class="sm-essence">The cell cycle is a precisely orchestrated sequence of events. The checkpoints are the quality control stations — when they fail, cancer begins.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Cell Cycle Phases:</strong>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0;">
+        <div style="background:#EBF5FB;padding:16px;border-radius:10px;border-left:4px solid #1A5276;flex:1;min-width:140px;">
+          <strong style="color:#1A5276;">G1 (Gap 1)</strong><br>
+          <div style="font-size:12px;margin-top:6px;">Cell grows; prepares for S. <br>Restriction point (R-point) here. <br>CDK4/6 + Cyclin D</div>
+        </div>
+        <div style="background:#E9F7EF;padding:16px;border-radius:10px;border-left:4px solid #1E8449;flex:1;min-width:140px;">
+          <strong style="color:#1E8449;">S Phase</strong><br>
+          <div style="font-size:12px;margin-top:6px;">DNA replication. <br>Each chromosome duplicated. <br>CDK2 + Cyclin E/A</div>
+        </div>
+        <div style="background:#FEF9E7;padding:16px;border-radius:10px;border-left:4px solid #9A7D0A;flex:1;min-width:140px;">
+          <strong style="color:#9A7D0A;">G2 (Gap 2)</strong><br>
+          <div style="font-size:12px;margin-top:6px;">Check replication complete. <br>Prepare for mitosis. <br>CDK1 + Cyclin B (G2/M checkpoint)</div>
+        </div>
+        <div style="background:#FDEDEC;padding:16px;border-radius:10px;border-left:4px solid #922B21;flex:1;min-width:140px;">
+          <strong style="color:#922B21;">M (Mitosis)</strong><br>
+          <div style="font-size:12px;margin-top:6px;">Prophase→metaphase→anaphase→telophase. <br>Spindle checkpoint (SAC). <br>CDK1 + Cyclin B</div>
+        </div>
+      </div>
+
+      <strong>The Three Checkpoints:</strong>
+      <table>
+        <tr><th>Checkpoint</th><th>What it checks</th><th>Key Regulator</th><th>If failed</th></tr>
+        <tr><td>G1/S</td><td>DNA damage before replication</td><td>p53 → p21 → CDK2 inhibited → cell arrested</td><td>Replication of damaged DNA → mutation propagation</td></tr>
+        <tr><td>G2/M</td><td>DNA replicated completely?</td><td>ATM/ATR → Chk1/Chk2 → Cdc25 phosphatase degraded → CDK1 stays off</td><td>Mitosis with incomplete/damaged DNA</td></tr>
+        <tr><td>SAC (Spindle Assembly)</td><td>All chromosomes attached to spindle?</td><td>Mad2 protein → APC/C inhibited → Cyclin B not degraded → no anaphase</td><td>Aneuploidy (unequal chromosome distribution)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge</div>
+    <div class="box-body">
+      <div class="kv">
+        <div class="k">Palbociclib (CDK4/6 inhibitor)</div><div>Blocks G1→S transition in ER+ breast cancer (CDK4/6 + Cyclin D phosphorylates Rb → releases E2F → S-phase entry). Palbociclib inhibits CDK4/6 → Rb stays hypophosphorylated → E2F trapped → no S-phase → cancer cells arrested in G1.</div>
+        <div class="k">Taxanes (Paclitaxel)</div><div>Stabilise microtubules (prevent depolymerisation) → spindle cannot disassemble → SAC permanently active → mitosis arrested → apoptosis. Used in breast, lung, ovarian cancer.</div>
+        <div class="k">Vinca alkaloids (Vincristine)</div><div>Opposite of taxanes: bind free tubulin → prevent polymerisation → no spindle forms → SAC activated → mitosis halted → apoptosis. Used in lymphoma, leukaemia.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-07</div>
+    <h3>The Ovarian Cancer Patient On Maintenance</h3>
+    <p>A 54-year-old with BRCA2-mutant platinum-sensitive ovarian cancer achieves complete remission with carboplatin/paclitaxel. Her oncologist starts Niraparib as maintenance therapy.</p>
+    <div class="answer">
+      <strong>PARP inhibitor maintenance in BRCA2-mutant ovarian cancer.</strong> BRCA2 mutation → defective HR repair → PARP is the only fallback for replication-associated DNA breaks → PARP inhibition = synthetic lethality → cancer cells die. Normal cells (one functional BRCA2 allele) survive using HR.<br>
+      <strong>Why "maintenance"?</strong> After chemotherapy clears bulk disease, PARP inhibitor prevents regrowth of residual cancer cells that would otherwise accumulate further mutations. Phase III trials show doubling of progression-free survival.
+    </div>
+  </div>
+</section>
+
+<!-- SM-8 -->
+<section class="sm-section" id="sm8">
+  <div class="sm-header"><div><div class="sm-num-big">SM-08</div><div class="sm-title">Oncogenes &amp; Tumour Suppressor Genes</div></div></div>
+  <div class="sm-essence">Cancer is fundamentally a genetic disease. Oncogenes accelerate the cell cycle; tumour suppressors act as the brakes. Two-Hit Hypothesis: both copies of the brake must fail.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Oncogenes (gain of function — one hit enough):</strong>
+      <table>
+        <tr><th>Oncogene</th><th>Normal function (proto-oncogene)</th><th>Activation mechanism</th><th>Cancer</th></tr>
+        <tr><td>RAS</td><td>GTPase signal transducer</td><td>Point mutation (G12V) → constitutively active</td><td>Pancreatic, lung, colorectal</td></tr>
+        <tr><td>MYC</td><td>Transcription factor for growth genes</td><td>Translocation t(8;14); amplification</td><td>Burkitt's lymphoma (c-MYC); SCLC (N-MYC)</td></tr>
+        <tr><td>BCR-ABL</td><td>Tyrosine kinase (ABL)</td><td>Translocation t(9;22) Philadelphia chromosome</td><td>CML, ALL</td></tr>
+        <tr><td>HER2/neu (ERBB2)</td><td>Receptor tyrosine kinase (EGFR family)</td><td>Amplification</td><td>Breast, gastric → Trastuzumab target</td></tr>
+        <tr><td>BRAF V600E</td><td>Serine kinase in MAPK pathway</td><td>Point mutation</td><td>Melanoma (50%), papillary thyroid Ca</td></tr>
+      </table>
+
+      <strong>Tumour Suppressor Genes (loss of function — need both copies lost):</strong>
+      <table>
+        <tr><th>Gene</th><th>Normal function</th><th>Cancer (if lost)</th><th>Syndrome</th></tr>
+        <tr><td><strong>RB1</strong></td><td>Rb protein: brake on G1/S transition</td><td>Retinoblastoma; osteosarcoma</td><td>Hereditary retinoblastoma (bilateral, earlier)</td></tr>
+        <tr><td><strong>TP53</strong></td><td>p53: guardian of genome; G1/S checkpoint; apoptosis</td><td>50% of ALL cancers (most common mutation)</td><td>Li-Fraumeni syndrome</td></tr>
+        <tr><td><strong>APC</strong></td><td>Promotes β-catenin degradation (Wnt pathway)</td><td>Colorectal cancer</td><td>FAP (Familial Adenomatous Polyposis)</td></tr>
+        <tr><td><strong>BRCA1/2</strong></td><td>HR DNA repair</td><td>Breast, ovarian</td><td>HBOC (Hereditary Breast and Ovarian Cancer)</td></tr>
+        <tr><td><strong>VHL</strong></td><td>Targets HIF-1α for degradation</td><td>Clear cell RCC, haemangioblastoma</td><td>Von Hippel-Lindau disease</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Knudson's Two-Hit Hypothesis:</strong> Hereditary cancers carry one germline mutation (Hit 1 inherited). Only ONE more somatic mutation needed (Hit 2) → cancer. Sporadic cancers need BOTH hits to occur somatically → rarer, later onset. This explains why bilateral retinoblastoma in a child = hereditary, unilateral = likely sporadic.<br><br>
+      <strong>Burkitt's lymphoma — t(8;14)</strong>: MYC (chromosome 8) placed under IgH enhancer (chromosome 14) → uncontrolled MYC transcription → rapid B-cell proliferation. Starry-sky appearance on histology (macrophages phagocytosing rapidly apoptosing cells). EBV association (endemic form).
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-08</div>
+    <h3>The Child With A Tumour Behind The Eye</h3>
+    <p>A 2-year-old is brought in with leukocoria (white pupillary reflex) in both eyes. Ophthalmoscopy reveals bilateral retinal tumours. Father has had "eye treatment" as a child. Genetic testing: germline RB1 mutation.</p>
+    <div class="answer">
+      <strong>Hereditary bilateral retinoblastoma.</strong> Father passed one mutant RB1 allele (Hit 1). Single somatic mutation in retinal cells (Hit 2) → Rb protein absent → CDK4/6+Cyclin D phosphorylates Rb → E2F released → uncontrolled G1→S transition → retinoblastoma. Bilateral because Hit 1 is in every cell — only needs Hit 2, which occurs independently in both eyes.<br>
+      <strong>Treatment:</strong> Enucleation (severe), focal treatments (laser/cryotherapy/intravitreal chemo - Melphalan), systemic chemotherapy. Genetic counselling for siblings and offspring (50% carrier risk). These children also have elevated lifetime risk of osteosarcoma.
+    </div>
+  </div>
+</section>
+
+<!-- SM-9 -->
+<section class="sm-section" id="sm9">
+  <div class="sm-header"><div><div class="sm-num-big">SM-09</div><div class="sm-title">PCR &amp; Blotting Techniques</div></div></div>
+  <div class="sm-essence">PCR amplifies any DNA sequence a billionfold. Blotting identifies specific molecules. Together they are the molecular tools that transformed diagnosis and forensics.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>PCR — Three Temperature Steps:</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step red">94-96°C → Denaturation<br>(H-bonds broken, strands separate)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">50-65°C → Annealing<br>(Primers bind template)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">72°C → Extension<br>(Taq pol synthesises 5'→3')</div><div class="flow-arrow">→</div>
+        <div class="flow-step grey">Repeat 30-40 cycles<br>→ 2ⁿ copies</div>
+      </div>
+      <strong>Why Taq polymerase?</strong> From Thermus aquaticus (hot spring bacteria) → thermostable → survives 96°C denaturation step without denaturing.
+
+      <strong>PCR Variants:</strong>
+      <table>
+        <tr><th>Variant</th><th>What it does</th><th>Clinical use</th></tr>
+        <tr><td>RT-PCR</td><td>Reverse transcriptase converts RNA→cDNA first, then PCR</td><td>HIV viral load, SARS-CoV-2 detection, mRNA quantification</td></tr>
+        <tr><td>Real-time PCR (qPCR)</td><td>Quantifies DNA as amplification happens (fluorescence)</td><td>Quantitative viral loads, gene expression</td></tr>
+        <tr><td>Allele-specific PCR</td><td>Primers only amplify specific allele</td><td>HbS detection, BRCA mutation</td></tr>
+        <tr><td>Multiplex PCR</td><td>Multiple primer pairs in one reaction</td><td>Respiratory virus panels</td></tr>
+      </table>
+
+      <strong>Blotting Techniques — "SNOW DROP":</strong>
+      <table>
+        <tr><th>Blot</th><th>Detects</th><th>Probe/Antibody</th></tr>
+        <tr><td><strong>Southern</strong></td><td>DNA</td><td>Labelled DNA probe</td></tr>
+        <tr><td><strong>Northern</strong></td><td>RNA</td><td>Labelled DNA probe</td></tr>
+        <tr><td><strong>Western</strong></td><td>Protein</td><td>Antibody</td></tr>
+        <tr><td><strong>South-Western</strong></td><td>DNA-binding proteins</td><td>DNA probe to find protein</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box mnemonic">
+    <div class="box-header">🧠 Original Mnemonic</div>
+    <div class="box-body">
+      <strong>Blotting order — "DNA is South of RNA, Protein in the West":</strong><br>
+      <em>Southern = DNA. Northern = RNA. Western = Protein. When you go South then North then West on a map, you've covered all three.</em><br><br>
+      <strong>PCR temperature triplet — "Denature at Desert, Anneal in Autumn, Extend in Energy":</strong><br>
+      <em>94°C (hot desert) → anneal (~55°C, autumn temperature) → 72°C extension (body temperature ×2)</em>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-09</div>
+    <h3>The Suspicious Smear Negative TB</h3>
+    <p>A 30-year-old Indian immigrant has constitutional symptoms for 3 months. Chest X-ray shows right upper lobe infiltrate + cavitation. Three sputum AFB smears are all negative. How do you confirm TB?</p>
+    <div class="answer">
+      <strong>PCR-based diagnosis (GeneXpert MTB/RIF).</strong> AFB smear needs ~10,000 organisms/mL to be positive. PCR detects as few as 130 organisms/mL and simultaneously detects RIF resistance (rpoB gene mutation) in 2 hours. <br>
+      <strong>GeneXpert mechanism:</strong> RT-PCR amplifies M. tuberculosis IS6110 DNA AND simultaneously performs real-time PCR to detect rpoB gene mutations (≥95% of rifampicin resistance = rpoB mutation). Revolutionised TB diagnosis: smear-negative PTB, extrapulmonary TB, rapid MDR-TB identification. WHO-endorsed as first-line diagnostic.
+    </div>
+  </div>
+</section>
+
+<!-- SM-10 -->
+<section class="sm-section" id="sm10">
+  <div class="sm-header"><div><div class="sm-num-big">SM-10</div><div class="sm-title">Recombinant DNA &amp; Gene Therapy</div></div></div>
+  <div class="sm-essence">Recombinant DNA technology is the art of cutting, pasting, and expressing genes in foreign hosts. It produced insulin, erythropoietin, and CRISPR.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Restriction Enzymes (Molecular Scissors):</strong><br>
+      Bacterial enzymes that cut DNA at specific palindromic sequences (recognition sites). Leave "sticky ends" or "blunt ends." Named by organism: EcoRI (E. coli strain R), BamHI (Bacillus amyloliquefaciens H).
+
+      <strong>Recombinant DNA Process:</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step">Target DNA + Vector cut by SAME restriction enzyme</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Complementary sticky ends anneal</div><div class="flow-arrow">→</div>
+        <div class="flow-step">DNA Ligase seals</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Recombinant vector</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Transform into host cell</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Express protein</div>
+      </div>
+
+      <strong>Gene Therapy Vectors:</strong>
+      <table>
+        <tr><th>Vector</th><th>Integration</th><th>Capacity</th><th>Used for</th></tr>
+        <tr><td>Adeno-Associated Virus (AAV)</td><td>Episomal (mostly)</td><td>~4.7 kb</td><td>SMA (AAV9-SMN1), haemophilia A (AAV-F8)</td></tr>
+        <tr><td>Lentivirus</td><td>Integrates into genome</td><td>~8 kb</td><td>ADA-SCID, β-thalassaemia</td></tr>
+        <tr><td>Retrovirus</td><td>Integrates (requires dividing cells)</td><td>~8 kb</td><td>Early gene therapy (now replaced by lentivirus — safer)</td></tr>
+      </table>
+
+      <strong>CRISPR-Cas9:</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step">Guide RNA (gRNA) designed for target sequence</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">Cas9 binds gRNA</div><div class="flow-arrow">→</div>
+        <div class="flow-step red">Cas9 cuts double-strand break at target</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">NHEJ (disrupts gene) or HDR (corrects gene with template)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box pearl">
+    <div class="box-header">💎 Clinical Pearl</div>
+    <div class="box-body">
+      Casgevy (Exagamglogene autotemcel) — the first CRISPR-based therapy approved by FDA (December 2023) for sickle cell disease and β-thalassaemia. Mechanism: Patient's HSCs harvested → CRISPR disrupts BCL11A enhancer → BCL11A (HbF repressor) is silenced → HbF is reactivated → HbF replaces HbS/defective Hb → cure. This is the direct clinical translation of gene editing.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-10</div>
+    <h3>The Child Cured of Sickle Cell Disease</h3>
+    <p>A 12-year-old with HbSS sickle cell disease has had 4 vaso-occlusive crises requiring hospitalisation, plus an acute chest syndrome. Her parents consent to CRISPR-based gene therapy.</p>
+    <div class="answer">
+      <strong>Casgevy (CRISPR-based SCD treatment).</strong> HSCs harvested from patient → CRISPR edits BCL11A enhancer in vitro → patient undergoes myeloablative conditioning (busulfan) → edited HSCs transfused back → engraft in bone marrow → ↑ HbF production → HbF does not sickle → vaso-occlusive crises eliminated.<br>
+      One-time treatment. Clinical trial data: 93% of patients with SCD had no severe VOC events for at least 12 months. HbF levels consistently elevated above the anti-sickling threshold (~20% HbF). Represents the convergence of molecular biology, gene editing, and clinical haematology.
+    </div>
+  </div>
+</section>
+
+<!-- SM-11 -->
+<section class="sm-section" id="sm11">
+  <div class="sm-header"><div><div class="sm-num-big">SM-11</div><div class="sm-title">Mitochondrial Genetics</div></div></div>
+  <div class="sm-essence">Mitochondria have their own circular genome — a relic of their bacterial ancestry. Diseases of mtDNA show maternal inheritance and heteroplasmy, patterns unique to no other genetic system.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>mtDNA Properties:</strong>
+      <table>
+        <tr><th>Feature</th><th>Detail</th></tr>
+        <tr><td>Size</td><td>16,569 bp, circular, double-stranded</td></tr>
+        <tr><td>Copies per cell</td><td>1000–10,000 copies (many mitochondria per cell)</td></tr>
+        <tr><td>Inheritance</td><td><mark>Maternal only</mark> — egg contributes cytoplasm; sperm mitochondria are degraded after fertilisation</td></tr>
+        <tr><td>Heteroplasmy</td><td>Mix of normal and mutant mtDNA in same cell — disease severity depends on mutant proportion</td></tr>
+        <tr><td>Bottleneck</td><td>Random segregation of mtDNA during oogenesis → siblings can have very different proportions</td></tr>
+        <tr><td>Genetic code</td><td>UGA codes for Tryptophan (NOT a stop codon — different from nuclear code)</td></tr>
+      </table>
+
+      <strong>Key Mitochondrial Diseases:</strong>
+      <table>
+        <tr><th>Disease</th><th>Mutation</th><th>Clinical Features</th></tr>
+        <tr><td>MELAS</td><td>tRNA^Leu mutation (A3243G most common)</td><td>Mitochondrial Encephalomyopathy, Lactic Acidosis, Stroke-like episodes; maternal inheritance</td></tr>
+        <tr><td>MERRF</td><td>tRNA^Lys mutation (A8344G)</td><td>Myoclonic Epilepsy with Ragged Red Fibres; cerebellar ataxia</td></tr>
+        <tr><td>Leber's Hereditary Optic Neuropathy (LHON)</td><td>Complex I subunit mutations (ND4 G11778A)</td><td>Acute/subacute central visual loss; young males predominantly; maternal inheritance</td></tr>
+        <tr><td>Kearns-Sayre Syndrome (KSS)</td><td>Large mtDNA deletion (sporadic)</td><td>Progressive external ophthalmoplegia, pigmentary retinopathy, cardiac conduction defects; onset &lt;20y</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Maternal inheritance = mitochondrial genetics</strong>. If a pedigree shows only maternal transmission (all children of an affected mother affected, NO paternal transmission, affected fathers do NOT pass to children) → mitochondrial inheritance.<br><br>
+      <strong>Ragged Red Fibres</strong> — on Gomori trichrome stain of muscle biopsy → mitochondria accumulate at periphery of muscle fibre → "red rags" = pathognomonic of mitochondrial myopathy.<br><br>
+      <strong>Heteroplasmy threshold effect:</strong> Clinical disease usually requires &gt;60–80% mutant mtDNA. Below threshold, normal mtDNA can compensate. This is why some maternal relatives of MELAS patients are unaffected.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-11</div>
+    <h3>The Family Tree That Travels Through Mothers Only</h3>
+    <p>A 22-year-old man presents with sudden painless visual loss in his right eye. No trauma. MRI brain is normal. Family history reveals his maternal grandfather, maternal uncle, and maternal first cousin (all male) had similar episodes of sudden vision loss in young adulthood. His mother has mild blurring of vision.</p>
+    <div class="answer">
+      <strong>Leber's Hereditary Optic Neuropathy (LHON).</strong> Maternal inheritance (affected males all connected through maternal line). ND4 G11778A mutation in Complex I of ETC → retinal ganglion cells (high energy demand) fail → central scotoma → irreversible visual loss in central vision while peripheral vision is spared.<br>
+      <strong>Why males more affected:</strong> Oestrogen appears partially protective in heteroplasmic females. Males with the mutation (even 100% heteroplasmy) develop disease more readily.<br>
+      <strong>Treatment:</strong> Idebenone (synthetic CoQ10 analogue) — some evidence for early treatment. Gene therapy (AAV-ND4) trials ongoing.
+    </div>
+  </div>
+</section>
+
+<!-- SM-12 -->
+<section class="sm-section" id="sm12">
+  <div class="sm-header"><div><div class="sm-num-big">SM-12</div><div class="sm-title">Epigenetics — Above the Sequence</div></div></div>
+  <div class="sm-essence">The sequence of DNA does not tell the whole story. Epigenetics is how the same sequence can be expressed differently in different cells — through methylation, acetylation, and chromatin remodelling.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>The Two Main Epigenetic Modifications:</strong>
+      <div class="two-col" style="margin:16px 0;">
+        <div style="background:#EBF5FB;padding:16px;border-radius:10px;border-left:4px solid #1A5276;">
+          <strong style="color:#1A5276;">DNA Methylation</strong><br>
+          <div style="font-size:13px;margin-top:8px;line-height:1.6;">CpG island methylation → gene SILENCING<br>Added by: DNMT (DNA methyltransferase)<br>Removed by: TET enzymes (require α-KG)<br>Clinical: Tumour suppressor methylation → cancer; 5-azacytidine (hypomethylating agent) reverses this → AML/MDS treatment</div>
+        </div>
+        <div style="background:#E9F7EF;padding:16px;border-radius:10px;border-left:4px solid #1E8449;">
+          <strong style="color:#1E8449;">Histone Modification</strong><br>
+          <div style="font-size:13px;margin-top:8px;line-height:1.6;">Histone acetylation → OPEN chromatin → Gene ON<br>Histone methylation → usually CLOSED chromatin → Gene OFF<br>Added by: HAT (histone acetyltransferase)<br>Removed by: HDAC (histone deacetylase)<br>Clinical: HDAC inhibitors (Vorinostat) → open chromatin → re-express silenced TSGs → lymphoma/myeloma treatment</div>
+        </div>
+      </div>
+
+      <strong>Genomic Imprinting:</strong> Some genes are only expressed from one parental allele (the other is methylated-silenced). Parent-specific expression = imprinting.
+      <table>
+        <tr><th>Gene</th><th>Active allele</th><th>Disease if deleted</th></tr>
+        <tr><td>IGF2</td><td>Paternal</td><td>Maternal deletion → Silver-Russell syndrome</td></tr>
+        <tr><td>H19</td><td>Maternal</td><td>—</td></tr>
+        <tr><td>SNRPN cluster</td><td>Paternal (15q11-q13)</td><td><mark>Prader-Willi (paternal deletion / maternal UPD)</mark></td></tr>
+        <tr><td>UBE3A</td><td>Maternal (15q11-q13)</td><td><mark>Angelman (maternal deletion / paternal UPD)</mark></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box pyq">
+    <div class="box-header">⚠️ The PYQ Trap</div>
+    <div class="box-body">
+      <strong>Prader-Willi vs Angelman — Same region (15q11-q13), opposite parental origin:</strong><br>
+      PWS = loss of PATERNAL contribution to 15q11-q13 (paternal deletion or maternal UPD 15) → obesity, hypotonia, hyperphagia, hypogonadism, learning disability.<br>
+      AS = loss of MATERNAL contribution to 15q11-q13 (maternal deletion or paternal UPD 15) → severe ID, epilepsy, "happy puppet" (absent speech, happy demeanour, puppet-like gait).<br><br>
+      <strong>Uniparental Disomy (UPD):</strong> Both copies of a chromosome pair come from the same parent. No chromosome deletion, but imprinted genes are affected.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-12</div>
+    <h3>The Obese Child Who Was "Floppy" at Birth</h3>
+    <p>A 7-year-old boy has severe obesity (BMI 35), hyperphagia (constantly eating), hypotonia, and intellectual disability. He was severely hypotonic at birth ("floppy baby"). Small hands and feet. Almond-shaped eyes.</p>
+    <div class="answer">
+      <strong>Prader-Willi Syndrome.</strong> Loss of paternal 15q11-q13 (most commonly paternal deletion, ~70%; maternal UPD 15, ~25%). SNRPN and other paternally expressed genes silenced → neonatal hypotonia, then hyperphagia (hypothalamic dysfunction) → morbid obesity + metabolic syndrome + T2DM.<br>
+      <strong>Diagnosis:</strong> Methylation-specific PCR of 15q11-q13 (distinguishes paternal vs maternal allele methylation). FISH or chromosomal microarray identifies the deletion. <br>
+      <strong>Management:</strong> Strict dietary control, growth hormone therapy (↑ lean mass, ↓ fat, ↑ height), multidisciplinary. GH is approved for PWS — these patients have GH deficiency and respond well.
+    </div>
+  </div>
+</section>
+
+<!-- SM-13 -->
+<section class="sm-section" id="sm13">
+  <div class="sm-header"><div><div class="sm-num-big">SM-13</div><div class="sm-title">Chromatin &amp; Gene Regulation — BRCA1 Integration Case</div></div></div>
+  <div class="sm-essence">Gene regulation is the final layer of control. Transcription factors, enhancers, insulators, and chromatin architecture all integrate to decide which genes fire and when.</div>
+
+  <div class="box core">
+    <div class="box-header">🔬 The Irreducible Core</div>
+    <div class="box-body">
+      <strong>Chromatin Packaging Hierarchy:</strong>
+      <div class="flow" style="margin:12px 0;flex-wrap:wrap;">
+        <div class="flow-step">DNA (2nm)</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">Nucleosome = 147 bp around octamer of histones (H2A×2, H2B×2, H3×2, H4×2)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">10nm fibre ("beads on a string")</div><div class="flow-arrow">→</div>
+        <div class="flow-step green">30nm fibre (H1 linker histone)</div><div class="flow-arrow">→</div>
+        <div class="flow-step">Loops → Domains → Chromosome</div>
+      </div>
+
+      <strong>Euchromatin vs Heterochromatin:</strong>
+      <div class="kv">
+        <div class="k">Euchromatin</div><div>Open, acetylated, actively transcribed → regions where genes are expressed</div>
+        <div class="k">Constitutive heterochromatin</div><div>Always compacted; centromeres, telomeres → structural, not transcribed</div>
+        <div class="k">Facultative heterochromatin</div><div>Can switch between open/closed; example: inactive X chromosome (Barr body) — Lyon hypothesis</div>
+      </div>
+
+      <strong>Transcription Factor Domains:</strong>
+      <ul style="margin-top:8px;">
+        <li><strong>DNA-binding domains:</strong> Zinc finger (classic; Zn²⁺ coordinates 4 Cys/His), Leucine zipper (dimerisation), Helix-turn-helix (homeobox proteins)</li>
+        <li><strong>Activation domains:</strong> Recruit coactivators and RNA Pol II</li>
+        <li><strong>Ligand-binding domains:</strong> Nuclear hormone receptors (see Pillar 4)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box bridge">
+    <div class="box-header">🌉 The Clinical Bridge — BRCA1 Integration</div>
+    <div class="box-body">
+      BRCA1 protein has multiple functional domains: RING domain (E3 ubiquitin ligase → signals for DNA repair assembly), BRCT repeats (phosphoprotein interactions for checkpoint signalling), and coiled-coil (BARD1 heterodimerisation). When BRCA1 is lost:<br>
+      <ol style="margin-top:8px;">
+        <li><strong>DNA repair fails</strong> → DSBs accumulate → genomic instability → mutation rate increases 100-1000×</li>
+        <li><strong>G1/S checkpoint dysregulated</strong> → damaged cells not arrested → replicate error-prone DNA</li>
+        <li><strong>Chromatin remodelling impaired</strong> → BRCA1 also recruits chromatin remodelling complexes to DSB sites</li>
+        <li><strong>Transcription regulation altered</strong> → BRCA1 co-activates ESR1 (oestrogen receptor) in normal breast epithelium → loss → changes in hormonal gene expression profile</li>
+      </ol>
+      This integration explains why BRCA1-mutant tumours are often ER-negative (triple-negative breast cancer) — the normal BRCA1-ER interaction is lost.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-badge">🏥 Clinical Scenario — SM-13 | Grand Integration</div>
+    <h3>BRCA1 — From Molecule to Patient</h3>
+    <p>A 38-year-old woman presents with a 2.5 cm left breast lump. Biopsy shows invasive ductal carcinoma, ER-/PR-/HER2- (triple-negative). Her mother had breast cancer at 40, and her maternal aunt had ovarian cancer. Germline testing: BRCA1 c.5266dup (pathogenic variant, "5382insC").</p>
+    <div class="answer">
+      <strong>Hereditary TNBC from BRCA1 loss.</strong> Molecular chain:<br>
+      <strong>1. Inherited:</strong> Germline BRCA1 5382insC → frameshift → truncated BRCA1 (Hit 1 in every cell).<br>
+      <strong>2. Somatic:</strong> Loss of heterozygosity in breast epithelial stem cell → second allele deleted (Hit 2) → zero BRCA1 → no HR repair.<br>
+      <strong>3. Molecular consequences:</strong> DSBs repaired by error-prone NHEJ → rapid accumulation of somatic mutations → hallmarks of cancer achieved → TNBC (ER negative because BRCA1 normally upregulates ER expression).<br>
+      <strong>4. Treatment:</strong><br>
+      • Neoadjuvant chemotherapy (TNBC responds well to platinum-based = more DNA damage → overwhelm NHEJ)<br>
+      • Surgery (mastectomy ± reconstruction; contralateral risk-reducing mastectomy discussed)<br>
+      • Olaparib (PARP inhibitor) → adjuvant after chemotherapy in BRCA1-mutant HER2-negative EBC<br>
+      • Risk-reducing salpingo-oophorectomy after childbearing<br>
+      • Cascade genetic testing for first-degree relatives<br><br>
+      <strong>This single case integrates: DNA replication (BRCA1 in HR), cell cycle (G1/S checkpoint), mutation (Loss of heterozygosity), chromatin (BRCA1 chromatin remodelling), receptor signalling (ER regulation), and targeted therapy (PARP inhibitor).</strong>
+    </div>
+  </div>
+</section>
+
+<div style="background:#0d1b2a;color:#BDC3C7;text-align:center;padding:32px;font-size:13px;margin-top:40px;">
+  <div style="font-family:'Playfair Display',serif;font-size:20px;color:white;margin-bottom:8px;">Pillar 2 Complete</div>
+  Cross-references: Nucleotides (purines/pyrimidines) → Pillar 1 SM-1 | PDH complex cofactors → Pillar 1 SM-3 | Protein synthesis ← Pillar 3 SM-1 (amino acids) | B12 for odd-chain FA → Pillar 4 SM-2 | CYP450 induction by Rifampicin → Pillar 4 SM-7
+</div>
+</main>
+
+<script>
+const sections=document.querySelectorAll('.sm-section');
+const links=document.querySelectorAll('#sidebar nav a');
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){links.forEach(l=>l.classList.remove('active'));const id=el.target.id;const lk=document.querySelector(`#sidebar nav a[href="#${id}"]`);if(lk)lk.classList.add('active');}});},{threshold:.3});
+sections.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
